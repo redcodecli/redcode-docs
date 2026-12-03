@@ -16,15 +16,15 @@ Each person receives an email titled **Join Acme Inc. on Redcode** with a **Join
 Invitations expire after 7 days. Everyone joins as **Member**; [change their role](#change-a-role) after they join.
 
 <Callout>
-  On [Redcode Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) and Go Plus, people you invite use free models or the workspace balance. To give
+  On [Redcode Go](https://redcodecli.github.io/redcode-docs/console/go.md) and Go Plus, people you invite use free models or the workspace balance. To give
   everyone their own Go limits, upgrade to Go Teams ($20 per member per month, 2-member minimum). Each member after the
   second is charged $20 a month from when they join.
 </Callout>
 
 Members can also join automatically:
 
-- [SSO](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/sso.md#automatic-membership) adds people on your verified email domains when they first sign in.
-- [Directory sync](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/scim.md) adds and removes people as you assign them in your identity provider.
+- [SSO](https://redcodecli.github.io/redcode-docs/console/sso.md#automatic-membership) adds people on your verified email domains when they first sign in.
+- [Directory sync](https://redcodecli.github.io/redcode-docs/console/scim.md) adds and removes people as you assign them in your identity provider.
 
 ## Accept an invitation
 
@@ -49,7 +49,7 @@ Pending invitations appear in the Members table as **Pending · Expires** follow
 Open the role menu in a member's row and pick **Member**, **Admin**, or **Owner**.
 
 You can only grant roles up to your own, and the workspace always keeps at least one owner. See
-[Roles](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/workspaces.md#roles).
+[Roles](https://redcodecli.github.io/redcode-docs/console/workspaces.md#roles).
 
 ## Remove a member
 
@@ -59,9 +59,9 @@ You can only grant roles up to your own, and the workspace always keeps at least
 Access is revoked immediately, and you can invite them again later. Their past usage stays in the workspace's reports.
 
 Removing a member also revokes the API keys they created in the workspace, including service account keys. Service
-accounts themselves stay, and keys other people created keep working. See [Revocation](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/index.md#revocation).
+accounts themselves stay, and keys other people created keep working. See [Revocation](https://redcodecli.github.io/redcode-docs/console/api/index.md#revocation).
 
 ## Member details
 
 Click a member to see their monthly budget, models and clients they use, usage charts, and request logs. From here
-you can set their [budget](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/budgets.md#member-budgets) and export their usage as CSV.
+you can set their [budget](https://redcodecli.github.io/redcode-docs/console/budgets.md#member-budgets) and export their usage as CSV.

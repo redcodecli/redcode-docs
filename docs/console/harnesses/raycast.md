@@ -13,7 +13,7 @@ The extension loads the models enabled in your workspace and bills them to it. C
 free-tier chat models require Redcode and return HTTP `403` from Raycast.
 
 1. Install the extension from the Raycast Store.
-2. Create a [personal API key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#get-an-api-key) and paste it into the extension's **API Key** preference.
+2. Create a [personal API key](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#get-an-api-key) and paste it into the extension's **API Key** preference.
 3. Allow the extension to provide models in the Raycast model picker.
 
 Run **Refresh Models** after enabling or disabling models in the Console.
@@ -24,12 +24,12 @@ Refresh Models
 
 ## Go
 
-Use a key from a workspace with a [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) subscription. The extension then lists the Go models in the model
+Use a key from a workspace with a [Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscription. The extension then lists the Go models in the model
 picker.
 
 ## Console MCP
 
-Add the [Console MCP](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#console-mcp) server with the **Install MCP Server** command.
+Add the [Console MCP](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-mcp) server with the **Install MCP Server** command.
 
 | Field      | Value                             |
 | ---------- | --------------------------------- |

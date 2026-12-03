@@ -106,7 +106,7 @@ RPC error wrapper; reserved `rpc.*` types identify framework failures.
 RPC events are typed Streams, not callback-style `on` listeners. They receive the
 RPC's events from all locations, each with required `location` and a normal
 prefixed type such as `rpc.acme.updated`. This differs from server-plugin handles,
-which are fixed to their own location. See [Effect plugin RPC](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/effect/rpc.md) for
+which are fixed to their own location. See [Effect plugin RPC](https://redcodecli.github.io/redcode-docs/build/plugins/effect/rpc.md) for
 definitions, schemas, registration, and live subscription semantics.
 
 ## Local background service

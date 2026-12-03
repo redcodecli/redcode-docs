@@ -8,7 +8,7 @@ paid or Go model and sends a session ID with every Go request. Free-tier chat mo
 `403` from OpenClaw.
 
 <Callout>
-  The [Console CLI](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up OpenClaw with one command, including the workspace's
+  The [Console CLI](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-cli) sets up OpenClaw with one command, including the workspace's
   policies, MCP servers, skills and instructions. Run `npx @opencode/console setup openclaw`, then `openclaw gateway
   restart`. The steps below set it up by hand.
 </Callout>
@@ -33,7 +33,7 @@ Sign in from the browser instead of pasting a key. It needs OpenClaw 2026.11.7 o
 openclaw models auth login --provider opencode-go --method oauth
 ```
 
-Open the link OpenClaw prints, confirm the code in Console, and pick a workspace with a [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) subscription.
+Open the link OpenClaw prints, confirm the code in Console, and pick a workspace with a [Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscription.
 OpenClaw keeps and refreshes the sign-in itself.
 
 Each provider signs in separately. Sign in to `redcode` too for pay-as-you-go models.
@@ -47,7 +47,7 @@ You can also choose **Redcode Go (browser sign-in)** during `openclaw onboard`, 
 
 ## Use an API key
 
-Both providers read the same key from `REDCODE_API_KEY`. Create a [personal API key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#get-an-api-key)
+Both providers read the same key from `REDCODE_API_KEY`. Create a [personal API key](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#get-an-api-key)
 and pass it to onboarding.
 
 ```bash
@@ -67,8 +67,8 @@ A key from a workspace without Go still lists Go's models, but requests to them 
 
 ## Models
 
-Select a model as `<provider>/<model-id>`, using IDs from the [Console](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#endpoints) or
-[Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md#endpoints) table. OpenClaw reads the model list from Console, so new models appear without an update.
+Select a model as `<provider>/<model-id>`, using IDs from the [Console](https://redcodecli.github.io/redcode-docs/console/models.md#endpoints) or
+[Go](https://redcodecli.github.io/redcode-docs/console/go.md#endpoints) table. OpenClaw reads the model list from Console, so new models appear without an update.
 
 ```bash
 openclaw models list --provider opencode-go
@@ -82,7 +82,7 @@ openclaw config set agents.defaults.model.primary "opencode-go/kimi-k3"
 
 ## Console MCP
 
-Add the [Console MCP](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#console-mcp) server with OAuth, then sign in from the browser while the Gateway
+Add the [Console MCP](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-mcp) server with OAuth, then sign in from the browser while the Gateway
 runs.
 
 ```bash

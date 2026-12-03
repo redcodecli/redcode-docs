@@ -82,7 +82,7 @@ mode uses the persisted list. CORS does not change the listening address or bypa
 The `api` command uses the local service discovery and authentication flow. It accepts either an HTTP method and path or an
 OpenAPI operation ID.
 
-See the [API reference](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/api.md) for all endpoints and operation IDs.
+See the [API reference](https://redcodecli.github.io/redcode-docs/api.md) for all endpoints and operation IDs.
 
 Pass a JSON request body with `--data` or `-d`, and add headers with `--header` or `-H`.
 
@@ -268,4 +268,4 @@ Include the following when reporting a reproducible problem:
 
 Remove API keys, authorization headers, prompts, file contents, and other sensitive data before sharing logs.
 
-File reproducible problems in [GitHub Issues](https://github.com/redcodecli/redcodecli/issues).
+Follow the [Troubleshooting](https://redcodecli.github.io/redcode-docs/troubleshooting.md) diagnostics checklist before sharing logs or environment reports.

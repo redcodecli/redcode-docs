@@ -51,7 +51,7 @@ redcode api post /api/session/ses_example/compact --data '{}'
 The `api` command discovers and authenticates with the background service. Its
 response confirms the request was accepted; it does not wait for the summary.
 Follow `session.compaction.*` events to learn when it finishes. See the
-[API reference](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/api.md) for the full operation.
+[API reference](https://redcodecli.github.io/redcode-docs/api.md) for the full operation.
 
 | Rule | Behavior |
 | --- | --- |
@@ -68,7 +68,7 @@ redcode api post /api/session/ses_example/compact --data '{"id":"msg_compact_onc
 
 ## Settings
 
-Add `compaction` to any [Redcode configuration file](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/config.md):
+Add `compaction` to any [Redcode configuration file](https://redcodecli.github.io/redcode-docs/config.md):
 
 ```jsonc title="redcode.jsonc"
 {
@@ -234,7 +234,7 @@ beside it, long tool output is shortened and attachment data is replaced by a
 short description.
 
 After compaction, the current versions of your instruction files become the
-session's baseline; see [Instructions](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/instructions.md).
+session's baseline; see [Instructions](https://redcodecli.github.io/redcode-docs/instructions.md).
 
 ## Limits
 

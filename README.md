@@ -2,9 +2,9 @@
 
 Official documentation for **Redcode** (`redcode`, default server port `4444`, Android runtime port `4440`, global config `~/.config/redcode/redcode.json(c)` and project `.redcode/`), created by **Roshan hacker**.
 
-- **Agent index (`llms.txt`):** https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/llms.txt
-- **Redcode CLI repo:** https://github.com/redcodecli/redcodecli (`npm: redcode-cli`)
-- **Redcode Android repo:** https://github.com/redcodecli/Redcode-Agent
+- **Agent index (`llms.txt`):** https://redcodecli.github.io/redcode-docs/llms.txt
+- **Redcode CLI repo:** https://redcodecli.github.io/redcode-docs/ (`npm: redcode-cli`)
+- **Redcode Android repo:** https://redcodecli.github.io/redcode-docs/android.md
 
 > **Compatibility Note:** Redcode is an independent coding agent built by **Roshan hacker**. It uses `@opencode/client` for typed HTTP/SSE client communication and supports the `opencode` provider integration alongside OpenAI, Anthropic, Google Gemini, OpenRouter, custom OpenAI/Anthropic-compatible endpoints, and local models.
 

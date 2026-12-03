@@ -3,7 +3,7 @@ title: "Providers API"
 description: "Call the providers connected to your workspace through the Console gateway with a Console key."
 ---
 
-Every [provider](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/providers.md) connected to your workspace is served through the Console gateway at its own
+Every [provider](https://redcodecli.github.io/redcode-docs/console/providers.md) connected to your workspace is served through the Console gateway at its own
 URL. Redcode uses it automatically after `/connect`; call it directly to use the same providers from your own tools.
 Console adds the provider credential before forwarding, so the provider secret never leaves the workspace.
 
@@ -27,7 +27,7 @@ https://opencode.ai/inference/custom/<connection_id>
 
 ## Authentication
 
-Replace `<token>` with a [service account key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/index.md#service-accounts) created in Console. Console swaps it for
+Replace `<token>` with a [service account key](https://redcodecli.github.io/redcode-docs/console/api/index.md#service-accounts) created in Console. Console swaps it for
 the connection's credential before forwarding.
 
 ```text
@@ -108,5 +108,5 @@ curl -X POST "https://opencode.ai/inference/custom/conn_.../models/gemini-4-argo
 
 ## Usage
 
-Requests count toward [budgets](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/budgets.md) using the pricing set on each model. The provider
+Requests count toward [budgets](https://redcodecli.github.io/redcode-docs/console/budgets.md) using the pricing set on each model. The provider
 bills you for the tokens.

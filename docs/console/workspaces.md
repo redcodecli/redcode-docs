@@ -6,8 +6,8 @@ description: "Create, switch, rename, and delete Redcode Console workspaces, and
 A workspace holds everything in the [Console](https://opencode.ai/console): members, credits, budgets, providers,
 policies, and service accounts. Usage and billing are tracked per workspace.
 
-A workspace can have a single member. You can use credits, [your own providers](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/providers.md), budgets, and [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) on your own,
-and [invite members](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/members.md) only when you need to.
+A workspace can have a single member. You can use credits, [your own providers](https://redcodecli.github.io/redcode-docs/console/providers.md), budgets, and [Go](https://redcodecli.github.io/redcode-docs/console/go.md) on your own,
+and [invite members](https://redcodecli.github.io/redcode-docs/console/members.md) only when you need to.
 
 ## Your first workspace
 
@@ -27,7 +27,7 @@ You become the owner of the new workspace.
 Pick another workspace from the workspace menu. Console keeps you on the same page, so switching from
 `/acme/settings/members` opens the other workspace's Members page.
 
-Pending invitations appear at the top of the same menu. See [Members](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/members.md#accept-an-invitation).
+Pending invitations appear at the top of the same menu. See [Members](https://redcodecli.github.io/redcode-docs/console/members.md#accept-an-invitation).
 
 ## Connect Redcode
 
@@ -38,7 +38,7 @@ policies, and budgets.
 /connect
 ```
 
-Run `/connect` again to switch Redcode to another workspace. Workspace [policies](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/policies.md#console) are replaced
+Run `/connect` again to switch Redcode to another workspace. Workspace [policies](https://redcodecli.github.io/redcode-docs/policies.md#console) are replaced
 with the new workspace's, and cleared when you disconnect.
 
 ## Roles
@@ -52,7 +52,7 @@ Every member has one role. New members always join as **Member**.
 | Owner  | Everything an admin can, plus manage SSO and directory sync, grant the Owner role, and delete the workspace.         |
 
 Members see their own usage and logs on **Activity**, plus the leaderboard when it is visible to members.
-When the workspace has a [Go Teams](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) subscription, they also see **Go**, with their own limits.
+When the workspace has a [Go Teams](https://redcodecli.github.io/redcode-docs/console/go.md) subscription, they also see **Go**, with their own limits.
 They open **Account** from the account menu.
 
 ### Role rules

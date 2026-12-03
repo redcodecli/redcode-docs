@@ -300,7 +300,7 @@ how to handle approval requests; configured `deny` rules always remain enforced.
 
 ## Policies
 
-A [policy](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/policies.md) can hard-deny a permission check after these rules and saved
+A [policy](https://redcodecli.github.io/redcode-docs/policies.md) can hard-deny a permission check after these rules and saved
 approvals run. It turns `allow` or `ask` into `deny` and never grants access.
 
 ```jsonc

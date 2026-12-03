@@ -7,8 +7,8 @@ Redcode is used by millions every day. Build on top of it to create your own
 applications, integrations, and agent experiences without starting from
 scratch.
 
-We also offer Effect APIs for [plugins](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/effect.md),
-[clients](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/client/effect.md), and [embedded apps](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/sdk/effect.md).
+We also offer Effect APIs for [plugins](https://redcodecli.github.io/redcode-docs/build/plugins/effect.md),
+[clients](https://redcodecli.github.io/redcode-docs/build/client/effect.md), and [embedded apps](https://redcodecli.github.io/redcode-docs/build/sdk/effect.md).
 
 <CardGroup cols={1}>
   <Card title="Extend Redcode" href="/build/plugins">

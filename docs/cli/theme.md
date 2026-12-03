@@ -9,11 +9,11 @@ Redcode comes with many built-in themes for light and dark modes. Choose one in 
 
 Press `Ctrl+P`, select **Open settings**, then open **Theme**. The default theme is `redcode`. The previous default is still available as `opencode-classic`.
 
-You can also set the theme and mode in your global [CLI settings](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md):
+You can also set the theme and mode in your global [CLI settings](https://redcodecli.github.io/redcode-docs/cli/config.md):
 
 ```json title="~/.config/redcode/cli.json"
 {
-  "$schema": "https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md",
+  "$schema": "https://redcodecli.github.io/redcode-docs/cli/config.md",
   "theme": {
     "name": "tokyonight",
     "mode": "dark"
@@ -57,7 +57,7 @@ Redcode reads `.json` files only. A theme closer to the current directory replac
 
 ## Using themes in plugins
 
-[TUI plugins](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/cli.md) read resolved colors through `context.theme` and the active mode through `context.themeMode`. Use semantic tokens so your plugin follows the selected theme:
+[TUI plugins](https://redcodecli.github.io/redcode-docs/build/plugins/cli.md) read resolved colors through `context.theme` and the active mode through `context.themeMode`. Use semantic tokens so your plugin follows the selected theme:
 
 ```tsx title="Inside a TUI plugin component"
 import { usePlugin } from "@opencode/plugin/tui"

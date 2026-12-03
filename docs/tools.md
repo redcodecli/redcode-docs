@@ -32,7 +32,7 @@ Read src/server.ts starting at line 120 and return at most 80 lines.
 Text reads contain numbered lines and are limited to 2,000 lines and 50 KiB per
 page. Individual lines are shortened after 2,000 characters. The tool also
 passes PNG, JPEG, GIF, WebP, and PDF files to the model, up to 20 MiB of source
-data. Other binary files fail. See [Attachments](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/attachments.md) for supported
+data. Other binary files fail. See [Attachments](https://redcodecli.github.io/redcode-docs/attachments.md) for supported
 media and image processing.
 
 Permission: `read` with the normalized path as its resource.
@@ -104,9 +104,9 @@ and `write` instead. Permission: `edit` with every affected path as a resource.
 
 Paths outside the active Location or its project worktree are also checked
 against `external_directory`, which is allowed by default. See
-[Permissions](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/permissions.md) for path normalization, rule order, and saved
+[Permissions](https://redcodecli.github.io/redcode-docs/permissions.md) for path normalization, rule order, and saved
 approvals. To make outside material
-available by name, configure [References](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/references.md).
+available by name, configure [References](https://redcodecli.github.io/redcode-docs/references.md).
 
 ## Commands
 
@@ -128,7 +128,7 @@ complete output is retained in a managed file.
 Permission: `shell` with each scanner-produced command as a resource. The
 scanner also checks an external working directory and directories it can infer
 from the command. Shell has the host user's filesystem, process, and network
-authority, so use narrow rules in [Permissions](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/permissions.md).
+authority, so use narrow rules in [Permissions](https://redcodecli.github.io/redcode-docs/permissions.md).
 
 ## Web
 
@@ -155,7 +155,7 @@ input is a search `query`.
 Search the web for the latest Bun release notes.
 ```
 
-Permission: `websearch` with the query as its resource. See [Web search](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/websearch.md)
+Permission: `websearch` with the query as its resource. See [Web search](https://redcodecli.github.io/redcode-docs/websearch.md)
 for providers, selection, rate limits, and disabling the tool.
 
 ## Images
@@ -165,7 +165,7 @@ for providers, selection, rate limits, and disabling the tool.
 `generate_image` creates a new image from a prompt, or edits
 existing ones. It is experimental and appears while a connected provider has an
 image model. To choose its default model, see
-[`experimental.image_generate`](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/config.md#image-generation).
+[`experimental.image_generate`](https://redcodecli.github.io/redcode-docs/config.md#image-generation).
 
 ```text
 Generate a flat app icon of a paper plane on a blue background and save it to assets/icon.png.
@@ -202,7 +202,7 @@ Load the effect skill before changing this Effect code.
 ```
 
 The ID must be in the advertised skill list or explicitly named by the user.
-Permission: `skill` with the skill ID as its resource. See [Skills](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/skills.md) for
+Permission: `skill` with the skill ID as its resource. See [Skills](https://redcodecli.github.io/redcode-docs/skills.md) for
 creation, discovery, and loading rules.
 
 ## Automation
@@ -330,13 +330,13 @@ In addition to core file, shell, web, browser, and automation tools, Redcode (by
 
 ## Extensions
 
-[MCP servers](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/mcp-servers.md) add tools whose names and inputs come from each
+[MCP servers](https://redcodecli.github.io/redcode-docs/mcp-servers.md) add tools whose names and inputs come from each
 connected server. Their permission action is `<server>_<tool>` with resource
 `*`. They are not a fixed part of the built-in catalog. By default, agents reach
 them through `execute` under the server's namespace; set `codemode: false` on a
 server to list its tools directly.
 
-[Skills](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/skills.md) add task instructions rather than new executable tools.
-[Attachments](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/attachments.md) put user-selected content into a prompt, while
-[References](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/references.md) provide named outside directories. These features
+[Skills](https://redcodecli.github.io/redcode-docs/skills.md) add task instructions rather than new executable tools.
+[Attachments](https://redcodecli.github.io/redcode-docs/attachments.md) put user-selected content into a prompt, while
+[References](https://redcodecli.github.io/redcode-docs/references.md) provide named outside directories. These features
 complement tools without bypassing their permission checks.

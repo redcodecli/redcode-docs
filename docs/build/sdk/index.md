@@ -4,11 +4,11 @@ description: "Host Redcode inside your application with @opencode/sdk, which ser
 ---
 
 `@opencode/sdk` hosts Redcode directly inside your application. Unlike the
-[network client](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/client/index.md), it assembles the Redcode server and routes API
+[network client](https://redcodecli.github.io/redcode-docs/build/client/index.md), it assembles the Redcode server and routes API
 calls through its HTTP router in memory. It opens no HTTP listener and adds no
 network hop between the client and server.
 
-For Cloudflare Durable Objects, see the [Cloudflare guide](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/sdk/cloudflare.md).
+For Cloudflare Durable Objects, see the [Cloudflare guide](https://redcodecli.github.io/redcode-docs/build/sdk/cloudflare.md).
 
 Install the SDK:
 
@@ -57,7 +57,7 @@ await redcode.worktree.remove({ projectID, directory: worktree.directory, force:
 ```
 
 Refresh discovers worktrees across known checkout roots using all available strategies. Register a custom strategy
-through a [plugin's worktree transform](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/server.md#worktrees).
+through a [plugin's worktree transform](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#worktrees).
 
 ## Stream events
 
@@ -96,5 +96,5 @@ await using redcode = await Redcode.create({ plugins: [plugin] })
 
 Call `await redcode.plugin(plugin)` to register another plugin after startup.
 
-See the [full plugins documentation](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/server.md) for plugin hooks,
+See the [full plugins documentation](https://redcodecli.github.io/redcode-docs/build/plugins/server.md) for plugin hooks,
 transforms, tools, and the complete plugin context.

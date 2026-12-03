@@ -4,8 +4,8 @@ description: "Build the GUI part of a Redcode plugin for Redcode Desktop with @o
 ---
 
 A GUI plugin adds panels, commands, settings pages, and native integrations to Redcode Desktop with the GUI plugin SDK,
-`@opencode/plugin/gui`. It is the `./gui-experimental` part of a [plugin package](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/index.md), alone or beside a
-[server part](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/server.md) and a [TUI part](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/cli.md).
+`@opencode/plugin/gui`. It is the `./gui-experimental` part of a [plugin package](https://redcodecli.github.io/redcode-docs/build/plugins/index.md), alone or beside a
+[server part](https://redcodecli.github.io/redcode-docs/build/plugins/server.md) and a [TUI part](https://redcodecli.github.io/redcode-docs/build/plugins/cli.md).
 
 <Callout type="note">
   The GUI plugin API is experimental and may change between releases. The `-experimental` export name says so in your
@@ -226,7 +226,7 @@ vite build --watch
 - An installed package's GUI changes only with its version.
 - Changing the plugin's `options` in `redcode.json(c)` reloads the plugin.
 - `redcode plugin update` replaces a package's GUI once the update finishes.
-- [**Settings > Extensions > Plugins**](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/plugins.md#desktop) lists the plugin with a switch that turns its GUI off. To
+- [**Settings > Extensions > Plugins**](https://redcodecli.github.io/redcode-docs/plugins.md#desktop) lists the plugin with a switch that turns its GUI off. To
   remove it, remove it from `redcode.json(c)` or run `redcode plugin remove <package>`.
 
 <Callout type="note">
@@ -387,7 +387,7 @@ setup(ctx) {
 ### Server client
 
 `ctx.client` is the Redcode client of the server that runs the plugin: the desktop app's own server. Use it to call
-your server part through its [RPC](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/rpc.md).
+your server part through its [RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md).
 
 ```ts
 import { Command } from "@opencode/plugin/gui"
@@ -1295,7 +1295,7 @@ activity alignment, and it does not show in a subagent's session.
 
 `show` returns the pill for one session, or `undefined` to show none there. The host runs it for each mounted
 composer, and again when what it reads changes. This plugin lists the open pull requests of each session's directory
-through its server part's [RPC](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/rpc.md), and shows them as one pill:
+through its server part's [RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md), and shows them as one pill:
 
 ```tsx
 import { createStore } from "solid-js/store"

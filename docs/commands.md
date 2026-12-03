@@ -77,7 +77,7 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Define commands under `commands` in any Redcode JSON or JSONC [configuration file](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/config.md). Each command requires a
+Define commands under `commands` in any Redcode JSON or JSONC [configuration file](https://redcodecli.github.io/redcode-docs/config.md). Each command requires a
 `template`.
 
 ```jsonc title="redcode.jsonc"

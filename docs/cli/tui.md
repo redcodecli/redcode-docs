@@ -64,7 +64,7 @@ Type `/` to list slash commands. Continue typing to filter the list, then press 
 
 Common commands include `/new`, `/sessions`, `/models`, `/agents`, `/undo`, `/redo`, and `/editor`. Press **Ctrl+P** to open the command palette for every action available in the current view.
 
-After an update, Redcode shows what's new in the release once on the home screen. Run `/highlights` to see it again, or set `"highlights": false` in [`cli.json`](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md#alerts) to stop it from opening automatically.
+After an update, Redcode shows what's new in the release once on the home screen. Run `/highlights` to see it again, or set `"highlights": false` in [`cli.json`](https://redcodecli.github.io/redcode-docs/cli/config.md#alerts) to stop it from opening automatically.
 
 ## Side questions
 
@@ -82,7 +82,7 @@ Press **Ctrl+X**, then **A** to choose an agent, or run `/agents`. Press **Shift
 
 ## Sessions
 
-Each session is a separate conversation with its own history and directory. Run `/new` or press **Ctrl+X**, then **N** to start one for a separate task; earlier sessions stay available. New sessions start in the directory you launched Redcode in, or in the current session's directory with [`session.new_location`](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md#sessions) set to `inherit`.
+Each session is a separate conversation with its own history and directory. Run `/new` or press **Ctrl+X**, then **N** to start one for a separate task; earlier sessions stay available. New sessions start in the directory you launched Redcode in, or in the current session's directory with [`session.new_location`](https://redcodecli.github.io/redcode-docs/cli/config.md#sessions) set to `inherit`.
 
 Press **Ctrl+X**, then **L** or run `/sessions` to return to an existing session. In that list, **Ctrl+A** switches between sessions in the current directory and sessions in all projects. **Ctrl+O** opens recent sessions and projects together.
 
@@ -103,4 +103,4 @@ export EDITOR="nvim"
 redcode
 ```
 
-The leader key is **Ctrl+X** by default. See [Keybinds](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/keybinds.md) to change these shortcuts.
+The leader key is **Ctrl+X** by default. See [Keybinds](https://redcodecli.github.io/redcode-docs/cli/keybinds.md) to change these shortcuts.

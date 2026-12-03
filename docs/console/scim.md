@@ -12,9 +12,9 @@ https://opencode.ai/console/scim/v2
 
 ## Before you start
 
-- Set up [SSO](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/sso.md) for the workspace.
-- [Verify](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/sso.md#verify-email-domains) every email domain your people sign in with. Directory sync only adds
-  people on a verified domain; invite anyone else from [Members](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/members.md).
+- Set up [SSO](https://redcodecli.github.io/redcode-docs/console/sso.md) for the workspace.
+- [Verify](https://redcodecli.github.io/redcode-docs/console/sso.md#verify-email-domains) every email domain your people sign in with. Directory sync only adds
+  people on a verified domain; invite anyone else from [Members](https://redcodecli.github.io/redcode-docs/console/members.md).
 
 ## Create a token
 
@@ -64,7 +64,7 @@ request.
 
 - Roles and email addresses are not changed by directory sync.
 - The last owner cannot be deactivated or deleted.
-- Workspaces with a [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) subscription cannot add members through directory sync.
+- Workspaces with a [Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscription cannot add members through directory sync.
 
 ## Groups
 
@@ -89,5 +89,5 @@ tokens.
 
 ## SSO and directory sync
 
-Once a workspace has issued a token, SSO no longer [adds members automatically](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/sso.md#automatic-membership).
+Once a workspace has issued a token, SSO no longer [adds members automatically](https://redcodecli.github.io/redcode-docs/console/sso.md#automatic-membership).
 The directory decides who belongs, even if the token is later revoked.

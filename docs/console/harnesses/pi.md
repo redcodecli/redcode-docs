@@ -7,7 +7,7 @@ description: "Use Console and Go models from the Pi coding agent."
 model. Free-tier chat models require Redcode and return HTTP `403` from Pi.
 
 <Callout>
-  The [Console CLI](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Pi with one command, including the workspace's policies, MCP
+  The [Console CLI](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-cli) sets up Pi with one command, including the workspace's policies, MCP
   servers, skills and instructions. Run `npx @opencode/console setup pi`. The steps below set it up by hand.
 </Callout>
 
@@ -18,7 +18,7 @@ model. Free-tier chat models require Redcode and return HTTP `403` from Pi.
 
 ## Configure
 
-Both providers read the key from `REDCODE_API_KEY`. Create a [personal API key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#get-an-api-key).
+Both providers read the key from `REDCODE_API_KEY`. Create a [personal API key](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#get-an-api-key).
 
 ```bash
 export REDCODE_API_KEY="oc_sk_..."
@@ -33,7 +33,7 @@ You can also run `/login` in Pi and select the provider. Pi stores the key in `~
 
 ## Go
 
-Use the `opencode-go` provider with a key from a workspace with a [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) subscription.
+Use the `opencode-go` provider with a key from a workspace with a [Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscription.
 
 ```bash
 pi --model opencode-go/kimi-k3
@@ -41,8 +41,8 @@ pi --model opencode-go/kimi-k3
 
 ## Models
 
-Select a model as `<provider>/<model-id>`, using IDs from the [Console](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#endpoints) or
-[Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md#endpoints) table. List the models Pi knows about with `--list-models`.
+Select a model as `<provider>/<model-id>`, using IDs from the [Console](https://redcodecli.github.io/redcode-docs/console/models.md#endpoints) or
+[Go](https://redcodecli.github.io/redcode-docs/console/go.md#endpoints) table. List the models Pi knows about with `--list-models`.
 
 ```bash
 pi --list-models opencode-go
@@ -61,7 +61,7 @@ Run `pi update --models` when a new Console model doesn't appear yet.
 
 ## Console MCP
 
-Pi v0.99.0 and later support MCP. Add the [Console MCP](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#console-mcp) server, then sign in from the
+Pi v0.99.0 and later support MCP. Add the [Console MCP](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-mcp) server, then sign in from the
 browser.
 
 ```bash

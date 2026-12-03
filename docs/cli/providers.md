@@ -105,7 +105,7 @@ gcloud auth application-default login
 GOOGLE_CLOUD_PROJECT=my-project redcode
 ```
 
-See [Providers](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/providers.md) for provider-specific and server-side setup.
+See [Providers](https://redcodecli.github.io/redcode-docs/providers.md) for provider-specific and server-side setup.
 
 ## Accounts
 

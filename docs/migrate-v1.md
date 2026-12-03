@@ -10,9 +10,9 @@ package-managed V1 installation before installing V2; the V2 curl installer repl
 
 V2 has three intentional breaking changes:
 
-- [Plugins](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/migrate-v1.md) use a new plugin API.
+- [Plugins](https://redcodecli.github.io/redcode-docs/build/plugins/migrate-v1.md) use a new plugin API.
 - The [server API and clients](#server-api-and-clients) have new contracts.
-- [Terminal client configuration](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md) moves from layered `tui.json(c)` files to one global `cli.json` file
+- [Terminal client configuration](https://redcodecli.github.io/redcode-docs/cli/config.md) moves from layered `tui.json(c)` files to one global `cli.json` file
   (auto-migrated).
 
 Supported V1 functionality outside those areas is intended to remain compatible with V1. Some fields accepted by the V1
@@ -25,12 +25,12 @@ compatibility bug rather than an expected migration requirement.
 
 <Callout type="tip">
   If supported V1 functionality does not work in V2, follow the issue-reporting guidance in
-  [Troubleshooting](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/troubleshooting.md) and file a compatibility issue.
+  [Troubleshooting](https://redcodecli.github.io/redcode-docs/troubleshooting.md) and file a compatibility issue.
 </Callout>
 
 ## Install V2
 
-Install the V2 terminal client with the [installation instructions](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/index.md#cli).
+Install the V2 terminal client with the [installation instructions](https://redcodecli.github.io/redcode-docs/index.md#cli).
 
 You do not need to rewrite everything before starting V2. A practical migration is:
 
@@ -67,7 +67,7 @@ file. Existing supported V1 configuration is intended to keep working, so you do
 V2.
 
 As in V1, system configuration and macOS managed preferences have the highest precedence, so their settings override
-global and project files. Their [policies](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/policies.md#precedence), including migrated `enabled_providers` and
+global and project files. Their [policies](https://redcodecli.github.io/redcode-docs/policies.md#precedence), including migrated `enabled_providers` and
 `disabled_providers`, also outrank global and project policies. Overriding a setting cannot stop users from adding
 providers, MCP servers, agents, or plugins, so express admin-enforced restrictions as `policies` rather
 than ordinary settings such as `permissions`.
@@ -122,10 +122,10 @@ V1 groups permission effects by tool. V2 uses one ordered `permissions` array, m
 ```
 
 Permission actions also changed: `bash` is now `shell`, `task` is now `subagent`, and `write` and `patch` are now `edit`.
-See [Permissions](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/permissions.md) for the ordered V2 rule format.
+See [Permissions](https://redcodecli.github.io/redcode-docs/permissions.md) for the ordered V2 rule format.
 
 Todos are off by default in V2. To turn them on, use the experimental flag. It may change or be removed in a future
-release; see [Experimental](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/config.md#experimental).
+release; see [Experimental](https://redcodecli.github.io/redcode-docs/config.md#experimental).
 
 ```jsonc
 {
@@ -179,7 +179,7 @@ V2 config:
 `prompt` becomes `system`, `disable` becomes `disabled`, and a separate `variant` joins the model reference after `#`.
 `maxSteps` becomes `steps`. Entries from the old `mode` map become primary agents.
 
-Agent [`request.body`](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/agents.md#request) is kept but not sent to the model, so V1 `temperature`, `top_p`, and `options`
+Agent [`request.body`](https://redcodecli.github.io/redcode-docs/agents.md#request) is kept but not sent to the model, so V1 `temperature`, `top_p`, and `options`
 have no effect there. Set them on a model variant instead. DeepSeek only applies `temperature` with thinking off, so
 this variant turns thinking off too:
 
@@ -200,7 +200,7 @@ this variant turns thinking off too:
 }
 ```
 
-Use `body` for provider JSON fields and `settings` for provider package options. See [model options](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/models.md#options).
+Use `body` for provider JSON fields and `settings` for provider package options. See [model options](https://redcodecli.github.io/redcode-docs/models.md#options).
 
 ### Snapshots
 
@@ -263,7 +263,7 @@ V2 groups servers under `mcp.servers`, replaces `enabled` with the inverse `disa
 
 Remote OAuth fields use snake case: `clientId` becomes `client_id`, `clientSecret` becomes `client_secret`,
 `callbackPort` becomes `callback_port`, and `redirectUri` becomes `redirect_uri`. The V1 `experimental.mcp_timeout` value
-also becomes the default `mcp.timeout.catalog` and `mcp.timeout.execution` values. See [MCP servers](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/mcp-servers.md).
+also becomes the default `mcp.timeout.catalog` and `mcp.timeout.execution` values. See [MCP servers](https://redcodecli.github.io/redcode-docs/mcp-servers.md).
 
 ### Compaction
 
@@ -293,7 +293,7 @@ The V1 token count carries over as is. V2 also accepts a percentage of the model
 which fits models with different window sizes.
 
 `auto` keeps its name. V2 has no native `tail_turns` or `prune` field; both legacy fields are ignored with a warning. Recent
-context is retained by token budget instead. See [Compaction](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/compaction.md).
+context is retained by token budget instead. See [Compaction](https://redcodecli.github.io/redcode-docs/compaction.md).
 
 ### Skills
 
@@ -314,7 +314,7 @@ V1 separates extra skill paths and URLs. V2 combines both into one ordered array
 }
 ```
 
-Existing skill files and automatic `.redcode/skills/` discovery do not change. See [Skills](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/skills.md).
+Existing skill files and automatic `.redcode/skills/` discovery do not change. See [Skills](https://redcodecli.github.io/redcode-docs/skills.md).
 
 ### Commands
 
@@ -347,7 +347,7 @@ Rename the singular `command` map to `commands` and `subtask` to `subagent`. Joi
 
 `template`, `description`, and `agent` keep their names. Legacy `subtask` remains accepted; delegated commands now run
 automatically in the background and report their results to the parent session. Existing Markdown command definitions remain supported.
-See [Commands](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/commands.md).
+See [Commands](https://redcodecli.github.io/redcode-docs/commands.md).
 
 ### References
 
@@ -362,7 +362,7 @@ Rename the deprecated singular `reference` map to `references`:
 ```
 
 V1 already accepts `references`, so no change is needed when the file uses it. Reference entries keep the
-same shapes. See [References](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/references.md).
+same shapes. See [References](https://redcodecli.github.io/redcode-docs/references.md).
 
 ### Providers
 
@@ -398,7 +398,7 @@ Rename the singular `provider` map to `providers`. V2 separates the runtime pack
 
 V1 `npm` becomes `package`, and AI SDK packages receive the `aisdk:` prefix. `api` becomes `settings.baseURL`. Provider
 `options` are separated into `settings`, `headers`, and `body` according to their request role. `options.setCacheKey`
-becomes `compatibility.supportsPromptCacheKey` on the provider. See [Providers](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/providers.md).
+becomes `compatibility.supportsPromptCacheKey` on the provider. See [Providers](https://redcodecli.github.io/redcode-docs/providers.md).
 
 V2 consolidated two legacy provider namespaces:
 
@@ -445,7 +445,7 @@ Models remain nested under their provider, but several model fields become more 
 }
 ```
 
-See [Models](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/models.md) for the complete native model shape.
+See [Models](https://redcodecli.github.io/redcode-docs/models.md) for the complete native model shape.
 
 ### Supported fields without direct native equivalents
 
@@ -456,7 +456,7 @@ V2 accepts and preserves `lsp` configuration, but it does not run language serve
 diagnostics. Replace workflows that depend on those capabilities with the project's lint, typecheck, or compiler commands.
 
 The V1 provider filters do not have one-to-one native V2 config fields, but their behavior remains supported through
-[policies](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/policies.md):
+[policies](https://redcodecli.github.io/redcode-docs/policies.md):
 
 - `enabled_providers` becomes an internal deny-by-default provider policy followed by allows for the listed providers.
 - `disabled_providers` becomes internal deny policies for the listed providers.
@@ -483,7 +483,7 @@ they are not mistaken for active configuration:
   `status`, and boolean `interleaved`.
 
 Ignoring these fields is intentional and is not a compatibility regression. If V2 does not preserve behavior identified
-as supported elsewhere in this guide, follow the issue-reporting guidance in [Troubleshooting](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/troubleshooting.md).
+as supported elsewhere in this guide, follow the issue-reporting guidance in [Troubleshooting](https://redcodecli.github.io/redcode-docs/troubleshooting.md).
 
 ### Agent files
 
@@ -508,7 +508,7 @@ When converting the frontmatter to native V2 fields:
 V1 agent frontmatter is deprecated but still translated automatically. Each file is read as one format. A file that
 uses any of `permissions`, `request`, `system`, or `disabled` is read as V2, and V1 fields in it, such as `tools`,
 `permission`, or `temperature`, are ignored with a warning in the log. Other files that use V1 fields are read
-as V1. Convert a file's frontmatter all at once rather than mixing the two formats. See [Agents](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/agents.md).
+as V1. Convert a file's frontmatter all at once rather than mixing the two formats. See [Agents](https://redcodecli.github.io/redcode-docs/agents.md).
 
 ### Command files
 
@@ -534,7 +534,7 @@ model: anthropic/claude-sonnet-5-5#high
 subagent: true
 ```
 
-See [Commands](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/commands.md).
+See [Commands](https://redcodecli.github.io/redcode-docs/commands.md).
 
 ### Skill files
 
@@ -546,7 +546,7 @@ V2 discovers skills from both `.redcode/skill/` and `.redcode/skills/`. The pref
 
 Move the complete skill directory, not only `SKILL.md`, so relative scripts, references, and other supporting files remain
 available. Keep the directory name stable to preserve the skill ID. Existing skill frontmatter and Markdown bodies do not
-require a V2 rewrite. See [Skills](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/skills.md).
+require a V2 rewrite. See [Skills](https://redcodecli.github.io/redcode-docs/skills.md).
 
 ### Instruction files
 
@@ -557,7 +557,7 @@ V2 keeps the V1 `CLAUDE.md` fallback: a directory without `AGENTS.md` uses its `
 stands in for a missing global `AGENTS.md`. `REDCODE_DISABLE_CLAUDE_CODE` skips every `CLAUDE.md`, and so does
 `REDCODE_DISABLE_CLAUDE_CODE_PROMPT`, which in V1 skipped only `~/.claude/CLAUDE.md`. Unlike V1, which stopped at the
 first file name found anywhere up the tree, V2 picks per directory, so an `AGENTS.md` at the root no longer hides a
-nested `CLAUDE.md`. See [Instructions](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/instructions.md).
+nested `CLAUDE.md`. See [Instructions](https://redcodecli.github.io/redcode-docs/instructions.md).
 
 ## Terminal client configuration
 
@@ -570,9 +570,9 @@ V2 replaces layered V1 `tui.json(c)` files with one global terminal client confi
 The terminal client owns this file; the background service does not load it. When `cli.json` is absent, the first V2
 terminal client startup migrates supported global `tui.json` settings and persisted preferences while leaving V1 files
 unchanged. Project-local client configuration is not migrated because V2 client configuration is global. See
-[CLI settings](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md) for the current client settings reference.
+[CLI settings](https://redcodecli.github.io/redcode-docs/cli/config.md) for the current client settings reference.
 
-After `cli.json` exists, edits to `tui.json` are ignored. See [Legacy `tui.json`](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md#legacy-tuijson).
+After `cli.json` exists, edits to `tui.json` are ignored. See [Legacy `tui.json`](https://redcodecli.github.io/redcode-docs/cli/config.md#legacy-tuijson).
 
 ## Plugins
 
@@ -604,14 +604,14 @@ Configured local paths must be directories, so move the ported plugin to `./plug
 </Callout>
 
 Port entrypoints, hooks, tools, events, and package exports with the dedicated
-[plugin migration guide](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/migrate-v1.md).
+[plugin migration guide](https://redcodecli.github.io/redcode-docs/build/plugins/migrate-v1.md).
 
 ## Server API and clients
 
 Redcode 2 has a revised, more ergonomic server API and a new set of clients. Integrations that call the V1 server API
 must migrate to the V2 API.
 
-Use the `__REDCODE_CLIENT__` package to access the released V2 API. See the generated [API reference](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/api.md) for its
+Use the `__REDCODE_CLIENT__` package to access the released V2 API. See the generated [API reference](https://redcodecli.github.io/redcode-docs/api.md) for its
 endpoints, request types, and responses.
 
 ### Server authentication
@@ -629,7 +629,7 @@ REDCODE_SERVER_USERNAME=alice REDCODE_SERVER_PASSWORD=secret redcode serve
 REDCODE_PASSWORD=secret redcode serve
 ```
 
-See [Web](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/web.md#authentication).
+See [Web](https://redcodecli.github.io/redcode-docs/cli/web.md#authentication).
 
 ## Verify your setup
 

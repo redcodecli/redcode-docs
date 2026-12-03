@@ -82,7 +82,7 @@ const plugin = Plugin.define({
 yield* redcode.plugin(plugin)
 ```
 
-See the [full Effect plugins documentation](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/effect.md) for plugin
+See the [full Effect plugins documentation](https://redcodecli.github.io/redcode-docs/build/plugins/effect.md) for plugin
 hooks, transforms, tools, and the complete plugin context.
 
 ## Layer

@@ -64,12 +64,12 @@ the payment method when you subscribe, or later in **Manage subscription**. This
 - Renewals take the price from your credit when the period ends. If there isn't enough, Go stays active while the
   renewal retries 1, 3, and 7 days after the period ends, and again as soon as enough credit is added. If the last
   retry fails, Go ends.
-- Workspaces on [invoiced billing](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/billing.md#invoiced-billing) can't pay for Go with credit.
+- Workspaces on [invoiced billing](https://redcodecli.github.io/redcode-docs/console/billing.md#invoiced-billing) can't pay for Go with credit.
 - A refund of a Go payment made with credit goes back to your credit and ends that Go period.
 
 ## Where can I use it?
 
-Redcode Go is designed for [Redcode](https://github.com/redcodecli/redcodecli) and other coding agents
+Redcode Go is designed for [Redcode](https://redcodecli.github.io/redcode-docs/) and other coding agents
 that produce similar types of requests. Traffic is monitored for abuse that
 degrades the experience for other users.
 
@@ -84,7 +84,7 @@ Your client should:
 [Decision](#decision-models) and [embedding](#embedding-models) requests don't need `x-opencode-session`, so any
 client, such as a RAG library, a memory provider or a script, can call them with your Go key.
 
-See [Harnesses](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md) to set up Go in Claude Code, Codex, Hermes, OpenClaw, Pi, and Raycast.
+See [Harnesses](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md) to set up Go in Claude Code, Codex, Hermes, OpenClaw, Pi, and Raycast.
 
 ### Validated clients
 
@@ -127,7 +127,7 @@ Switching models draws from the same allowance. If you reach a limit, you can us
 
 Each model's [monthly limit](https://opencode.ai/console/go#limits) shows how much usage your plan covers if you use only that model over the month.
 For example, $1.50 of usage on a model with a $15 limit uses 10% of your monthly allowance. So does $6 on a model
-with a $60 limit. Go responses report how much each request counted in [`opencode.allowance`](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/inference.md#cost).
+with a $60 limit. Go responses report how much each request counted in [`opencode.allowance`](https://redcodecli.github.io/redcode-docs/console/api/inference.md#cost).
 
 [Token prices](https://opencode.ai/console/go#pricing) are per 1M tokens and are the same for Go, Go Plus, and Go Teams.
 
@@ -157,7 +157,7 @@ Usage limits may change as we learn from early usage and feedback.
 ### Usage beyond limits
 
 If you also have credits in your Console balance, you can turn on **Extra Usage** on the
-**Go** page. When enabled, Go will fall back to your [pay-as-you-go balance](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#pricing)
+**Go** page. When enabled, Go will fall back to your [pay-as-you-go balance](https://redcodecli.github.io/redcode-docs/console/models.md#pricing)
 after you've reached your usage limits instead of blocking requests.
 
 Go Teams starts with **Extra Usage** on, and you can turn it off or on again on the **Go** page.
@@ -177,10 +177,10 @@ For these models, you still get a little more than if you paid the model provide
 You can also access Go models through the API at `https://opencode.ai/inference/go`. See each model's
 [ID, path and AI SDK package](https://opencode.ai/console/go#api). Each model is listed with its native API, but every
 text model also works through the other APIs, which Console translates. See
-[Base URLs](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#base-urls) for the full set.
+[Base URLs](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#base-urls) for the full set.
 
 These AI SDK packages are for applications calling Go directly. To use Go in Redcode, connect with `/connect` and set
-the [model](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/models.md) using the format `opencode-go/<model-id>`:
+the [model](https://redcodecli.github.io/redcode-docs/models.md) using the format `opencode-go/<model-id>`:
 
 ```jsonc title="redcode.jsonc"
 {
@@ -197,12 +197,12 @@ Fetch the full list of available models and their metadata from the models endpo
 curl https://opencode.ai/inference/go/v1/models
 ```
 
-See the [model list API](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/models.md) for every field in the response, including Go's monthly usage limits.
+See the [model list API](https://redcodecli.github.io/redcode-docs/console/api/models.md) for every field in the response, including Go's monthly usage limits.
 
 ### Decision models
 
 Decision models answer typed questions about a `state` instead of generating text. Send the same System One request
-as on [Console models](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#jev) to `https://opencode.ai/inference/go/systemone/v1/systemone` with your Go
+as on [Console models](https://redcodecli.github.io/redcode-docs/console/models.md#jev) to `https://opencode.ai/inference/go/systemone/v1/systemone` with your Go
 key:
 
 ```bash
@@ -230,8 +230,8 @@ curl https://opencode.ai/inference/go/systemone/v1/systemone \
 
 - Prices are per 1M tokens.
 - Requests in OpenAI's Decisions format work at `https://opencode.ai/inference/go/openai/v1/decisions`.
-- See [Jev](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#jev) for question types, and
-  [GPT 6 Luna Decision and Gemini Decision 1](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#gpt-6-luna-decision-and-gemini-decision-1) for images,
+- See [Jev](https://redcodecli.github.io/redcode-docs/console/models.md#jev) for question types, and
+  [GPT 6 Luna Decision and Gemini Decision 1](https://redcodecli.github.io/redcode-docs/console/models.md#gpt-6-luna-decision-and-gemini-decision-1) for images,
   audio, video, and PDFs in `state`.
 
 ### Embedding models
@@ -256,7 +256,7 @@ curl https://opencode.ai/inference/go/openai/v1/embeddings \
 | Gemini Embedding 2     | gemini-embedding-2     | $0.20 |
 
 - Prices are per 1M input tokens.
-- The request also takes `dimensions` and `encoding_format`. See [Embedding models](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#embedding-models).
+- The request also takes `dimensions` and `encoding_format`. See [Embedding models](https://redcodecli.github.io/redcode-docs/console/models.md#embedding-models).
 
 ### Usage
 
@@ -268,7 +268,7 @@ curl https://opencode.ai/inference/go/v1/usage \
 ```
 
 Use the same key you use for Go. On Go and Go Plus, that is the subscriber's
-[personal API key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/index.md#personal-api-keys) or a [service account key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/index.md#service-accounts). On Go
+[personal API key](https://redcodecli.github.io/redcode-docs/console/api/index.md#personal-api-keys) or a [service account key](https://redcodecli.github.io/redcode-docs/console/api/index.md#service-accounts). On Go
 Teams, it is any member's personal API key.
 
 The response has one meter for each limit: `rolling` for the 5-hour limit, `weekly`, and `monthly`.

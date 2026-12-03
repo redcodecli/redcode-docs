@@ -6,7 +6,7 @@ description: "Connect your own model provider accounts to a Redcode Console work
 Connect provider accounts you already pay for, such as Anthropic, OpenAI, or AWS Bedrock, and share their models
 with everyone in the workspace. Console stores the credential and serves each provider through its gateway, so members
 use the models without ever seeing the provider key. The same gateway is available to your own tools through the
-[Providers API](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/providers.md).
+[Providers API](https://redcodecli.github.io/redcode-docs/console/api/providers.md).
 
 Owners and admins manage providers from the **Providers** tab. Members get the enabled models in Redcode after
 running `/connect`.
@@ -64,7 +64,7 @@ Click a model to edit it. Changes are saved when you close the panel.
 ### Custom pricing
 
 Catalog models start with the provider's list price. If you have negotiated pricing, for example a discount on your
-OpenAI contract, override the prices under **Cost Tiers** so usage reports and [budgets](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/budgets.md) match what
+OpenAI contract, override the prices under **Cost Tiers** so usage reports and [budgets](https://redcodecli.github.io/redcode-docs/console/budgets.md) match what
 you actually pay.
 
 | Field            | List price | Your price |
@@ -85,7 +85,7 @@ Click **Add Model** to add a model the catalog doesn't include, with its **Displ
 
 ## Redcode models
 
-The **Models** tab manages the [models](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md) Console provides, which are paid from workspace credits. It
+The **Models** tab manages the [models](https://redcodecli.github.io/redcode-docs/console/models.md) Console provides, which are paid from workspace credits. It
 works like a provider page:
 
 - Turn individual models on or off.
@@ -206,6 +206,6 @@ To rotate a key, click the credential on the provider page and enter the new one
 ## Billing
 
 The provider bills you for tokens; Console does not charge credits for them. Console still records each request and
-its cost using the model's pricing, so usage reports and [budgets](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/budgets.md) include it.
+its cost using the model's pricing, so usage reports and [budgets](https://redcodecli.github.io/redcode-docs/console/budgets.md) include it.
 
-To call a provider from your own tools instead of Redcode, use the [Providers API](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/providers.md).
+To call a provider from your own tools instead of Redcode, use the [Providers API](https://redcodecli.github.io/redcode-docs/console/api/providers.md).

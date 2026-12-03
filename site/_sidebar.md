@@ -1,0 +1,48 @@
+- **Getting Started**
+  - [Overview](index.md)
+  - [Features](features.md)
+  - [Agent Harness](harness.md)
+  - [Android App](android.md)
+
+- **Core Configuration**
+  - [Configuration (`redcode.json`)](config.md)
+  - [Providers](providers.md)
+  - [Models](models.md)
+  - [Agents](agents.md)
+  - [Tools](tools.md)
+  - [Commands](commands.md)
+  - [Skills](skills.md)
+  - [MCP Servers](mcp-servers.md)
+  - [Permissions](permissions.md)
+  - [Instructions (`AGENTS.md`)](instructions.md)
+  - [References](references.md)
+  - [Compaction](compaction.md)
+  - [Snapshots](snapshots.md)
+  - [Formatters](formatters.md)
+  - [Themes](themes.md)
+  - [Network & Proxy](network.md)
+  - [Plugins](plugins.md)
+  - [Policies](policies.md)
+  - [Enterprise](enterprise.md)
+
+- **CLI & Interfaces**
+  - [CLI Reference](cli/index.md)
+  - [CLI Settings (`cli.json`)](cli/config.md)
+  - [TUI](cli/tui.md)
+  - [Web & Serve](cli/web.md)
+  - [Keybinds](cli/keybinds.md)
+  - [CLI Commands](cli/commands.md)
+  - [CLI Providers](cli/providers.md)
+  - [CLI Plugins](cli/plugins.md)
+  - [CLI Theme](cli/theme.md)
+  - [ACP Protocol](cli/acp.md)
+
+- **API, SDK & Plugins**
+  - [HTTP API](api.md)
+  - [Client SDK](build/client/index.md)
+  - [Embedded SDK](build/sdk/index.md)
+  - [Building Plugins](build/plugins/index.md)
+
+- **Support**
+  - [Troubleshooting](troubleshooting.md)
+  - [LLMs Index (`llms.txt`)](llms.txt)

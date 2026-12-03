@@ -7,7 +7,7 @@ Codex speaks the OpenAI Responses API. Point it at Console and use any paid or G
 open models. Console translates the request for models that don't accept Responses.
 
 <Callout>
-  The [Console CLI](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Codex with one command, including the workspace's policies,
+  The [Console CLI](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-cli) sets up Codex with one command, including the workspace's policies,
   MCP servers, skills and instructions. Run `npx @opencode/console setup codex`. The steps below set it up by hand.
 </Callout>
 
@@ -27,7 +27,7 @@ wire_api = "responses"
 ```
 
 Codex appends `/responses` to the base URL and reads the key from `env_key`. Create a
-[personal API key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#get-an-api-key), then export it.
+[personal API key](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#get-an-api-key), then export it.
 
 ```bash
 export REDCODE_API_KEY="oc_sk_..."
@@ -40,7 +40,7 @@ codex
 
 ## Go
 
-Use the Go base URL and a key from a workspace with a [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) subscription.
+Use the Go base URL and a key from a workspace with a [Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscription.
 
 ```toml title="~/.codex/config.toml"
 model = "kimi-k3"
@@ -55,7 +55,7 @@ wire_api = "responses"
 
 ## Models
 
-Set `model` to any model ID from the [Console](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#endpoints) or [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md#endpoints) table. Override
+Set `model` to any model ID from the [Console](https://redcodecli.github.io/redcode-docs/console/models.md#endpoints) or [Go](https://redcodecli.github.io/redcode-docs/console/go.md#endpoints) table. Override
 it for one run with `--model`.
 
 ```bash
@@ -81,7 +81,7 @@ codex --profile go
 
 ## Console MCP
 
-Add the [Console MCP](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/harnesses/index.md#console-mcp) server and sign in from the browser.
+Add the [Console MCP](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-mcp) server and sign in from the browser.
 
 ```bash
 codex mcp add opencode-console --url https://opencode.ai/console/mcp

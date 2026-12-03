@@ -97,7 +97,7 @@ living on a separate `client` property.
 the plugin may observe. Read the session or event data when that distinction matters.
 
 The context exposes many more domains than the table lists, including commands, integrations, MCP servers, references,
-skills, storage, VCS, worktrees, and web search. See the [complete plugin context](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/server.md#api).
+skills, storage, VCS, worktrees, and web search. See the [complete plugin context](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#api).
 
 ### Migrate the catalog domain
 
@@ -122,7 +122,7 @@ await ctx.provider.transform((editor) => {
 })
 ```
 
-See [Providers](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/server.md#providers) and [Models](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/server.md#models) for the full editor APIs.
+See [Providers](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#providers) and [Models](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#models) for the full editor APIs.
 
 ## Register hooks in `setup`
 
@@ -396,6 +396,6 @@ For each plugin:
 4. Test plugin options and persisted state with a clean project.
 5. For a published package, test the installed package rather than only a workspace-linked copy.
 
-See [Server](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/server.md) for the full Promise API, [Effect plugins](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/effect.md) for the Effect
-entrypoint, [plugin RPC](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/rpc.md) for custom methods and events, and [TUI plugins](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/cli.md) for
+See [Server](https://redcodecli.github.io/redcode-docs/build/plugins/server.md) for the full Promise API, [Effect plugins](https://redcodecli.github.io/redcode-docs/build/plugins/effect.md) for the Effect
+entrypoint, [plugin RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md) for custom methods and events, and [TUI plugins](https://redcodecli.github.io/redcode-docs/build/plugins/cli.md) for
 the terminal UI.

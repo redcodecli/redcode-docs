@@ -6,7 +6,7 @@ description: "Connect your application to a Redcode server with __REDCODE_CLIENT
 `__REDCODE_CLIENT__` is the TypeScript client for the Redcode HTTP
 API. Use it when your application connects to a Redcode server over the
 network. Its native types and methods are generated from the same contract as the
-[API reference](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/api.md). Plugin RPC types come from imported RPC definitions.
+[API reference](https://redcodecli.github.io/redcode-docs/api.md). Plugin RPC types come from imported RPC definitions.
 
 ## Install
 
@@ -140,7 +140,7 @@ and end that listener. Native and typed subscriptions receive the same normal
 do not replay missed events.
 
 The server plugin must be configured and implement the RPC; importing a
-definition does not register it. See [plugin RPC](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/rpc.md) for the
+definition does not register it. See [plugin RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md) for the
 definition and registration API. Any HTTP client can also invoke the generic
 `POST /api/rpc/{rpcID}/{method}` route with `{ "input": ... }` and receive
 `{ "output": ... }`. Omitted input/output fields represent no value.

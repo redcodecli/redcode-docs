@@ -210,7 +210,7 @@ export default Plugin.define({
 })
 ```
 
-A [GUI plugin](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/gui/index.md) reads the client of the desktop app's own server from `ctx.client`:
+A [GUI plugin](https://redcodecli.github.io/redcode-docs/build/plugins/gui/index.md) reads the client of the desktop app's own server from `ctx.client`:
 
 ```tsx title="src/gui.tsx"
 import { Command, Plugin } from "@opencode/plugin/gui"

@@ -11,7 +11,7 @@ Go catalogs in OpenAI's list shape.
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------- |
 | [`/console/api/v1/models`](#console-model-list)     | Every provider and model the caller can use, with the workspace's edits applied.               | Required |
 | [`/inference/v1/models`](#inference-model-lists)    | Redcode Models. Every public model without a key; with one, the models its workspace can use. | Optional |
-| [`/inference/go/v1/models`](#inference-model-lists) | [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) models, in the same shapes.                                                  | Optional |
+| [`/inference/go/v1/models`](#inference-model-lists) | [Go](https://redcodecli.github.io/redcode-docs/console/go.md) models, in the same shapes.                                                  | Optional |
 
 Use the Console list when your client should offer the same models Redcode does, connected providers included. Use an
 inference list when you only need Redcode Models or Go, or when you have no key yet and want the public catalog.
@@ -26,8 +26,8 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
-Any workspace member can call it: from a browser session, a Redcode login, a [personal API key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/index.md#personal-api-keys),
-or a [service account key](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/index.md#service-accounts) with **Models › Read**. It uses the same rules as the Redcode
+Any workspace member can call it: from a browser session, a Redcode login, a [personal API key](https://redcodecli.github.io/redcode-docs/console/api/index.md#personal-api-keys),
+or a [service account key](https://redcodecli.github.io/redcode-docs/console/api/index.md#service-accounts) with **Models › Read**. It uses the same rules as the Redcode
 config Console generates, so the list matches what `/models` shows in Redcode. The response is never cached
 (`Cache-Control: private, no-store`).
 
@@ -37,9 +37,9 @@ The response is an object keyed by provider ID, which is the ID Redcode uses.
 
 | Provider ID                 | Provider                                                                                                                         |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `redcode`                  | [Redcode Models](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md), paid from workspace credits.                                                                 |
-| `opencode-go`               | [Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) models. Only present with a Go subscription.                                                                   |
-| `console-<connection slug>` | A [connection](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/providers.md) the workspace added, such as `console-openai`, `console-anthropic`, or `console-aws-bedrock`. |
+| `redcode`                  | [Redcode Models](https://redcodecli.github.io/redcode-docs/console/models.md), paid from workspace credits.                                                                 |
+| `opencode-go`               | [Go](https://redcodecli.github.io/redcode-docs/console/go.md) models. Only present with a Go subscription.                                                                   |
+| `console-<connection slug>` | A [connection](https://redcodecli.github.io/redcode-docs/console/providers.md) the workspace added, such as `console-openai`, `console-anthropic`, or `console-aws-bedrock`. |
 
 Each provider has `id`, `name`, and `models`. `name` is the name Redcode shows, usually the workspace name followed by
 the provider name. `models` is an object keyed by model ID.
@@ -125,17 +125,17 @@ deprecated, are left out.
 
 `api` has one entry, keyed by the protocol the model speaks: `chat-completions` for OpenAI Chat Completions, `responses`
 for OpenAI Responses, `messages` for Anthropic Messages, `generate-content` for Gemini, and `embeddings` for
-[OpenAI Embeddings](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#embedding-models). It is the protocol's
+[OpenAI Embeddings](https://redcodecli.github.io/redcode-docs/console/models.md#embedding-models). It is the protocol's
 models.dev entry with the vendor's URL replaced by Console's, and the other protocols left out.
 
 | Field            | Meaning                                                                                                                                                                                                                                            |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base_url`       | Where to send requests for this model. Redcode Models use `https://opencode.ai/inference/...`, Go uses `https://opencode.ai/inference/go/...`, and a connection uses its Console API URL, `https://opencode.ai/inference/custom/<connection_id>`. |
-| `sdk.aisdk`      | The AI SDK package for the protocol, the same one in the [model endpoints](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/models.md#endpoints) table.                                                                                                                                       |
+| `sdk.aisdk`      | The AI SDK package for the protocol, the same one in the [model endpoints](https://redcodecli.github.io/redcode-docs/console/models.md#endpoints) table.                                                                                                                                       |
 | `sdk.opencodeai` | The matching provider module Redcode loads.                                                                                                                                                                                                       |
 
 A model on a connection you added looks like this. Append the protocol's path, such as `/chat/completions` or
-`/responses`, as described in the [Providers API](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/api/providers.md#endpoints).
+`/responses`, as described in the [Providers API](https://redcodecli.github.io/redcode-docs/console/api/providers.md#endpoints).
 
 ```json
 "api": {

@@ -17,7 +17,7 @@ Run `/connect`, choose a provider, and enter its credentials. Then run `/models`
 
 ## Go
 
-[Redcode Go](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) is an optional subscription for coding models tested by the Redcode team. Subscribe in the
+[Redcode Go](https://redcodecli.github.io/redcode-docs/console/go.md) is an optional subscription for coding models tested by the Redcode team. Subscribe in the
 [console](https://opencode.ai/console), copy your API key, then connect it as **Redcode Go**.
 
 ```text
@@ -26,7 +26,7 @@ Run `/connect`, choose a provider, and enter its credentials. Then run `/models`
 /models
 ```
 
-See the [Go guide](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/console/go.md) for usage limits, endpoints, and privacy details.
+See the [Go guide](https://redcodecli.github.io/redcode-docs/console/go.md) for usage limits, endpoints, and privacy details.
 
 ## ChatGPT
 
@@ -91,7 +91,7 @@ The `providers` object is keyed by the provider ID used in model references, suc
 | `env` | Ordered environment variable names that can provide the credential. |
 | `package` | Runtime provider package. |
 | `canonical` | Built-in provider ID whose catalog defaults this provider inherits. |
-| `compatibility` | API quirks shared by every model of this provider. See [Compatibility](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/models.md#compatibility). |
+| `compatibility` | API quirks shared by every model of this provider. See [Compatibility](https://redcodecli.github.io/redcode-docs/models.md#compatibility). |
 | `settings` | Typed Redcode controls and JSON options passed to the runtime package. |
 | `headers` | String-valued HTTP headers added to requests. |
 | `body` | JSON fields merged into request bodies. |
@@ -307,19 +307,19 @@ ID sent to the provider.
 | `headers` | Additional string-valued request headers. |
 | `body` | Additional JSON request body fields. |
 | `capabilities` | Tool support, accepted input and output media types, temperature support, and reasoning controls. |
-| `compatibility` | API quirks for this model, overriding the provider's. See [Compatibility](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/models.md#compatibility). |
+| `compatibility` | API quirks for this model, overriding the provider's. See [Compatibility](https://redcodecli.github.io/redcode-docs/models.md#compatibility). |
 | `variants` | Named variants with their own `settings`, `headers`, and `body`. |
 | `cost` | Input, output, and optional cache pricing per million tokens. |
 | `limit` | Context, input, and output token limits. |
 | `disabled` | Removes the model from selection when `true`. |
 
-See [Models](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/models.md) for selection, defaults, capabilities, limits, costs, and variants.
+See [Models](https://redcodecli.github.io/redcode-docs/models.md) for selection, defaults, capabilities, limits, costs, and variants.
 
 ## Azure
 
 Azure's standard catalog endpoint needs a resource name in addition to its credential. Set `settings.resourceName`
 once, then connect an API key or use the Microsoft Entra ID session from the Azure CLI as described in
-[Provider accounts](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/providers.md).
+[Provider accounts](https://redcodecli.github.io/redcode-docs/cli/providers.md).
 
 ```jsonc title="redcode.jsonc"
 {
