@@ -5,7 +5,7 @@ description: "Write SKILL.md files that give Redcode agents reusable instruction
 
 Create a skill to give an agent reusable instructions for a specific task. Put a `SKILL.md` file in `.redcode/skills/<skill-id>` and describe when to use it in `description`.
 
-```markdown title=".redcode/skills/git-release/SKILL.md"
+```markdown
 ---
 name: Git Release
 description: Prepare release notes, version bumps, and GitHub releases
@@ -75,7 +75,7 @@ skills/
 
 Add more local directories or HTTP catalogs with the `skills` array in any `redcode.json` or `redcode.jsonc`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
@@ -102,7 +102,7 @@ A connected [Redcode Console](/console/index) workspace can also share skills.
 
 An HTTP catalog is a base URL with an `index.json` file:
 
-```json title="index.json"
+```json
 {
   "skills": [
     {
@@ -128,7 +128,7 @@ Each downloaded skill directory becomes a source root named after the entry, so 
 
 Use frontmatter to name the skill and control where it appears:
 
-```markdown title="SKILL.md"
+```markdown
 ---
 name: Git Release
 description: Prepare a repository release
@@ -194,7 +194,7 @@ At each model step, Redcode lists permitted skills that have a description and d
 
 The model loads a skill by calling the `skill` tool with its exact ID:
 
-```json title="skill tool input"
+```json
 {
   "id": "git-release"
 }
@@ -215,7 +215,7 @@ Supporting file contents are not loaded automatically. The agent reads them when
 
 Use the `skill` action and the skill ID as the resource. Rules run in order, and the last matching rule wins:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "permissions": [
     { "action": "skill", "resource": "*", "effect": "allow" },

@@ -284,13 +284,13 @@ configuration and the connected Console always outrank user and project files.
 
 A repository cannot re-enable a provider you deny globally:
 
-```jsonc title="~/.config/redcode/redcode.jsonc"
+```jsonc
 {
   "policies": [{ "action": "provider.use", "resource": "openai", "effect": "deny" }],
 }
 ```
 
-```jsonc title="project/redcode.jsonc"
+```jsonc
 {
   "policies": [{ "action": "provider.use", "resource": "openai", "effect": "allow" }],
 }

@@ -102,7 +102,7 @@ directory as sensitive local data.
 Snapshots are enabled by default. Set `snapshots` to `false` in your [configuration](/config#snapshots) to stop future
 filesystem capture.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "snapshots": false,

@@ -5,7 +5,7 @@ description: "Customize Redcode CLI keybinds in cli.json, and look up each comma
 
 Customize bindings in `cli.json`:
 
-```json title="cli.json"
+```json
 {
   "keybinds": {
     "leader": "ctrl+space",
@@ -104,7 +104,7 @@ Unknown command IDs are ignored.
 
 The `app.clear` command works only in [`redcode mini`](/cli/index). Press `ctrl+l` to clear the visible screen and draw the prompt again. The terminal keeps the scrollback.
 
-```json title="cli.json"
+```json
 {
   "keybinds": {
     "app.clear": "ctrl+l"

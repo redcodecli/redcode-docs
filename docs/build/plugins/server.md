@@ -7,7 +7,7 @@ The server part of a plugin runs in the Redcode server. It modifies Redcode's be
 hooks, integrations, commands, and agents. See the [Overview](/build/plugins/index) for how a plugin package is laid out,
 loaded, and published.
 
-```ts title=".redcode/plugins/example/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -64,7 +64,7 @@ setup(ctx) {
 
 Pass plugin options with the object form in `redcode.json(c)`.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "plugins": [
     {
@@ -79,7 +79,7 @@ Pass plugin options with the object form in `redcode.json(c)`.
 
 Read those values from `ctx.options` during `setup`.
 
-```ts title="plugins/company/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -100,7 +100,7 @@ completed.
 
 Sources contribute providers and immutable model definitions through `ctx.provider.transform`.
 
-```ts title="plugins/models/index.ts"
+```ts
 import { Model, Plugin, Provider } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -134,7 +134,7 @@ After provider transforms and availability are resolved, Redcode materializes th
 every model transform in order. A model policy can inspect the whole candidate collection, including newly refreshed
 sources.
 
-```ts title="plugins/model-budget/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -156,7 +156,7 @@ Captured inputs are not watched automatically. Load external data before the syn
 `reload()` after those inputs change. Here, `loadFromSource()` returns
 `{ info: Provider.Info, models: readonly Model.Info[] }` entries.
 
-```ts title="plugins/models/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -1178,7 +1178,7 @@ interface VcsDefinition {
 Register a local worktree strategy using the normal plugin lifecycle. The implementation module in this example owns
 option validation and the backend's `create`, `remove`, and `list` operations.
 
-```ts title="plugins/worktrees/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 import { makeStrategy } from "./strategy"
 
@@ -1195,7 +1195,7 @@ export default Plugin.define({
 
 Load the plugin through `plugins` and configure the common destination separately:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "worktree": { "directory": "../worktrees" },
   "plugins": [{ "package": "./plugins/worktrees", "options": {} }],
@@ -1857,7 +1857,7 @@ interface ToolHookContext {
 A plugin can support V1 and V2 from the same package entrypoint. Default export
 one object with a V1 `server()` function and a V2 `setup()` function:
 
-```ts title="src/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default {

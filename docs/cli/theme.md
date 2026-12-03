@@ -11,7 +11,7 @@ Press `Ctrl+P`, select **Open settings**, then open **Theme**. The default theme
 
 You can also set the theme and mode in your global [CLI settings](/cli/config):
 
-```json title="~/.config/redcode/cli.json"
+```json
 {
   "$schema": "/cli/config",
   "theme": {
@@ -59,7 +59,7 @@ Redcode reads `.json` files only. A theme closer to the current directory replac
 
 [TUI plugins](/build/plugins/cli) read resolved colors through `context.theme` and the active mode through `context.themeMode`. Use semantic tokens so your plugin follows the selected theme:
 
-```tsx title="Inside a TUI plugin component"
+```tsx
 import { usePlugin } from "@opencode/plugin/tui"
 
 function Status() {
@@ -89,7 +89,7 @@ The examples below show only the sections relevant to each concept. Use the them
 
 Put colors used by both modes in `base`, then override them inside `light` or `dark` when needed:
 
-```json title="theme.json (excerpt)"
+```json
 {
   "$schema": "https://opencode.ai/theme.json",
   "base": {
@@ -116,7 +116,7 @@ The complete `base` supplies every semantic token. Each mode supplies every requ
 
 A color can be a hex value, `"transparent"`, or a reference to another theme color:
 
-```json title="Inside base or a mode"
+```json
 {
   "text": {
     "base": "#eeeeee",
@@ -140,7 +140,7 @@ Hues are nine-step color scales. Every mode defines the eight base hues and thre
 
 Define all nine steps for a base hue, or alias one hue to another:
 
-```json title="Inside light or dark"
+```json
 {
   "hue": {
     "purple": {
@@ -163,7 +163,7 @@ Hue steps follow the mode's contrast direction. Light themes run from dark at `1
 
 The `categorical` array in `base` sets the ordered hues used to distinguish agents and other repeated items:
 
-```json title="Inside base"
+```json
 {
   "categorical": ["accent", "purple", "green", "blue"]
 }
@@ -184,7 +184,7 @@ Semantic tokens assign colors to UI roles. Components use these roles instead of
 
 For example, `text.muted` controls secondary text while `background.raised` defines progressively elevated surfaces:
 
-```json title="Inside base"
+```json
 {
   "text": {
     "base": "$hue.neutral.200",
@@ -211,7 +211,7 @@ Markdown keys are `text`, `heading`, `link`, `linkText`, `code`, `blockQuote`, `
 
 Actions have `primary`, `secondary`, and `destructive` variants. Actions and form fields use `base` plus optional interaction states:
 
-```json title="Inside base or a mode"
+```json
 {
   "text": {
     "action": {
@@ -231,7 +231,7 @@ The state keys are `$hovered`, `$focused`, `$pressed`, `$selected`, and `$disabl
 
 Panels, dialogs, menus, and toasts select their depth from `background.raised`. Dialogs may additionally override semantic tokens with `@dialog`:
 
-```json title="Inside base or a mode"
+```json
 {
   "@dialog": {
     "background": {

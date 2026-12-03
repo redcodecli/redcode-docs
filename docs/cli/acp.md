@@ -6,7 +6,7 @@ description: "Use Redcode with an Agent Client Protocol client."
 `redcode acp` runs Redcode as an [Agent Client Protocol](https://agentclientprotocol.com) agent, so you can use it
 from an ACP client such as Zed. This example adds Redcode to Zed:
 
-```json title="~/.config/zed/settings.json"
+```json
 {
   "agent_servers": {
     "Redcode": {

@@ -42,7 +42,7 @@ Agents and commands can also choose their own model. See [Agents](/agents) and [
 
 Set `model` in `redcode.json` or `redcode.jsonc` to choose the default for new work:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5-5",
@@ -92,7 +92,7 @@ available for every model, and an unknown variant produces a model-resolution er
 
 Define new variants, or replace catalog variants with the same ID, in the model's `variants` array:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -129,7 +129,7 @@ Each variant can contain `settings`, `headers`, and `body`. Its values are appli
 To replace a model's reasoning variants, describe its reasoning controls in `capabilities.reasoning`, using the
 [models.dev](https://models.dev) v2 shape. Redcode builds the variants for the model's package from them:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "openai": {
@@ -161,7 +161,7 @@ Variants listed in `variants` are applied on top of the ones built from `capabil
 
 Provider and model entries can customize requests with `settings`, `headers`, and `body`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "openai": {
@@ -203,7 +203,7 @@ Redcode applies provider values first, model values second, and the selected var
 
 Use `modelID` to give an API model a friendlier catalog ID:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "openai/coding-default",
@@ -243,7 +243,7 @@ These are fallback assumptions, not detected capabilities. Set accurate `capabil
 explicit values replace the fallbacks. Automatic compaction uses `limit.input` capped at `limit.context`; see
 [Window](/compaction#window). Add `disabled: true` to hide a model from the available catalog:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "openai": {
@@ -262,7 +262,7 @@ explicit values replace the fallbacks. Automatic compaction uses `limit.input` c
 For an OpenAI-compatible model that streams reasoning in a custom assistant-message field, set
 `compatibility.reasoningField`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "local": {
@@ -288,7 +288,7 @@ Redcode places prompt-cache breakpoints automatically on routes that are known t
 Claude models are served through an OpenAI-compatible proxy such as LiteLLM, Redcode cannot tell that they need
 Anthropic-style `cache_control` breakpoints. Set `compatibility.cacheFormat` on those Claude models:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "litellm": {
@@ -321,7 +321,7 @@ Redcode doesn't send a cache lifetime by default, so each provider uses its own 
 Anthropic. Set `settings.cache.ttl` on a provider or model to request a different one. A model setting overrides the
 provider setting.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "anthropic": {
@@ -354,7 +354,7 @@ write: Anthropic charges 2× the input price for a one-hour cache write and 1.25
 reasoning or whether the endpoint accepts `prompt_cache_key`. Each model is served through one API, and a field only
 takes effect when that API reads it. Other fields are ignored.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "local": {
@@ -406,7 +406,7 @@ vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct
 
 With Ollama listening at `http://127.0.0.1:11434`, select a discovered model with the `ollama` provider ID:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "ollama/gemma3:4b",
@@ -419,7 +419,7 @@ Embedding-only models are excluded.
 For another host or port, set Ollama's OpenAI-compatible URL. Discovery still uses the native Ollama API at the same
 path prefix:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "ollama": {
@@ -440,7 +440,7 @@ path prefix:
 With an unauthenticated LM Studio server at `http://127.0.0.1:1234`, select a discovered model with the `lmstudio`
 provider ID:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "lmstudio/google/gemma-4-26b-a4b",
@@ -452,7 +452,7 @@ Embedding models are excluded.
 
 For another host or port, set the OpenAI-compatible URL. Models are still discovered automatically:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "lmstudio": {
@@ -472,7 +472,7 @@ For another host or port, set the OpenAI-compatible URL. Models are still discov
 
 With vLLM listening at `http://127.0.0.1:8000`, select a discovered model with the `vllm` provider ID:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct",
@@ -487,7 +487,7 @@ such as `--enable-auto-tool-choice` and `--tool-call-parser`, which discovery do
 
 For another endpoint or an authenticated server, set its OpenAI-compatible URL:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "vllm": {
@@ -509,7 +509,7 @@ For another endpoint or an authenticated server, set its OpenAI-compatible URL:
 
 For another OpenAI-compatible server, define its provider package, endpoint, and at least one model:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "local/coder",

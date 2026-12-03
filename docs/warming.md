@@ -9,7 +9,7 @@ disabled by default.
 
 Enable warming in any [Redcode configuration file](/config):
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "warming": true,
@@ -27,7 +27,7 @@ non-warming request.
 Use the object form to change the warming prompt, idle interval, or active
 window:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "warming": {
@@ -47,7 +47,7 @@ window:
 Omitted object fields keep their defaults. For example, this changes only the
 interval:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "warming": {
     "interval": "2 minutes",
@@ -62,7 +62,7 @@ prompt cache expires. Redcode uses 90% of the model's
 [`cache.ttl`](/models#cache-lifetime) setting, so a `"5m"` cache is warmed
 every 4.5 minutes. Models without a `cache.ttl` are warmed every four minutes.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "warming": { "duration": "2 hours" },
   "providers": {
@@ -82,7 +82,7 @@ or to give them their own timing. It takes the same values as the top-level
 `warming`, except `prompt`, and overrides it. A model setting overrides the
 provider setting.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "anthropic": {
@@ -106,7 +106,7 @@ warning and falls back to the top-level `warming`.
 values greater than zero, and `interval` must be shorter than `duration`;
 otherwise Redcode skips warming and logs a warning.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "warming": {
     "interval": "30 seconds",
@@ -211,7 +211,7 @@ warming attempts during one uninterrupted 30-minute window: at minutes 4, 8,
 Set `warming` to `false` to disable it explicitly. Omitting the field also
 leaves warming disabled.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "warming": false,
 }

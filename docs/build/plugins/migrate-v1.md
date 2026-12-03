@@ -49,7 +49,7 @@ API.
 Change the package import, replace the exported plugin function with `Plugin.define`, and move initialization into
 `setup`.
 
-```ts title="V1"
+```ts
 import type { Plugin } from "@opencode-ai/plugin"
 
 export const ExamplePlugin: Plugin = async ({ directory, project, client }) => {
@@ -63,7 +63,7 @@ export const ExamplePlugin: Plugin = async ({ directory, project, client }) => {
 }
 ```
 
-```ts title="V2"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -131,7 +131,7 @@ See [Providers](/build/plugins/server#providers) and [Models](/build/plugins/ser
 V1 returns hooks by string key. V2 registers each hook on the domain that owns the operation. The callback receives one
 mutable event instead of separate `input` and `output` objects.
 
-```ts title="V1"
+```ts
 import type { Plugin } from "@opencode-ai/plugin"
 
 export const GuardPlugin: Plugin = async () => ({
@@ -146,7 +146,7 @@ export const GuardPlugin: Plugin = async () => ({
 })
 ```
 
-```ts title="V2"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -209,7 +209,7 @@ prompt sources.
 V2 separates prompt admission, model-visible context, semantic model options, and native HTTP. Choose the narrowest
 layer your plugin needs.
 
-```ts title="V1"
+```ts
 import type { Plugin } from "@opencode-ai/plugin"
 
 export const RequestPlugin: Plugin = async () => ({
@@ -226,7 +226,7 @@ export const RequestPlugin: Plugin = async () => ({
 })
 ```
 
-```ts title="V2"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -254,7 +254,7 @@ hooks can pass `{ providerID: "..." }` as the third argument to `ctx.session.hoo
 V1 returns a `tool` map built with the old `tool()` helper. V2 registers tool definitions through a synchronous
 `ctx.tool.transform` editor. Tool schemas use JSON Schema, and execution returns structured content.
 
-```ts title="V1"
+```ts
 import { tool } from "@opencode-ai/plugin"
 
 export const ToolsPlugin = async () => ({
@@ -270,7 +270,7 @@ export const ToolsPlugin = async () => ({
 })
 ```
 
-```ts title="V2"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -324,7 +324,7 @@ await ctx.model.transform((editor) => {
 V1's `event` callback becomes an async subscription to the public server event stream. Abort it from the cleanup function
 returned by `setup`.
 
-```ts title="V2"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -362,7 +362,7 @@ const settings = await ctx.storage.get("settings")
 A package can temporarily expose both implementations from one default export. V1 calls `server()` and V2 calls
 `setup()`. The APIs remain separate; this shape does not translate hooks automatically.
 
-```ts title="src/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default {

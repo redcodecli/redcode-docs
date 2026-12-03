@@ -6,7 +6,7 @@ description: "Format files after Redcode edits them, with built-in formatters su
 Redcode can format files after its `write`, `edit`, or `patch` tools change
 them. Formatters are disabled by default, so enable them in your configuration:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": true,
@@ -19,7 +19,7 @@ Set `formatter` to `true` to enable every built-in formatter. Redcode runs a
 built-in only when its executable and any project-specific requirements are
 available.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": true,
@@ -30,7 +30,7 @@ An object also enables the built-ins and lets you override them or add custom
 formatters. An empty object preserves inherited formatter settings, while `true`
 resets them to the built-ins.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": {},
@@ -74,7 +74,7 @@ to be available; definitions with extra detection rules list them below.
 For example, enabling built-ins lets Redcode discover and run a project-local
 Prettier dependency for matching files:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "formatter": true,
 }
@@ -85,7 +85,7 @@ Prettier dependency for matching files:
 Add a named entry to change a built-in or define a custom formatter. A custom
 formatter needs both `command` and `extensions` to run.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": {
@@ -113,7 +113,7 @@ formatter needs both `command` and `extensions` to run.
 All fields are optional. A built-in entry inherits omitted values, while a new
 entry without a command or extensions cannot run.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "formatter": {
     "prettier": {
@@ -129,7 +129,7 @@ entry without a command or extensions cannot run.
 `$FILE` with the file's absolute path and runs the command from the active
 project directory.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "formatter": {
     "custom": {
@@ -146,7 +146,7 @@ Redcode compares the file's final extension with `extensions`. Matching is
 case-sensitive, and compound entries such as `.part.md` do not match
 `notes.part.md` because its final extension is `.md`.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "formatter": {
     "markdown": {
@@ -162,7 +162,7 @@ stops after the first successful command. Built-ins retain their built-in
 order; custom entries follow in object order. If one exits unsuccessfully,
 Redcode logs the failure and tries the next match.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "formatter": {
     "preferred": {
@@ -182,7 +182,7 @@ Redcode logs the failure and tries the next match.
 Formatting is disabled when no config file sets `formatter`. To disable
 formatting that a lower-priority file enabled, set it to `false`.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": false,
@@ -192,7 +192,7 @@ formatting that a lower-priority file enabled, set it to `false`.
 To disable one built-in while leaving the others enabled, mark its named entry
 as disabled.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "formatter": {
     "prettier": {

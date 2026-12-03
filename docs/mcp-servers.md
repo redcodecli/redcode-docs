@@ -30,7 +30,7 @@ Remote servers use OAuth by default. If the list shows `needs authentication`, o
 
 To configure a server by hand, give it a unique name under `mcp.servers`. V2 does not place server names directly under `mcp`.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -62,7 +62,7 @@ Servers connect automatically. Use `disabled`, not an `enabled` field, to keep o
 
 A higher-precedence project config replaces the entire server object with the same name. Use different names for separate connections or accounts; otherwise repeat every required field in the override:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "mcp": {
     "servers": {
@@ -91,7 +91,7 @@ redcode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol/
 
 Use configuration for other process options such as a working directory:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -148,7 +148,7 @@ redcode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_A
 
 Use configuration for other options. Store secrets in environment variables rather than in the file:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -195,7 +195,7 @@ OAuth is enabled for remote servers unless `oauth` is `false`. Redcode discovers
 
 Most servers need only the URL:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -265,7 +265,7 @@ If the authorization server supports neither CIMD nor DCR, configure a pre-regis
 
 When a provider gives you client credentials, use V2's snake_case OAuth fields:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -305,7 +305,7 @@ redcode mcp logout sentry
 
 Timeouts are positive integer milliseconds. Set defaults under `mcp.timeout`; a server's `timeout` object overrides matching defaults.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -337,7 +337,7 @@ Timeouts are positive integer milliseconds. Set defaults under `mcp.timeout`; a 
 
 Redcode probes every server for the 2026-07-28 revision by default and falls back to the classic MCP `initialize` handshake when the server does not support it. Set a server's `protocol` to `legacy` to skip the probe:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -364,7 +364,7 @@ Probing an older local server adds a short-lived extra process and can wait up t
 
 One Redcode server can have many directories open, and each one connects to every MCP server on its own. Set `pool` to `true` to let directories with the same server settings share one connection and one tool list:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {

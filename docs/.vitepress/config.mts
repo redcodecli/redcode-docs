@@ -10,9 +10,18 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/redcode-docs/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#090b10' }],
+    ['script', {}, `(() => {
+      const m = window.matchMedia('(prefers-color-scheme: dark)');
+      const apply = () => document.documentElement.classList.toggle('dark', m.matches);
+      apply();
+      m.addEventListener('change', apply);
+    })();`],
   ],
   markdown: {
-    theme: 'github-dark-dimmed',
+    theme: {
+      light: 'github-light',
+      dark: 'github-dark-dimmed',
+    },
   },
   themeConfig: {
     logo: '/favicon.svg',

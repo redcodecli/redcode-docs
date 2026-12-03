@@ -6,7 +6,7 @@ description: "Build a Redcode plugin: one package with a server part, a TUI part
 Plugins modify Redcode's behavior and add new features. A plugin is one package with a server part, a TUI part, a GUI
 part, or any combination.
 
-```ts title=".redcode/plugins/example/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -23,7 +23,7 @@ Migrating an existing Redcode 1 plugin? Follow the [V1 plugin migration guide](/
 
 Each part is an export of the package. Every part's SDK comes from the one `@opencode/plugin` dependency.
 
-```json title="package.json"
+```json
 {
   "name": "redcode-acme-plugin",
   "version": "1.0.0",
@@ -59,7 +59,7 @@ takes the plugin's.
 Plugins under `.redcode/plugins/` load automatically, like the local example above. To load published packages or
 plugin directories from other locations, add them to `plugins` in `redcode.json(c)`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [

@@ -16,7 +16,7 @@ bun add --peer @opencode/plugin effect@4.0.1
 
 Export an Effect plugin from `.redcode/plugins/` to load it automatically.
 
-```ts title=".redcode/plugins/concise/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin/effect"
 import { Effect } from "effect"
 
@@ -33,7 +33,7 @@ export default Plugin.define({
 Published packages and plugin directories outside `.redcode/plugins/` use the same `plugins` configuration as other server
 plugins.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -51,7 +51,7 @@ plugins.
 
 See [Configure plugins](/plugins) for enablement, package resolution, and configuration precedence.
 
-```ts title="plugins/local-effect/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin/effect"
 import { Effect } from "effect"
 
@@ -155,7 +155,7 @@ interface Plugin<R = Scope.Scope> {
 
 Pass options with the object form in `redcode.json(c)`.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "plugins": [
     {
@@ -168,7 +168,7 @@ Pass options with the object form in `redcode.json(c)`.
 
 Read options from `ctx.options`. Narrow unknown values before use.
 
-```ts title="plugins/company-effect/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin/effect"
 import { Effect } from "effect"
 
@@ -188,7 +188,7 @@ Transforms synchronously edit state through an editor. Redcode applies transform
 domain. Sources contribute providers and immutable model definitions first; model transforms then edit the active
 providers' candidates. Yielding the registration keeps it in the plugin scope.
 
-```ts title="plugins/models-effect/index.ts"
+```ts
 import { Model, Plugin, Provider } from "@opencode/plugin/effect"
 import { Effect } from "effect"
 
@@ -216,7 +216,7 @@ export default Plugin.define({
 
 A model transform can enforce policy across the complete active-provider candidate collection.
 
-```ts title="plugins/model-budget-effect/index.ts"
+```ts
 effect: (ctx) =>
   Effect.gen(function* () {
     yield* ctx.model.transform((editor) => {
@@ -233,7 +233,7 @@ effect: (ctx) =>
 Call `reload` when external state used by a transform changes. Here, `loadFromSource()` returns
 `{ info: Provider.Info, models: readonly Model.Info[] }` entries; provider reloads also invalidate the entire model result.
 
-```ts title="plugins/models-effect/index.ts"
+```ts
 effect: (ctx) =>
   Effect.gen(function* () {
     const provider = ctx.provider
@@ -1544,7 +1544,7 @@ A package plugin uses the same default export as a local Effect plugin. Export t
 entrypoint and declare `effect` as a `peerDependency`. Under `devDependencies`, pin the version `@opencode/plugin` uses
 so development installs only one copy.
 
-```json title="package.json"
+```json
 {
   "name": "redcode-acme-effect-plugin",
   "version": "1.0.0",
@@ -1580,7 +1580,7 @@ share one runtime copy.
 
 The package entrypoint exports `Plugin.define` with an `effect` function.
 
-```ts title="src/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin/effect"
 import { Effect } from "effect"
 

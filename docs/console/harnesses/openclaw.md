@@ -58,7 +58,7 @@ openclaw onboard --opencode-go-api-key "$REDCODE_API_KEY"
 
 Or set it in `~/.openclaw/openclaw.json`.
 
-```json5 title="~/.openclaw/openclaw.json"
+```json5
 {
   env: { vars: { REDCODE_API_KEY: "oc_sk_..." } },
   agents: { defaults: { model: { primary: "opencode-go/kimi-k3" } } },

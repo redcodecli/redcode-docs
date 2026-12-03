@@ -5,7 +5,7 @@ description: "Turn prompts into reusable slash commands in Markdown or JSON, wit
 
 Create `.redcode/commands/review.md` to turn a prompt into `/review`:
 
-```md title=".redcode/commands/review.md"
+```md
 Review $ARGUMENTS for bugs and missing tests.
 ```
 
@@ -56,7 +56,7 @@ Put global commands in `~/.config/redcode/commands/` and project commands in `.r
 
 Only `.md` files are discovered. Nested paths become command names with `/` separators:
 
-```md title=".redcode/commands/team/review.md"
+```md
 Review $ARGUMENTS using the team's checklist.
 ```
 
@@ -65,7 +65,7 @@ but use `commands/` for new files.
 
 Add YAML frontmatter when the command needs metadata. The trimmed Markdown body is always the prompt template.
 
-```md title=".redcode/commands/review.md"
+```md
 ---
 description: Review code for correctness
 agent: plan
@@ -80,7 +80,7 @@ Review $ARGUMENTS. Report bugs first.
 Define commands under `commands` in any Redcode JSON or JSONC [configuration file](/config). Each command requires a
 `template`.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -107,7 +107,7 @@ Markdown frontmatter and JSON entries accept the same fields, except that Markdo
 
 For example, this JSON command sets every current optional field:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "commands": {
     "audit": {
@@ -127,7 +127,7 @@ Do not put `template` in Markdown frontmatter; the body supplies it.
 
 Use `$ARGUMENTS` for the complete argument string exactly as entered.
 
-```md title=".redcode/commands/component.md"
+```md
 Create a typed React component named $ARGUMENTS.
 ```
 
@@ -137,7 +137,7 @@ For `/component Account Settings`, the placeholder becomes `Account Settings`.
 
 Use `$1`, `$2`, and higher numbers for parsed positional arguments. Single or double quotes group words and are removed.
 
-```md title=".redcode/commands/check.md"
+```md
 Check $1. Focus on $2.
 ```
 
@@ -145,7 +145,7 @@ For `/check src/auth.ts "error handling"`, `$1` becomes `src/auth.ts` and `$2` b
 
 The highest-numbered placeholder consumes its argument and everything after it. Missing positions become empty strings.
 
-```md title=".redcode/commands/compare.md"
+```md
 Compare $1 with $2.
 ```
 
@@ -155,7 +155,7 @@ For `/compare api stable branch`, Redcode submits `Compare api with stable branc
 
 When a template has no `$ARGUMENTS` or positional placeholder, Redcode appends non-empty arguments after a blank line.
 
-```md title=".redcode/commands/explain.md"
+```md
 Explain this code clearly.
 ```
 
@@ -171,7 +171,7 @@ src/cache.ts
 
 Wrap a shell command in `!` followed by backticks to insert its output before the prompt is submitted.
 
-```md title=".redcode/commands/review-diff.md"
+```md
 Review this diff:
 
 !`git diff --stat && git diff`
@@ -180,7 +180,7 @@ Review this diff:
 Redcode runs each block with the configured shell in the active project location and inserts its combined output.
 Argument placeholders are expanded first:
 
-```md title=".redcode/commands/history.md"
+```md
 Summarize these commits:
 
 !`git log --oneline -$1`
@@ -199,7 +199,7 @@ For `/history 5`, the shell receives `git log --oneline -5`. Do not place untrus
 
 Stored templates do not expand `@path`; it remains ordinary prompt text.
 
-```md title=".redcode/commands/readme.md"
+```md
 Review @README.md.
 ```
 
@@ -211,7 +211,7 @@ when it submits the expanded prompt.
 Commands expand arguments and shell blocks before submitting a durable user prompt. They run in the current session by
 default.
 
-```md title=".redcode/commands/plan.md"
+```md
 ---
 agent: plan
 ---
@@ -229,7 +229,7 @@ Model selection follows these rules:
 
 For example, this command selects both its agent and an explicit model:
 
-```md title=".redcode/commands/design.md"
+```md
 ---
 agent: plan
 model: openai/gpt-6.1-sol#high
@@ -242,7 +242,7 @@ Design $ARGUMENTS.
 
 Set `subagent: true` to run a command in a background child session.
 
-```md title=".redcode/commands/audit.md"
+```md
 ---
 description: Audit changes
 agent: general
@@ -284,7 +284,7 @@ Project sources take precedence over global sources, and nearer project sources 
 A custom definition can also replace an earlier built-in command. Redcode reloads command files and configuration changes
 automatically.
 
-```md title=".redcode/commands/review.md"
+```md
 Review only the staged changes: !`git diff --cached`
 ```
 

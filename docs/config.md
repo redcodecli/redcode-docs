@@ -5,7 +5,7 @@ description: "Configure Redcode in redcode.json or redcode.jsonc, and see where 
 
 Create `redcode.jsonc` in your project to configure Redcode. Add the schema for editor validation, then set only the options you need.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5-5",
@@ -18,7 +18,7 @@ You can also ask Redcode to update this file for you.
 
 Redcode supports JSON and JSONC. Use JSONC when you want comments or trailing commas.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   // Use this model by default.
@@ -117,7 +117,7 @@ The complete Redcode configuration schema is available at
 Add the `$schema` field to your configuration file to enable validation and
 autocomplete in editors that support JSON Schema:
 
-```json title="redcode.json"
+```json
 {
   "$schema": "https://opencode.ai/config.json"
 }
@@ -570,7 +570,7 @@ You can use variable substitution in your config files to reference environment 
 
 Use `{env:VARIABLE_NAME}` to substitute environment variables:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "{env:REDCODE_MODEL}",
@@ -590,7 +590,7 @@ If the environment variable is not set, it will be replaced with an empty string
 
 Use `{file:path/to/file}` to substitute the contents of a file:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -626,7 +626,7 @@ These are useful for:
 
 All experimental settings live under the `experimental` key:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "experimental": {

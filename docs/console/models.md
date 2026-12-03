@@ -150,7 +150,7 @@ translates. See [Base URLs](/console/harnesses/index#base-urls) for the full set
 These AI SDK packages are for applications calling the endpoints directly. To select a [model](/models) in Redcode,
 use the format `opencode/<model-id>`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/gpt-6.1-sol",

@@ -29,7 +29,7 @@ hermes model
 Paste a [personal API key](/console/harnesses/index#get-an-api-key), then choose a model. Hermes saves the
 key to `~/.hermes/.env` and the selection to `~/.hermes/config.yaml`.
 
-```yaml title="~/.hermes/config.yaml"
+```yaml
 model:
   provider: opencode-go
   default: kimi-k3
@@ -59,7 +59,7 @@ hermes mcp login opencode-console
 
 Or add it to `~/.hermes/config.yaml` and run `/reload-mcp` in a session.
 
-```yaml title="~/.hermes/config.yaml"
+```yaml
 mcp_servers:
   opencode-console:
     url: https://opencode.ai/console/mcp

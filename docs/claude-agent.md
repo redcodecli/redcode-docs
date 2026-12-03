@@ -56,7 +56,7 @@ Cost depends on how Claude Code is signed in.
 Connection settings on the `claude-agent` provider are passed to Claude Code. They override the same variables set in
 your shell.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -101,7 +101,7 @@ $env:CLAUDE_CONFIG_DIR = "$HOME\.claude-2"; claude auth login
 
 Then add models that use that folder:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -132,7 +132,7 @@ CLAUDE_CONFIG_DIR="$HOME/.claude-1" claude auth login
 
 Then list the folders:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -151,7 +151,7 @@ applies to Claude subscription logins, not to `apiKey` or `authToken`.
 Claude Agent can also serve Redcode's web search with Claude Code's WebSearch, so searches count toward your Claude
 plan instead of needing a search API key. Every model can use it. Select it in `redcode.jsonc`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {

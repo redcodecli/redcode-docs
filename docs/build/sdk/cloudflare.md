@@ -50,7 +50,7 @@ constructor(state: DurableObjectState) {
 Wrangler selects Redcode's Workerd-safe implementations through the `workerd` package condition. Cloudflare may evict
 a Durable Object without running cleanup, so correctness does not depend on `close()` being called.
 
-```jsonc title="wrangler.jsonc"
+```jsonc
 {
   "compatibility_flags": ["nodejs_compat"]
 }

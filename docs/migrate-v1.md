@@ -187,7 +187,7 @@ Agent [`request.body`](/agents#request) is kept but not sent to the model, so V1
 have no effect there. Set them on a model variant instead. DeepSeek only applies `temperature` with thinking off, so
 this variant turns thinking off too:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "redcode": {

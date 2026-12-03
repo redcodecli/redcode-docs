@@ -17,7 +17,7 @@ open models. Console translates the request for models that don't accept Respons
 
 Add Console as a model provider in `~/.codex/config.toml` and make it the default.
 
-```toml title="~/.codex/config.toml"
+```toml
 model = "gpt-6.1-sol"
 model_provider = "redcode"
 
@@ -46,7 +46,7 @@ codex
 
 Use the Go base URL and a key from a workspace with a [Go](/console/go) subscription.
 
-```toml title="~/.codex/config.toml"
+```toml
 model = "kimi-k3"
 model_provider = "opencode-go"
 
@@ -74,7 +74,7 @@ for them and prints a warning, which you can ignore.
 Keep pay-as-you-go and Go side by side with a profile. Define both providers in `~/.codex/config.toml`, then add a
 profile file that switches to Go.
 
-```toml title="~/.codex/go.config.toml"
+```toml
 model = "kimi-k3"
 model_provider = "opencode-go"
 ```

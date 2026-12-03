@@ -26,7 +26,7 @@ $XDG_CONFIG_HOME/redcode/cli.json
 
 There is no project-local CLI settings file. Add the published JSON Schema for validation and autocomplete:
 
-```json title="cli.json"
+```json
 {
   "$schema": "/cli/config"
 }
@@ -62,7 +62,7 @@ values from the environment replace global values. Inline settings remain author
 ## Appearance
 Choose a theme, control interface motion, and override the terminal cursor:
 
-```json title="cli.json"
+```json
 {
   "theme": {
     "name": "tokyonight",
@@ -94,7 +94,7 @@ See [Theme](/cli/theme) for selecting and creating themes.
 
 Configure mouse capture, scrolling, editor context, pastes, and prompt image previews:
 
-```json title="cli.json"
+```json
 {
   "mouse": true,
   "scroll": {
@@ -126,7 +126,7 @@ Configure mouse capture, scrolling, editor context, pastes, and prompt image pre
 
 Configure how full-screen TUI sessions are presented and where new sessions start:
 
-```json title="cli.json"
+```json
 {
   "session": {
     "sidebar": "auto",
@@ -164,7 +164,7 @@ Configure how full-screen TUI sessions are presented and where new sessions star
 
 Configure the persistent session tab strip:
 
-```json title="cli.json"
+```json
 {
   "tabs": {
     "mode": "auto",
@@ -195,7 +195,7 @@ mode.
 
 Configure the initial diff scope and presentation:
 
-```json title="cli.json"
+```json
 {
   "diffs": {
     "source": "branch",
@@ -230,7 +230,7 @@ the TUI exits and do not change `cli.json`.
 
 Enable system notifications and attention sounds independently:
 
-```json title="cli.json"
+```json
 {
   "attention": {
     "notifications": true,
@@ -261,7 +261,7 @@ An invalid or unreadable override falls back to the built-in sound for that even
 After an update, the TUI shows the new release's highlights once on the home screen. Run `/highlights` to see them
 again, or turn the dialog off:
 
-```json title="cli.json"
+```json
 {
   "highlights": false
 }
@@ -271,7 +271,7 @@ again, or turn the dialog off:
 
 Configure terminal integration:
 
-```json title="cli.json"
+```json
 {
   "terminal": {
     "title": true,
@@ -293,7 +293,7 @@ Configure terminal integration:
 
 The `mini` group controls [`redcode mini`](/cli/index#mini), the minimal interactive interface:
 
-```json title="cli.json"
+```json
 {
   "mini": {
     "thinking": "show",
@@ -342,7 +342,7 @@ Command-line `mini` replay flags override these settings for that invocation.
 
 Override a command binding and the leader-key timeout:
 
-```json title="cli.json"
+```json
 {
   "keybinds": {
     "leader": "ctrl+x",
@@ -382,7 +382,7 @@ See [Keybinds](/cli/keybinds) for accepted key syntax, every command ID, and eve
 
 Load terminal-only plugins in order:
 
-```json title="cli.json"
+```json
 {
   "plugins": [
     "-opencode.notifications",
@@ -412,7 +412,7 @@ See [Plugins](/cli/plugins) for package forms, local discovery, wildcards, and d
 
 Enable diagnostics or opt in to a currently available experiment:
 
-```json title="cli.json"
+```json
 {
   "debug": {
     "devtools": false,

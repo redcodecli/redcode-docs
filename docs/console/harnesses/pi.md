@@ -52,7 +52,7 @@ pi --list-models opencode-go
 
 Set a default in `~/.pi/agent/settings.json`, or press `Ctrl+S` in the `/model` picker.
 
-```json title="~/.pi/agent/settings.json"
+```json
 {
   "defaultProvider": "opencode-go",
   "defaultModel": "kimi-k3"

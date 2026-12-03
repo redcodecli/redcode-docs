@@ -7,7 +7,7 @@ TUI plugins extend the terminal UI with commands, routes, slots, Markdown render
 TUI plugin is the `./tui` part of a [plugin package](/build/plugins/index), usually beside a [server
 part](/build/plugins/server).
 
-```ts title="src/tui.tsx"
+```ts
 import { Plugin } from "@opencode/plugin/tui"
 
 export default Plugin.define({
@@ -635,7 +635,7 @@ const displayPath = context.ui.format.path(context.location?.directory ?? "/home
 
 Expose the TUI plugin through `./tui`; add OpenTUI peers when the plugin renders JSX.
 
-```json title="package.json"
+```json
 {
   "name": "redcode-acme-plugin",
   "type": "module",
@@ -656,7 +656,7 @@ Expose the TUI plugin through `./tui`; add OpenTUI peers when the plugin renders
 
 Export `./tui` beside a [server part](/build/plugins/server) or [GUI part](/build/plugins/gui/index) for automatic loading.
 
-```ts title="src/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 
 export default Plugin.define({
@@ -667,7 +667,7 @@ export default Plugin.define({
 
 Configure a TUI-only package in [`cli.json`](/cli/plugins) so it remains active against remote servers.
 
-```json title="cli.json"
+```json
 {
   "plugins": ["redcode-acme-plugin"]
 }

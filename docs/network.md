@@ -97,7 +97,7 @@ Fix it in one of two ways:
 Set `settings.tls` on a provider whose gateway requires mutual TLS. Its model requests present the certificate, and the
 TLS handshake only sends it to servers that ask for one.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "company": {

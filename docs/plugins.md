@@ -7,7 +7,7 @@ Add published packages, versioned packages, scoped packages, or local plugin dir
 
 ## Configure
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
@@ -65,7 +65,7 @@ Global plugins use the same discovery layout under the Redcode config directory.
 A `plugins/` directory beside a project-root `redcode.json(c)` is not discovered automatically; configure its plugin
 directories explicitly or move it under `.redcode/`.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "plugins": ["./plugins/local"]
 }
@@ -76,7 +76,7 @@ directories explicitly or move it under `.redcode/`.
 Plugin entries are processed in order. Prefix an ID or wildcard with `-` to disable it, use `*` for every plugin, and
 use `.*` to match an ID prefix. A later ID re-enables a plugin.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
 }
@@ -147,7 +147,7 @@ redcode service restart
 A plugin that exports `./gui-experimental` also adds panels, commands, or settings to Redcode Desktop. The app loads
 plugins from the server it runs, so configure the plugin in your global `redcode.json(c)` to use it in every window.
 
-```jsonc title="~/.config/redcode/redcode.jsonc"
+```jsonc
 {
   "plugins": ["redcode-acme-plugin"],
 }
@@ -161,7 +161,7 @@ its desktop UI, and **Reload** loads it again after a failure. To turn off the w
 
 TUI-only plugins are configured separately and remain active when connected to a remote server.
 
-```json title="cli.json"
+```json
 {
   "plugins": ["opencode-acme-cli"]
 }

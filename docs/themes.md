@@ -6,7 +6,7 @@ description: "Create custom Redcode terminal themes as JSON files, with light an
 Choose a theme from the terminal UI by pressing `Ctrl+P`, selecting **Open settings**, and opening **Theme**. You can also
 set it directly in your global CLI config:
 
-```json title="~/.config/redcode/cli.json"
+```json
 {
   "theme": {
     "name": "tokyonight",
@@ -22,7 +22,7 @@ Themes belong to the terminal client. Put theme selection in `cli.json`, not `re
 
 Use `system` to follow your terminal's appearance, or lock the theme to one mode:
 
-```json title="~/.config/redcode/cli.json"
+```json
 {
   "theme": {
     "name": "redcode",
@@ -43,7 +43,7 @@ If a custom theme provides only one mode, Redcode uses that mode when the other 
 
 Select a built-in theme by its name:
 
-```json title="~/.config/redcode/cli.json"
+```json
 {
   "theme": {
     "name": "catppuccin"
@@ -66,7 +66,7 @@ The `system` theme is available when Redcode can read your terminal palette.
 To create a global theme named `ocean`, use the theme tool to generate a complete file in the global theme directory.
 Its relevant structure looks like this:
 
-```json title="~/.config/redcode/themes/ocean.json (excerpt)"
+```json
 {
   "base": {
     "text": {
@@ -100,7 +100,7 @@ the theme tool to generate a complete base before customizing it.
 
 The examples below show only the sections relevant to each concept; they are not complete theme files.
 
-```json title="themes/ocean.json"
+```json
 {
   "base": {
     "text": {
@@ -121,7 +121,7 @@ The examples below show only the sections relevant to each concept; they are not
 
 Use a hex color, `transparent`, or a reference to another theme color:
 
-```json title="themes/ocean.json"
+```json
 {
   "base": {
     "text": {
@@ -142,7 +142,7 @@ Hex values may use 3, 4, 6, or 8 digits. References begin with `$`; hue referenc
 
 Override a hue alias to change a family of related colors at once:
 
-```json title="themes/ocean.json"
+```json
 {
   "base": {
     "categorical": ["accent", "purple", "green"]
@@ -172,7 +172,7 @@ base hue or alias.
 
 Use state keys to change interactive colors. Unspecified states use the nearest base value:
 
-```json title="themes/ocean.json"
+```json
 {
   "base": {
     "text": {
@@ -200,7 +200,7 @@ Form fields use the same state keys directly under `text.formfield` or `backgrou
 The complete `base` contains every token group. A mode may override any part of it after providing its complete hue
 palette:
 
-```json title="themes/ocean.json"
+```json
 {
   "base": {
     "border": {
@@ -240,7 +240,7 @@ Panels, dialogs, menus, and toasts select their depth from `background.raised`. 
 contextual `@dialog` surface. The TUI re-resolves the palette after applying `@dialog`, so tokens that reference
 `$background.base` follow the dialog background:
 
-```json title="themes/ocean.json"
+```json
 {
   "base": {
     "background": {

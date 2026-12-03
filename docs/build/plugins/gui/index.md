@@ -16,7 +16,7 @@ A GUI plugin adds panels, commands, settings pages, and native integrations to R
 
 The `./gui-experimental` file default-exports `Plugin.define`, like the server and TUI parts:
 
-```tsx title="src/gui.tsx"
+```tsx
 import { Command, Plugin } from "@opencode/plugin/gui"
 import { Acme } from "./rpc"
 
@@ -47,7 +47,7 @@ A GUI plugin can run in two processes:
 A plugin package can ship server, TUI, and GUI code from one npm package. Add one `./gui-experimental` export beside
 `./tui`, and Redcode Desktop loads it for each plugin on its own background server.
 
-```json title="package.json"
+```json
 {
   "name": "redcode-acme-plugin",
   "type": "module",
@@ -69,7 +69,7 @@ A plugin package can ship server, TUI, and GUI code from one npm package. Add on
 
 Users install it like any other plugin; there is no separate GUI install step.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "plugins": ["redcode-acme-plugin"],
 }
@@ -83,7 +83,7 @@ package name (a local directory without a `name` uses the directory name). Read 
 Each process evaluates the whole `./gui-experimental` file and reads its default export. Windows run `setup`, and the
 desktop app's main process runs `main`.
 
-```tsx title="src/gui.tsx"
+```tsx
 import { shell } from "electron"
 import { Plugin } from "@opencode/plugin/gui"
 
@@ -116,7 +116,7 @@ gets placeholders instead of working values.
 
 `./gui-experimental` must be one prebuilt CommonJS file. Build it with the Vite preset from `@opencode/plugin/gui/vite`:
 
-```ts title="vite.config.ts"
+```ts
 import { defineConfig } from "vite"
 import { gui } from "@opencode/plugin/gui/vite"
 
@@ -146,7 +146,7 @@ Import from the shared entry instead, for example `import { Schema } from "effec
 
 Pass options to `gui()` to change the entry or the output file.
 
-```ts title="vite.config.ts"
+```ts
 export default defineConfig({ plugins: [gui({ entry: "src/desktop.tsx", outFile: "dist/desktop.cjs" })] })
 ```
 
@@ -246,7 +246,7 @@ vite build --watch
 `Plugin.define` declares the systems the plugin runs on, its stored window state, its icons, and its copy. The host
 reads these declarations before either setup runs.
 
-```ts title="src/gui/definition.ts"
+```ts
 import { Schema } from "effect"
 import { Plugin, Store } from "@opencode/plugin/gui"
 
@@ -323,7 +323,7 @@ contributions there and do expensive work inside components, `createKeyed`, or `
 
 For a larger plugin, declare the plugin first, type each setup from the declarations, then define the plugin with them.
 
-```ts title="src/gui/definition.ts"
+```ts
 import { Schema } from "effect"
 import { Plugin, Store } from "@opencode/plugin/gui"
 
@@ -332,7 +332,7 @@ export const definition = Plugin.define({
 })
 ```
 
-```tsx title="src/gui/window.tsx"
+```tsx
 import type { Plugin } from "@opencode/plugin/gui"
 import { Notes } from "./contract"
 import type { definition } from "./definition"
@@ -342,7 +342,7 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
 }
 ```
 
-```ts title="src/gui/main.ts"
+```ts
 import type { Plugin } from "@opencode/plugin/gui"
 
 export const main: Plugin.MainSetup = (ctx) => {
@@ -350,7 +350,7 @@ export const main: Plugin.MainSetup = (ctx) => {
 }
 ```
 
-```tsx title="src/gui.tsx"
+```tsx
 import { Plugin } from "@opencode/plugin/gui"
 import { definition } from "./gui/definition"
 import { main } from "./gui/main"
@@ -376,7 +376,7 @@ parts.
 
 `ctx.options` holds the `options` from the plugin's `redcode.json(c)` entry: the same values the server part gets.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "plugins": [{ "package": "redcode-acme-plugin", "options": { "team": "core" } }],
 }
@@ -463,7 +463,7 @@ Contract.define<AcmeBadge, "badge">("badge") // ctx.provide throws in plugin acm
 Use `Contract.define` when one plugin's window setup exposes an API or a Solid component to other plugins' window
 setups.
 
-```ts title="src/gui/contract.ts"
+```ts
 import type { JSX } from "solid-js"
 import { Contract } from "@opencode/plugin/gui"
 
@@ -478,7 +478,7 @@ export const AcmeBadge = Contract.define<AcmeBadge, "acme.badge">("acme.badge")
 Provide it from the window setup with `ctx.provide`. When the contract holds a component, wrap it with `bindPlugin`
 during setup. Then `usePlugin()` inside it reads the provider's context, not the consumer's.
 
-```tsx title="src/gui.tsx"
+```tsx
 import { bindPlugin, Plugin } from "@opencode/plugin/gui"
 import { AcmeBadge } from "./gui/contract"
 
@@ -509,7 +509,7 @@ Export `contract.ts` from your package, for example as `./contract`, so other pl
 plugin follows the contract with `ctx.use(token)`. The accessor's value changes as the provider starts, stops, and
 restarts, so read it where you use it.
 
-```tsx title="src/gui.tsx"
+```tsx
 import { Plugin, Slot } from "@opencode/plugin/gui"
 import { AcmeBadge } from "redcode-acme-plugin/contract"
 
@@ -537,7 +537,7 @@ export default Plugin.define({
 Use `Ipc.define` with Effect `Schema` codecs to define a typed bridge between `main` and `setup`. `main` implements it
 with `ctx.provide`, and the window calls it through `ctx.main`.
 
-```ts title="src/gui/contract.ts"
+```ts
 import { Schema } from "effect"
 import { Ipc } from "@opencode/plugin/gui"
 
@@ -564,7 +564,7 @@ await awake.setScreenActive(true)
 Use `Registry.define` for a list your plugin owns. Other plugins contribute items with `ctx.add`, and your plugin reads
 them with `ctx.list`.
 
-```ts title="src/gui/contract.ts"
+```ts
 import { Registry } from "@opencode/plugin/gui"
 
 export interface Exporter {
@@ -590,7 +590,7 @@ A plugin's `setup` runs in every desktop app window. Pass it to `Plugin.define` 
 plugin's [`./gui-experimental` file](#define-the-gui-plugin). `setup` is synchronous and may return a
 cleanup function; see [Lifetimes and cleanup](#lifetimes-and-cleanup).
 
-```tsx title="src/gui.tsx"
+```tsx
 import { Command, Plugin } from "@opencode/plugin/gui"
 
 export default Plugin.define({
@@ -611,7 +611,7 @@ Inside Solid components, call `usePlugin<typeof definition>()` for the same cont
 it from the declarations in their own file ([split across files](#split-across-files)), so the
 component and the definition do not import each other.
 
-```tsx title="src/gui/window.tsx"
+```tsx
 import { Slot, usePlugin, type Plugin } from "@opencode/plugin/gui"
 import type { definition } from "./definition"
 
@@ -643,7 +643,7 @@ ctx.add(TitlebarItem, () => ({ id: "sync", label: ctx.t("sync"), icon: "server",
 For artwork the app does not have, such as your product's mark, keep the SVG file in your package and declare it in
 `icons`. Import the file with `?raw`, which the `gui()` preset bundles as text.
 
-```ts title="src/gui/definition.ts"
+```ts
 import { Plugin } from "@opencode/plugin/gui"
 import logo from "./icons/logo.svg?raw"
 
@@ -654,7 +654,7 @@ export const definition = Plugin.define({
 
 Then pass the icon's name from `ctx.icons` wherever an `IconName` goes.
 
-```tsx title="src/gui/window.tsx"
+```tsx
 import { ComposerPill, Slot, type Plugin } from "@opencode/plugin/gui"
 import type { definition } from "./definition"
 
@@ -677,7 +677,7 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
 
 The host draws your icon as it draws its own: at the size and in the color of the place that shows it.
 
-```xml title="src/gui/icons/logo.svg"
+```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none">
   <circle cx="8" cy="8" r="6.5" stroke="currentColor" />
   <path d="M5 8.5 7 10.5 11 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
@@ -695,7 +695,7 @@ The host draws your icon as it draws its own: at the size and in the color of th
 An icon can move, for example to show that work is in progress. Use SVG animation elements, such as `animate` and
 `animateTransform`, inside the file.
 
-```xml title="src/gui/icons/working.svg"
+```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none">
   <circle cx="8" cy="8" r="6.5" stroke="currentColor" />
   <circle cx="8" cy="8" r="2" fill="currentColor">
@@ -3334,7 +3334,7 @@ On Redcode Desktop, a plugin's `main` setup runs once in the Electron main proce
 full access to Node.js built-ins, `electron`, and the main host APIs. Pass it to `Plugin.define` in the plugin's
 [`./gui-experimental` file](#define-the-gui-plugin), beside the window `setup` or on its own.
 
-```tsx title="src/gui.tsx"
+```tsx
 import { Schema } from "effect"
 import { powerSaveBlocker } from "electron"
 import { Plugin } from "@opencode/plugin/gui"
@@ -3450,7 +3450,7 @@ interface ServerEndpoint {
 An `Ipc` spec can declare per-window `state`, callable `methods`, and pushed `events`. Effect `Schema` validates and
 encodes every value that crosses the bridge.
 
-```ts title="src/gui/contract.ts"
+```ts
 import { Schema } from "effect"
 import { Ipc } from "@opencode/plugin/gui"
 
@@ -3491,7 +3491,7 @@ Each method receives the decoded input and a `Caller` (`{ window, signal }`). Ca
 `state` changes to push the new snapshot to subscribed windows, or `provider.emit(name, payload, window?)` to send an
 event.
 
-```ts title="src/gui/main.ts"
+```ts
 import type { Plugin } from "@opencode/plugin/gui"
 import { Counter } from "./contract"
 
@@ -3548,7 +3548,7 @@ interface IpcProvider<S extends IpcSpec> {
 In a window, `ctx.main(Counter)` returns the client of the `Ipc` your `main` provides. A method without an `input`
 schema takes only optional `{ signal }` call options. Do not pass `undefined` as its first argument.
 
-```tsx title="src/gui/window.tsx"
+```tsx
 import { Command, type Plugin } from "@opencode/plugin/gui"
 import { Counter } from "./contract"
 import type { definition } from "./definition"
@@ -3662,7 +3662,7 @@ interface MenubarItem {
 
 To embed an isolated `WebContentsView` in a panel, create it in `main` and render its box from the window.
 
-```ts title="src/gui/main.ts"
+```ts
 import { type BrowserWindow, WebContentsView } from "electron"
 import type { Plugin } from "@opencode/plugin/gui"
 
@@ -3679,7 +3679,7 @@ export const main: Plugin.MainSetup = (ctx) => {
 }
 ```
 
-```tsx title="src/gui/pane.tsx"
+```tsx
 <ctx.embeds.View id={embedId} visible radius={8} />
 ```
 
@@ -3798,7 +3798,7 @@ For other resources, such as timers or sockets, return a cleanup function from t
 
 Window `setup` must be synchronous. Start asynchronous work inside `createKeyed` or `createLatest`.
 
-```tsx title="src/gui.tsx"
+```tsx
 import { Command, createKeyed, Plugin } from "@opencode/plugin/gui"
 import { Changes } from "@opencode/plugin/gui/review"
 

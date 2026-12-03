@@ -5,7 +5,7 @@ description: "Give Redcode persistent project guidance with AGENTS.md files, and
 
 Add an `AGENTS.md` file to give Redcode persistent project guidance. Use it for build commands, architecture notes, code conventions, and verification requirements.
 
-```md title="AGENTS.md"
+```md
 # Project instructions
 
 - Run `bun typecheck` after changing TypeScript.
@@ -109,7 +109,7 @@ Instruction values remain privileged. Clients can see which sources changed, but
 
 Use the `instructions` array to add files, glob patterns, or HTTP(S) URLs alongside discovered `AGENTS.md` files:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "instructions": [

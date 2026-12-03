@@ -10,7 +10,7 @@ gets the active plugin list from the connected Redcode server, so this also work
 Use `cli.json` for CLI-only plugins. These plugins run locally in the terminal and remain active when the CLI connects
 to a remote server:
 
-```json title="cli.json"
+```json
 {
   "plugins": [
     "redcode.example",
@@ -27,7 +27,7 @@ to a remote server:
 
 Entries are processed in order. Prefix an ID or wildcard with `-` to disable matching plugins:
 
-```json title="cli.json"
+```json
 {
   "plugins": ["*", "-opencode.notifications", "-team.*"]
 }
@@ -35,7 +35,7 @@ Entries are processed in order. Prefix an ID or wildcard with `-` to disable mat
 
 Pass plugin options with the object form:
 
-```json title="cli.json"
+```json
 {
   "plugins": [
     {
@@ -51,7 +51,7 @@ Pass plugin options with the object form:
 Redcode also discovers plugins under the global config directory and project `.redcode` directories. Each plugin uses
 the same layout as a published package, with server and TUI entrypoints kept together.
 
-```text title="Plugin discovery paths"
+```text
 <global-config>/plugins/status/index.ts
 <global-config>/plugins/status/tui.ts
 <project>/.redcode/plugins/status/index.ts

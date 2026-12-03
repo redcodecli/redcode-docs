@@ -7,7 +7,7 @@ References give Redcode named access to directories outside the current
 project. Add one in `redcode.json` or `redcode.jsonc`, then attach its alias in
 your client when you need it.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "references": {

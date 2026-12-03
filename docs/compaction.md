@@ -27,7 +27,7 @@ summary using the conversation since that checkpoint.
 
 Automatic compaction is on by default:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "compaction": {
@@ -70,7 +70,7 @@ redcode api post /api/session/ses_example/compact --data '{"id":"msg_compact_onc
 
 Add `compaction` to any [Redcode configuration file](/config):
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "compaction": {
@@ -113,7 +113,7 @@ provider rejects a request as too long.
 Limit overrides in config replace one field at a time. When the catalog sets both limits, raising only
 `limit.context` leaves the window at the catalog's input limit, so set `limit.input` as well:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "providers": {
     "openai": {
@@ -132,7 +132,7 @@ Limit overrides in config replace one field at a time. When the catalog sets bot
 By default Redcode writes the summary itself, using the session's model. Set
 `agents.compaction.model` to use another model for summaries:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "agents": {
@@ -167,7 +167,7 @@ and the threshold.
 
 Turn it off to write the summary only when compaction is due:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "compaction": {
@@ -181,7 +181,7 @@ Turn it off to write the summary only when compaction is due:
 Some providers can compact the conversation on their side instead. Enable it per
 provider or model with `settings.compaction`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {

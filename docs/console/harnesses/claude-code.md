@@ -28,7 +28,7 @@ Replace `oc_sk_...` with a [personal API key](/console/harnesses/index#get-an-ap
 Set the variables in `~/.claude/settings.json` to use Console in every session. Map the `opus`, `sonnet`, and `haiku`
 aliases to Console models so `/model` and background tasks use them.
 
-```json title="~/.claude/settings.json"
+```json
 {
   "env": {
     "ANTHROPIC_BASE_URL": "https://opencode.ai/inference/anthropic",
@@ -54,7 +54,7 @@ confirm the base URL and token are active.
 
 Use the Go base URL and a key from a workspace with a [Go](/console/go) subscription.
 
-```json title="~/.claude/settings.json"
+```json
 {
   "env": {
     "ANTHROPIC_BASE_URL": "https://opencode.ai/inference/go/anthropic",

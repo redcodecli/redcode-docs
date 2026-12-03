@@ -10,7 +10,7 @@ Streams.
 
 Use `Rpc.define` with Effect Schema to define the RPC.
 
-```ts title="src/rpc.ts"
+```ts
 import { Rpc } from "@opencode/plugin/rpc"
 import { Schema } from "effect"
 
@@ -83,7 +83,7 @@ events: {
 
 Register the implementation from the plugin Effect:
 
-```ts title="src/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin/effect"
 import { Effect } from "effect"
 import { Acme } from "./rpc.js"

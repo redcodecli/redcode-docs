@@ -84,7 +84,7 @@ filename or `data:` URL media type does not make an unsupported binary visible.
 
 Configure image normalization in `redcode.json` or `redcode.jsonc`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "media": {
@@ -109,7 +109,7 @@ All fields are optional:
 
 For example, this rejects rather than resizes an image wider than 1200 pixels:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "media": {
     "image": {

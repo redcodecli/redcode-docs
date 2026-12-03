@@ -19,7 +19,7 @@ Put the policies in the system configuration file:
 On macOS, you can also deploy them with MDM as managed preferences for the `ai.redcode.managed` domain. See
 [config locations](/config#locations).
 
-```jsonc title="/etc/redcode/redcode.json"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "policies": [{ "action": "integration.use", "resource": "redcode", "effect": "deny" }],

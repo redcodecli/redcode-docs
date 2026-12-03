@@ -10,7 +10,7 @@ called by other plugins or clients.
 
 Use `Rpc.define` to list the RPC's methods, errors, and events.
 
-```ts title="src/rpc.ts"
+```ts
 import { Rpc } from "@opencode/plugin/rpc"
 
 export const Acme = Rpc.define({
@@ -139,7 +139,7 @@ Scalars, arrays, `null`, and `undefined` are not valid event data.
 
 Register the implementation inside `setup`:
 
-```ts title="src/index.ts"
+```ts
 import { Plugin } from "@opencode/plugin"
 import { Acme } from "./rpc.js"
 
@@ -196,7 +196,7 @@ const result = await acme.search({ query: "hello" })
 Plugins already have a Redcode client. For example, a TUI plugin can create
 the same RPC subclient from `context.client`:
 
-```ts title="src/tui.ts"
+```ts
 import { Plugin } from "@opencode/plugin/tui"
 import { Acme } from "redcode-acme-plugin/rpc"
 
@@ -212,7 +212,7 @@ export default Plugin.define({
 
 A [GUI plugin](/build/plugins/gui/index) reads the client of the desktop app's own server from `ctx.client`:
 
-```tsx title="src/gui.tsx"
+```tsx
 import { Command, Plugin } from "@opencode/plugin/gui"
 import { Acme } from "redcode-acme-plugin/rpc"
 

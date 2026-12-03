@@ -5,7 +5,7 @@ description: "Define reusable agents in Markdown or config, each with its own sy
 
 Create a Markdown file to add a reusable agent. This example adds a read-only reviewer that the main agent can launch for code reviews:
 
-```md title=".redcode/agents/reviewer.md"
+```md
 ---
 description: Reviews changes for correctness and regressions
 mode: subagent
@@ -51,7 +51,7 @@ Redcode discovers project `.redcode` directories from the current directory to t
 
 Frontmatter accepts the same fields as an `agents` configuration entry. The Markdown body becomes the agent's `system` prompt:
 
-```md title=".redcode/agents/explainer.md"
+```md
 ---
 description: Explains code without changing it
 mode: subagent
@@ -66,7 +66,7 @@ V1 frontmatter fields are deprecated. See [Agent files](/migrate-v1#agent-files)
 
 Define agents under `agents` in any [Redcode configuration file](/config):
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "agents": {
@@ -86,7 +86,7 @@ Define agents under `agents` in any [Redcode configuration file](/config):
 
 Set the primary agent used when a session has not selected one:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "writer",

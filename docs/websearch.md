@@ -35,7 +35,7 @@ When [Claude Agent](/claude-agent) is connected, it also offers a search provide
 
 Claude Agent is never picked automatically. Select it in `redcode.jsonc`:
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -50,7 +50,7 @@ WebSearch returns page contents encrypted, so a Claude model has to run each sea
 
 Set a provider in `redcode.jsonc` to skip the selection prompt.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -61,7 +61,7 @@ Set a provider in `redcode.jsonc` to skip the selection prompt.
 
 Use `"random"` to choose an available provider automatically. Each session keeps using its selected provider until that provider fails over.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -86,7 +86,7 @@ If every provider is cooling down, the search fails immediately. Moving a sessio
 
 Web searches use the `websearch` permission action and the search query as the resource. Ask before searches that are not explicitly allowed.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "permissions": [
@@ -105,7 +105,7 @@ See [Permissions](/permissions) for rule order and matching.
 
 Set `websearch` to `false` to remove the web search tool from model requests.
 
-```jsonc title="redcode.jsonc"
+```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": false,
