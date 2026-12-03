@@ -4,13 +4,15 @@ description: "Build the GUI part of a Redcode plugin for Redcode Desktop with @o
 ---
 
 A GUI plugin adds panels, commands, settings pages, and native integrations to Redcode Desktop with the GUI plugin SDK,
-`@opencode/plugin/gui`. It is the `./gui-experimental` part of a [plugin package](https://redcodecli.github.io/redcode-docs/build/plugins/index.md), alone or beside a
-[server part](https://redcodecli.github.io/redcode-docs/build/plugins/server.md) and a [TUI part](https://redcodecli.github.io/redcode-docs/build/plugins/cli.md).
+`@opencode/plugin/gui`. It is the `./gui-experimental` part of a [plugin package](/build/plugins/index), alone or beside a
+[server part](/build/plugins/server) and a [TUI part](/build/plugins/cli).
 
-<Callout type="note">
+::: info
+
   The GUI plugin API is experimental and may change between releases. The `-experimental` export name says so in your
   package.
-</Callout>
+
+:::
 
 The `./gui-experimental` file default-exports `Plugin.define`, like the server and TUI parts:
 
@@ -189,8 +191,8 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 ```
 
 - **Both processes:** `effect`, `@opencode/plugin/gui`, `@opencode/plugin/gui/main`, `@opencode/plugin/rpc`,
-  `@opencode/schema/rpc`, `__REDCODE_CLIENT__`, and `__REDCODE_CLIENT__/effect`.
-- **Windows only:** `solid-js`, `solid-js/web`, `solid-js/store`, `__REDCODE_CLIENT__/solid`, and
+  `@opencode/schema/rpc`, `@opencode/client`, and `@opencode/client/effect`.
+- **Windows only:** `solid-js`, `solid-js/web`, `solid-js/store`, `@opencode/client/solid`, and
   `@opencode/plugin/gui/{file,review,browser}`. The main process gets inert placeholders.
 - **Main process only:** `electron` and Node built-ins such as `node:fs`. Windows get inert placeholders.
 
@@ -200,11 +202,13 @@ Redcode Desktop loads GUI entries from its own background server, which already 
 they never add a new source of code. Configure the plugin in the global `redcode.json(c)` to make its GUI available in
 every window.
 
-<Callout type="note">
+::: info
+
   The TUI reads its plugins from `cli.json`, but the desktop app reads only `redcode.json(c)`. A package that shipped
   only a TUI part, and that users list in `cli.json`, must also be listed in `redcode.json(c)` once it adds
   `./gui-experimental`.
-</Callout>
+
+:::
 
 The desktop app's main process lists the plugins and reads their bundles from its own server, with a credential that
 only it holds, and sends windows the same set. A window cannot supply main-process code.
@@ -226,14 +230,16 @@ vite build --watch
 - An installed package's GUI changes only with its version.
 - Changing the plugin's `options` in `redcode.json(c)` reloads the plugin.
 - `redcode plugin update` replaces a package's GUI once the update finishes.
-- [**Settings > Extensions > Plugins**](https://redcodecli.github.io/redcode-docs/plugins.md#desktop) lists the plugin with a switch that turns its GUI off. To
+- [**Settings > Extensions > Plugins**](/plugins#desktop) lists the plugin with a switch that turns its GUI off. To
   remove it, remove it from `redcode.json(c)` or run `redcode plugin remove <package>`.
 
-<Callout type="note">
+::: info
+
   The app's own plugins reserve their ids. If your plugin's id is one of them, nests under one with a `.`, has one
   nested under it, or is in the `redcode` namespace, its GUI does not load, and **Settings > Extensions > Plugins**
   lists it as not loaded.
-</Callout>
+
+:::
 
 ## Define the GUI plugin
 
@@ -387,7 +393,7 @@ setup(ctx) {
 ### Server client
 
 `ctx.client` is the Redcode client of the server that runs the plugin: the desktop app's own server. Use it to call
-your server part through its [RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md).
+your server part through its [RPC](/build/plugins/rpc).
 
 ```ts
 import { Command } from "@opencode/plugin/gui"
@@ -1295,7 +1301,7 @@ activity alignment, and it does not show in a subagent's session.
 
 `show` returns the pill for one session, or `undefined` to show none there. The host runs it for each mounted
 composer, and again when what it reads changes. This plugin lists the open pull requests of each session's directory
-through its server part's [RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md), and shows them as one pill:
+through its server part's [RPC](/build/plugins/rpc), and shows them as one pill:
 
 ```tsx
 import { createStore } from "solid-js/store"
@@ -2733,7 +2739,7 @@ A session's token, cost and plan figures are in its server's data, the same reac
 header's "28k · $0.28". Read them there rather than from Redcode's database.
 
 ```ts
-import { lastAssistantWithUsage } from "__REDCODE_CLIENT__/solid"
+import { lastAssistantWithUsage } from "@opencode/client/solid"
 
 const data = session.server.data
 const info = () => data.session.get(session.id)

@@ -8,19 +8,19 @@ paid or Go model, and usage is billed to your workspace like any other request.
 
 | Harness                                       | Pay-as-you-go | Go        | MCP |
 | --------------------------------------------- | ------------- | --------- | --- |
-| [Claude Code](https://redcodecli.github.io/redcode-docs/console/harnesses/claude-code.md) | Yes           | Yes       | Yes |
-| [Codex](https://redcodecli.github.io/redcode-docs/console/harnesses/codex.md)             | Yes           | Yes       | Yes |
-| [Hermes](https://redcodecli.github.io/redcode-docs/console/harnesses/hermes.md)           | Built in      | Built in  | Yes |
-| [OpenClaw](https://redcodecli.github.io/redcode-docs/console/harnesses/openclaw.md)       | Plugin        | Built in  | Yes |
-| [Pi](https://redcodecli.github.io/redcode-docs/console/harnesses/pi.md)                   | Built in      | Built in  | Yes |
-| [Raycast](https://redcodecli.github.io/redcode-docs/console/harnesses/raycast.md)         | Extension     | Extension | Yes |
+| [Claude Code](/console/harnesses/claude-code) | Yes           | Yes       | Yes |
+| [Codex](/console/harnesses/codex)             | Yes           | Yes       | Yes |
+| [Hermes](/console/harnesses/hermes)           | Built in      | Built in  | Yes |
+| [OpenClaw](/console/harnesses/openclaw)       | Plugin        | Built in  | Yes |
+| [Pi](/console/harnesses/pi)                   | Built in      | Built in  | Yes |
+| [Raycast](/console/harnesses/raycast)         | Extension     | Extension | Yes |
 
 Free-tier chat models are only available from within Redcode. Other harnesses receive HTTP `403` for those models,
 even with a Console API key. Use paid models or a Go subscription.
 
 ## Console CLI
 
-The [Console CLI](https://redcodecli.github.io/redcode-docs/console/harnesses.md) connects a harness to your workspace with one
+The [Console CLI](/console/harnesses) connects a harness to your workspace with one
 command. It needs Node.js 22 or later.
 
 | Harness          | Command                                        |
@@ -52,7 +52,7 @@ To set up a harness by hand, or one the CLI doesn't cover, use an API key and th
 ## Get an API key
 
 Harnesses authenticate with a Console API key. The quickest option is a
-[personal API key](https://redcodecli.github.io/redcode-docs/console/api/index.md#personal-api-keys), which calls models as you.
+[personal API key](/console/api/index#personal-api-keys), which calls models as you.
 
 1. Open **Account** from the account menu in the [Console](https://opencode.ai/console).
 2. Under **Personal API keys**, click **Add API key**.
@@ -63,10 +63,10 @@ Harnesses authenticate with a Console API key. The quickest option is a
 oc_sk_1a2b3c4d5e6f_...
 ```
 
-Usage counts toward your [member budget](https://redcodecli.github.io/redcode-docs/console/budgets.md#member-budgets). Use a key from a workspace with credits for
-pay-as-you-go, or from a workspace subscribed to [Go](https://redcodecli.github.io/redcode-docs/console/go.md) for Go.
+Usage counts toward your [member budget](/console/budgets#member-budgets). Use a key from a workspace with credits for
+pay-as-you-go, or from a workspace subscribed to [Go](/console/go) for Go.
 
-For shared machines or CI, owners and admins can create a [service account](https://redcodecli.github.io/redcode-docs/console/api/index.md#service-accounts) key instead,
+For shared machines or CI, owners and admins can create a [service account](/console/api/index#service-accounts) key instead,
 so usage isn't tied to one person.
 
 ## Base URLs
@@ -95,7 +95,7 @@ https://opencode.ai/inference/go/openai/v1/chat/completions
 ## Sessions
 
 Send a stable session ID with every request so Console can route a conversation consistently and reuse its prompt
-cache. Go [requires it](https://redcodecli.github.io/redcode-docs/console/go.md#where-can-i-use-it).
+cache. Go [requires it](/console/go#where-can-i-use-it).
 
 ```text
 x-opencode-session: ses_...

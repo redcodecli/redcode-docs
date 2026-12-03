@@ -4,8 +4,8 @@ description: "Build the TUI part of a Redcode plugin for the terminal UI using @
 ---
 
 TUI plugins extend the terminal UI with commands, routes, slots, Markdown renderers, notifications, and local state. A
-TUI plugin is the `./tui` part of a [plugin package](https://redcodecli.github.io/redcode-docs/build/plugins/index.md), usually beside a [server
-part](https://redcodecli.github.io/redcode-docs/build/plugins/server.md).
+TUI plugin is the `./tui` part of a [plugin package](/build/plugins/index), usually beside a [server
+part](/build/plugins/server).
 
 ```ts title="src/tui.tsx"
 import { Plugin } from "@opencode/plugin/tui"
@@ -113,7 +113,7 @@ context.data.session.permission.invalidate(sessionID)
 Forms can be listed, refreshed, replied to, or cancelled at a location.
 
 ```ts
-import type { SessionFormCancelInput, SessionFormReplyInput } from "__REDCODE_CLIENT__"
+import type { SessionFormCancelInput, SessionFormReplyInput } from "@opencode/client"
 
 async function handleForm(reply: SessionFormReplyInput, cancel: SessionFormCancelInput) {
   const location = context.location
@@ -654,7 +654,7 @@ Expose the TUI plugin through `./tui`; add OpenTUI peers when the plugin renders
 }
 ```
 
-Export `./tui` beside a [server part](https://redcodecli.github.io/redcode-docs/build/plugins/server.md) or [GUI part](https://redcodecli.github.io/redcode-docs/build/plugins/gui/index.md) for automatic loading.
+Export `./tui` beside a [server part](/build/plugins/server) or [GUI part](/build/plugins/gui/index) for automatic loading.
 
 ```ts title="src/index.ts"
 import { Plugin } from "@opencode/plugin"
@@ -665,7 +665,7 @@ export default Plugin.define({
 })
 ```
 
-Configure a TUI-only package in [`cli.json`](https://redcodecli.github.io/redcode-docs/cli/plugins.md) so it remains active against remote servers.
+Configure a TUI-only package in [`cli.json`](/cli/plugins) so it remains active against remote servers.
 
 ```json title="cli.json"
 {

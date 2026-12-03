@@ -96,7 +96,7 @@ Add more local directories or HTTP catalogs with the `skills` array in any `redc
 
 Every discovered config file contributes its entries. `skills` arrays are combined rather than replaced.
 
-A connected [Redcode Console](https://redcodecli.github.io/redcode-docs/console/index.md) workspace can also share skills.
+A connected [Redcode Console](/console/index) workspace can also share skills.
 
 ## Catalogs
 

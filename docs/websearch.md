@@ -31,7 +31,7 @@ $ TAVILY_API_KEY=your-key redcode
 
 ### Claude Agent
 
-When [Claude Agent](https://redcodecli.github.io/redcode-docs/claude-agent.md) is connected, it also offers a search provider with the ID `claude-agent`. It runs Claude Code's WebSearch, so searches count toward your Claude plan and need no search API key. Every model can use it, not just Claude.
+When [Claude Agent](/claude-agent) is connected, it also offers a search provider with the ID `claude-agent`. It runs Claude Code's WebSearch, so searches count toward your Claude plan and need no search API key. Every model can use it, not just Claude.
 
 Claude Agent is never picked automatically. Select it in `redcode.jsonc`:
 
@@ -99,7 +99,7 @@ Web searches use the `websearch` permission action and the search query as the r
 }
 ```
 
-See [Permissions](https://redcodecli.github.io/redcode-docs/permissions.md) for rule order and matching.
+See [Permissions](/permissions) for rule order and matching.
 
 ## Disable
 

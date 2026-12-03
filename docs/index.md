@@ -35,7 +35,7 @@ redcode serve --port 4444 --hostname 127.0.0.1
 Run the full Redcode runtime directly on your Android phone with Ubuntu 24.04.5 ARM64 bundled on-device (port `4440`), unified one-tap App + CLI updates, Custom Provider `+` discovery, clean Agents management, and Claude-style `.zip` skill imports:
 
 - **Android App:** Built-in on-device updater keeps both Android and CLI updated from Settings → Check for Updates.
-- See the [Android Guide](https://redcodecli.github.io/redcode-docs/android.md) for runtime layout and synced paths.
+- See the [Android Guide](/android) for runtime layout and synced paths.
 
 ## Web
 
@@ -51,12 +51,12 @@ redcode pair
 
 Redcode supports built-in providers (such as OpenAI, Anthropic, Google, OpenRouter, Groq, DeepSeek, and the `opencode` provider integration) plus **Custom Providers** (OpenAI-compatible & Anthropic-compatible endpoints with live `/models` auto-fetch).
 
-- Connect via `/connect` in the CLI/TUI, configure `"providers"` in [`redcode.json`](https://redcodecli.github.io/redcode-docs/config.md), or use **Settings → Providers → `+` → Custom Provider** in Redcode Android.
-- See [Providers](https://redcodecli.github.io/redcode-docs/providers.md) for full configuration options.
+- Connect via `/connect` in the CLI/TUI, configure `"providers"` in [`redcode.json`](/config), or use **Settings → Providers → `+` → Custom Provider** in Redcode Android.
+- See [Providers](/providers) for full configuration options.
 
 ## Customize & Extend
 
-- [Features Overview](https://redcodecli.github.io/redcode-docs/features.md): All 25+ tools, 13 built-in agents, and 19+ `/` slash workflows.
-- [Agent Harness](https://redcodecli.github.io/redcode-docs/harness.md): Effect service runtime, shell background job settlement, `context_guard`, and live hot-reload.
-- [Redcode Config](https://redcodecli.github.io/redcode-docs/config.md): `~/.config/redcode/redcode.json(c)` and `.redcode/redcode.json(c)`.
-- [Agents](https://redcodecli.github.io/redcode-docs/agents.md), [Skills (`SKILL.md` / `.zip`)](https://redcodecli.github.io/redcode-docs/skills.md), [Commands](https://redcodecli.github.io/redcode-docs/commands.md), and [MCP Servers](https://redcodecli.github.io/redcode-docs/mcp-servers.md).
+- [Features Overview](/features): All 25+ tools, 13 built-in agents, and 19+ `/` slash workflows.
+- [Agent Harness](/harness): Effect service runtime, shell background job settlement, `context_guard`, and live hot-reload.
+- [Redcode Config](/config): `~/.config/redcode/redcode.json(c)` and `.redcode/redcode.json(c)`.
+- [Agents](/agents), [Skills (`SKILL.md` / `.zip`)](/skills), [Commands](/commands), and [MCP Servers](/mcp-servers).

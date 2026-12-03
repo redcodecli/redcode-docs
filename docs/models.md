@@ -11,7 +11,7 @@ Choose a model for the current session with `/models`:
 
 Redcode lists models from [models.dev](https://models.dev), provider integrations, and your configuration. The selector
 only shows enabled models whose provider is available in the current project. Connect providers in
-[Providers](https://redcodecli.github.io/redcode-docs/providers.md).
+[Providers](/providers).
 
 ## Select
 
@@ -36,7 +36,7 @@ Use `--model` to choose a model for one command-line run without changing the co
 redcode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
 ```
 
-Agents and commands can also choose their own model. See [Agents](https://redcodecli.github.io/redcode-docs/agents.md) and [Commands](https://redcodecli.github.io/redcode-docs/commands.md).
+Agents and commands can also choose their own model. See [Agents](/agents) and [Commands](/commands).
 
 ## Defaults
 
@@ -56,11 +56,11 @@ falls back to the newest available supported model.
 - Switching a session's model does not rewrite the config file.
 - The root `model` currently retains only the default provider and model, not a variant.
 
-See [Config](https://redcodecli.github.io/redcode-docs/config.md) for configuration locations and precedence.
+See [Config](/config) for configuration locations and precedence.
 
 ## Free models
 
-Set `REDCODE_DISABLE_FREE_MODELS=1` (or `true`) on the server process to hide [free Redcode models](https://redcodecli.github.io/redcode-docs/console/models.md#free-models):
+Set `REDCODE_DISABLE_FREE_MODELS=1` (or `true`) on the server process to hide [free Redcode models](/console/models#free-models):
 
 ```bash
 REDCODE_DISABLE_FREE_MODELS=1 redcode serve
@@ -76,7 +76,7 @@ Free means an `opencode` provider or `opencode-go` model with no input price. Th
 explicitly selecting one fails with `Model unavailable`. Signed out, the `redcode` provider is absent until you connect
 a Redcode Console account or set `REDCODE_API_KEY`, which restores its paid models.
 
-To block free models for everyone in an organization, use a policy instead. See [Enterprise](https://redcodecli.github.io/redcode-docs/enterprise.md#block-free-models).
+To block free models for everyone in an organization, use a policy instead. See [Enterprise](/enterprise#block-free-models).
 
 ## Variants
 
@@ -241,7 +241,7 @@ Redcode recognizes `text`, `regex`, and `lark`. Other format names from models.d
 
 These are fallback assumptions, not detected capabilities. Set accurate `capabilities` and `limit` values when known;
 explicit values replace the fallbacks. Automatic compaction uses `limit.input` capped at `limit.context`; see
-[Window](https://redcodecli.github.io/redcode-docs/compaction.md#window). Add `disabled: true` to hide a model from the available catalog:
+[Window](/compaction#window). Add `disabled: true` to hide a model from the available catalog:
 
 ```jsonc title="redcode.jsonc"
 {
@@ -346,7 +346,7 @@ given, so use a value the provider accepts:
 Providers that cache automatically without markers, such as Gemini, ignore it. A longer lifetime usually costs more to
 write: Anthropic charges 2× the input price for a one-hour cache write and 1.25× for a five-minute one.
 
-[Warming](https://redcodecli.github.io/redcode-docs/warming.md) can use the lifetime to time its requests with `interval: "auto"`.
+[Warming](/warming) can use the lifetime to time its requests with `interval: "auto"`.
 
 ## Compatibility
 

@@ -14,7 +14,7 @@ redcode mcp add context7 --url https://mcp.context7.com/mcp
 redcode mcp list
 ```
 
-The command writes the server to the project [configuration](https://redcodecli.github.io/redcode-docs/config.md). Add `--global` to make it available in every project:
+The command writes the server to the project [configuration](/config). Add `--global` to make it available in every project:
 
 ```sh
 redcode mcp add context7 --global --url https://mcp.context7.com/mcp

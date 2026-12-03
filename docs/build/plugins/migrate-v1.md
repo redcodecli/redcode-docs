@@ -7,9 +7,11 @@ Plugin configuration can be normalized automatically, but plugin implementation 
 return one object containing tools and hooks. A V2 plugin default-exports a definition with an `id` and `setup(ctx)`;
 `setup` registers hooks, transforms, tools, and subscriptions through the context.
 
-<Callout type="warning">
+::: warning
+
   V1 plugin implementations do not run in V2. Moving a file or renaming its config entry is not enough.
-</Callout>
+
+:::
 
 ## Migrate plugin configuration
 
@@ -97,7 +99,7 @@ living on a separate `client` property.
 the plugin may observe. Read the session or event data when that distinction matters.
 
 The context exposes many more domains than the table lists, including commands, integrations, MCP servers, references,
-skills, storage, VCS, worktrees, and web search. See the [complete plugin context](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#api).
+skills, storage, VCS, worktrees, and web search. See the [complete plugin context](/build/plugins/server#api).
 
 ### Migrate the catalog domain
 
@@ -122,7 +124,7 @@ await ctx.provider.transform((editor) => {
 })
 ```
 
-See [Providers](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#providers) and [Models](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#models) for the full editor APIs.
+See [Providers](/build/plugins/server#providers) and [Models](/build/plugins/server#models) for the full editor APIs.
 
 ## Register hooks in `setup`
 
@@ -396,6 +398,6 @@ For each plugin:
 4. Test plugin options and persisted state with a clean project.
 5. For a published package, test the installed package rather than only a workspace-linked copy.
 
-See [Server](https://redcodecli.github.io/redcode-docs/build/plugins/server.md) for the full Promise API, [Effect plugins](https://redcodecli.github.io/redcode-docs/build/plugins/effect.md) for the Effect
-entrypoint, [plugin RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md) for custom methods and events, and [TUI plugins](https://redcodecli.github.io/redcode-docs/build/plugins/cli.md) for
+See [Server](/build/plugins/server) for the full Promise API, [Effect plugins](/build/plugins/effect) for the Effect
+entrypoint, [plugin RPC](/build/plugins/rpc) for custom methods and events, and [TUI plugins](/build/plugins/cli) for
 the terminal UI.

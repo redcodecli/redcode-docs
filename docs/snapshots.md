@@ -99,7 +99,7 @@ directory as sensitive local data.
 
 ## Settings
 
-Snapshots are enabled by default. Set `snapshots` to `false` in your [configuration](https://redcodecli.github.io/redcode-docs/config.md#snapshots) to stop future
+Snapshots are enabled by default. Set `snapshots` to `false` in your [configuration](/config#snapshots) to stop future
 filesystem capture.
 
 ```jsonc title="redcode.jsonc"

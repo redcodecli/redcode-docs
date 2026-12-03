@@ -15,11 +15,13 @@ Summarize the attached README.md and list the required setup steps.
 Desktop file-picker selections can total up to 20 MiB. Other interfaces may
 apply lower client-side limits.
 
-<Callout type="warning">
+::: warning
+
   Choose a model with image input before attaching an image. Redcode can pass supported images to the provider, but the
   provider and model still enforce their own formats, dimensions, file counts, and sizes. A text-only model may reject the
   request.
-</Callout>
+
+:::
 
 ## Syntax
 
@@ -52,7 +54,7 @@ Use a `data:` URL to send content inline:
 ```
 
 HTTP and HTTPS attachment URLs are not supported. See the generated
-[API reference](https://redcodecli.github.io/redcode-docs/api.md) for programmatic prompt submission.
+[API reference](/api) for programmatic prompt submission.
 
 ## Formats
 

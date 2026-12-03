@@ -3,7 +3,7 @@ title: "Enterprise"
 description: "Control which models, providers, and integrations people in your organization can use in Redcode."
 ---
 
-Use [policies](https://redcodecli.github.io/redcode-docs/policies.md) to control what Redcode can use on your organization's machines. Put them in managed
+Use [policies](/policies) to control what Redcode can use on your organization's machines. Put them in managed
 configuration so users and projects can't change them.
 
 ## Deploy
@@ -17,7 +17,7 @@ Put the policies in the system configuration file:
 | Windows  | `%ProgramData%\redcode\redcode.json`                |
 
 On macOS, you can also deploy them with MDM as managed preferences for the `ai.redcode.managed` domain. See
-[config locations](https://redcodecli.github.io/redcode-docs/config.md#locations).
+[config locations](/config#locations).
 
 ```jsonc title="/etc/redcode/redcode.json"
 {
@@ -27,7 +27,7 @@ On macOS, you can also deploy them with MDM as managed preferences for the `ai.r
 ```
 
 Policies in these files outrank user and project configuration, so a user or repository can't allow something you deny.
-See [precedence](https://redcodecli.github.io/redcode-docs/policies.md#precedence).
+See [precedence](/policies#precedence).
 
 ## Block free models
 
@@ -45,9 +45,9 @@ this statement doesn't affect them.
 A Console workspace can also offer free models. To block them:
 
 - In your own workspace, turn off **Free models** on the Console's Models tab. See
-  [Redcode models](https://redcodecli.github.io/redcode-docs/console/providers.md#opencode-models).
+  [Redcode models](/console/providers#opencode-models).
 - To hide free models in every account, set `REDCODE_DISABLE_FREE_MODELS=1` on the Redcode service. See
-  [free models](https://redcodecli.github.io/redcode-docs/models.md#free-models).
+  [free models](/models#free-models).
 
 ## Require your Console workspace
 
@@ -91,7 +91,7 @@ Deny every provider, then allow the ones you approve. This example allows only a
 }
 ```
 
-A denied provider is removed even when someone has credentials for it. See [providers](https://redcodecli.github.io/redcode-docs/policies.md#providers).
+A denied provider is removed even when someone has credentials for it. See [providers](/policies#providers).
 
 ## Restrict MCP servers and tools
 
@@ -108,7 +108,7 @@ Allow only approved MCP servers, and block tools you don't want agents to run.
 }
 ```
 
-See [MCP servers, skills, and plugins](https://redcodecli.github.io/redcode-docs/policies.md#mcp-servers-skills-and-plugins) and [tools](https://redcodecli.github.io/redcode-docs/policies.md#tools).
+See [MCP servers, skills, and plugins](/policies#mcp-servers-skills-and-plugins) and [tools](/policies#tools).
 
 ## Check it works
 

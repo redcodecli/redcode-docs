@@ -72,8 +72,8 @@ People on a verified domain join the workspace as **Member** the first time they
 added automatically when:
 
 - They have a pending invitation. The invitation is used instead.
-- The workspace uses [directory sync](https://redcodecli.github.io/redcode-docs/console/scim.md), which decides membership.
-- The workspace has a [Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscription.
+- The workspace uses [directory sync](/console/scim), which decides membership.
+- The workspace has a [Go](/console/go) subscription.
 
 Invitations to an SSO workspace send the invitee to your identity provider when they open the link.
 

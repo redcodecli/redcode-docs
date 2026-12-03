@@ -3,10 +3,12 @@ title: "Troubleshooting"
 description: "Diagnose Redcode problems by checking the background service, inspecting the API, reading logs, and capturing profiles."
 ---
 
-<Callout type="tip">
+::: tip
+
   You can ask Redcode to debug itself. Describe the problem and ask it to use this troubleshooting page; it can read
   the steps below, inspect its service and logs, and help identify the issue.
-</Callout>
+
+:::
 
 Redcode uses a client-server architecture. A background server owns sessions, plugins, permissions, and other application
 state. Start by determining whether an issue is in a client, the shared server, or a specific project.
@@ -38,10 +40,12 @@ redcode service stop
 redcode service start
 ```
 
-<Callout type="note">
+::: info
+
   Redcode normally discovers or starts the shared background service automatically. The service commands are only
   needed when diagnosing its lifecycle.
-</Callout>
+
+:::
 
 ## Allow a browser origin
 
@@ -82,13 +86,15 @@ mode uses the persisted list. CORS does not change the listening address or bypa
 The `api` command uses the local service discovery and authentication flow. It accepts either an HTTP method and path or an
 OpenAPI operation ID.
 
-See the [API reference](https://redcodecli.github.io/redcode-docs/api.md) for all endpoints and operation IDs.
+See the [API reference](/api) for all endpoints and operation IDs.
 
 Pass a JSON request body with `--data` or `-d`, and add headers with `--header` or `-H`.
 
-<Callout type="warning">
+::: warning
+
   Running `redcode api` may start the background service when no compatible healthy service is available.
-</Callout>
+
+:::
 
 ## Read logs
 
@@ -167,10 +173,12 @@ redcode debug heap-dump --directory ./snapshots
   `--directory` is then a path on the server's machine.
 - Open the file in the Memory panel of Chrome DevTools.
 
-<Callout type="warning">
+::: warning
+
   The server pauses while it writes the snapshot, and its memory use can increase for a short time. The snapshot can
   contain prompts, file contents, and credentials. Do not share it publicly.
-</Callout>
+
+:::
 
 ### In the desktop app
 
@@ -224,10 +232,12 @@ Use the `pid` from the response with one of these signals:
 Wait for `CPU profile written` or `heap snapshot written` in `redcode.log` before opening the file. The corresponding
 log entry includes its complete path. You can inspect both file types in Chrome DevTools.
 
-<Callout type="note">
+::: info
+
   Signal-triggered profiles are not available on Windows. Use `redcode debug heap-dump` for heap snapshots instead.
   Writing a heap snapshot can pause the process and temporarily increase its memory usage.
-</Callout>
+
+:::
 
 ## Service files
 
@@ -251,10 +261,12 @@ The database normally lives at:
 
 `REDCODE_DB` can override the database location.
 
-<Callout type="warning">
+::: warning
+
   Do not delete or edit service files or the database while troubleshooting. Use the service commands to manage the
   daemon, and make a backup before inspecting persistent data with external tools.
-</Callout>
+
+:::
 
 ## Report an issue
 
@@ -268,4 +280,4 @@ Include the following when reporting a reproducible problem:
 
 Remove API keys, authorization headers, prompts, file contents, and other sensitive data before sharing logs.
 
-Follow the [Troubleshooting](https://redcodecli.github.io/redcode-docs/troubleshooting.md) diagnostics checklist before sharing logs or environment reports.
+Follow the [Troubleshooting](/troubleshooting) diagnostics checklist before sharing logs or environment reports.

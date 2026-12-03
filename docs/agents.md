@@ -60,11 +60,11 @@ mode: subagent
 Explain the relevant code with short examples. Do not edit files.
 ```
 
-V1 frontmatter fields are deprecated. See [Agent files](https://redcodecli.github.io/redcode-docs/migrate-v1.md#agent-files) for how files that still use them are read.
+V1 frontmatter fields are deprecated. See [Agent files](/migrate-v1#agent-files) for how files that still use them are read.
 
 ### JSONC
 
-Define agents under `agents` in any [Redcode configuration file](https://redcodecli.github.io/redcode-docs/config.md):
+Define agents under `agents` in any [Redcode configuration file](/config):
 
 ```jsonc title="redcode.jsonc"
 {
@@ -351,9 +351,11 @@ color: "#ff6b6b"
 }
 ```
 
-<Callout type="warning">
+::: warning
+
   The V2 session runner preserves these values but does not yet send them with model requests. Configure active request
   settings on the provider, model, or model variant instead.
-</Callout>
+
+:::
 
 Do not use legacy top-level fields such as `temperature`, `top_p`, `prompt`, `permission`, `tools`, `disable`, or `maxSteps` in new V2 agent configuration.

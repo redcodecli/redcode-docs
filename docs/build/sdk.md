@@ -4,11 +4,11 @@ description: "Host Redcode inside your application with @opencode/sdk, which ser
 ---
 
 `@opencode/sdk` hosts Redcode directly inside your application. Unlike the
-[network client](https://redcodecli.github.io/redcode-docs/build/client/index.md), it assembles the Redcode server and routes API
+[network client](/build/client/index), it assembles the Redcode server and routes API
 calls through its HTTP router in memory. It opens no HTTP listener and adds no
 network hop between the client and server.
 
-For Cloudflare Durable Objects, see the [Cloudflare guide](https://redcodecli.github.io/redcode-docs/build/sdk/cloudflare.md).
+For Cloudflare Durable Objects, see the [Cloudflare guide](/build/sdk/cloudflare).
 
 Install the SDK:
 
@@ -39,7 +39,7 @@ Call `await redcode.close()` explicitly when explicit resource management is
 not available.
 
 The embedded host uses the same Promise values, declared errors, request
-options, and `AsyncIterable` streams as `__REDCODE_CLIENT__`. It exposes the
+options, and `AsyncIterable` streams as `@opencode/client`. It exposes the
 full generated client and adds the convenience aliases `sessions` and `events`
 for the session and event groups.
 
@@ -57,7 +57,7 @@ await redcode.worktree.remove({ projectID, directory: worktree.directory, force:
 ```
 
 Refresh discovers worktrees across known checkout roots using all available strategies. Register a custom strategy
-through a [plugin's worktree transform](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#worktrees).
+through a [plugin's worktree transform](/build/plugins/server#worktrees).
 
 ## Stream events
 
@@ -96,5 +96,5 @@ await using redcode = await Redcode.create({ plugins: [plugin] })
 
 Call `await redcode.plugin(plugin)` to register another plugin after startup.
 
-See the [full plugins documentation](https://redcodecli.github.io/redcode-docs/build/plugins/server.md) for plugin hooks,
+See the [full plugins documentation](/build/plugins/server) for plugin hooks,
 transforms, tools, and the complete plugin context.

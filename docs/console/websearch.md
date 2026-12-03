@@ -31,7 +31,7 @@ Find the latest Bun release and summarize the changes with source links.
 
 The hosted provider searches the public web and returns up to eight results. Redcode uses the results to answer the prompt and cite sources.
 
-See the [web search guide](https://redcodecli.github.io/redcode-docs/websearch.md) to configure permissions or disable the tool.
+See the [web search guide](/websearch) to configure permissions or disable the tool.
 
 ## Billing
 

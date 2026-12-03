@@ -60,10 +60,12 @@ Use the string shorthand when no other fields are needed:
 }
 ```
 
-<Callout type="note">
+::: info
+
   A shorthand string is a local path only when it starts with `.`, `/`, or `~`. Use `./docs`, not `docs`; a bare `docs`
   value is interpreted as a Git repository.
-</Callout>
+
+:::
 
 ## Git
 
@@ -177,10 +179,12 @@ Attachment created → cached content
 Background refresh completes → later tool read sees newer content
 ```
 
-<Callout type="warning">
+::: warning
+
   Cached checkouts are shared and can update while an agent is using them. Avoid editing cached checkouts because a
   refresh resets them.
-</Callout>
+
+:::
 
 ## Guidance
 

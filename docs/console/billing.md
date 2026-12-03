@@ -6,7 +6,7 @@ description: "Add credits, set up auto-recharge, manage payment methods, and dow
 Console is free for any team size, with no seat fees. You pay only for usage, from prepaid credits that cover the
 whole workspace. Owners and admins manage billing in **Settings › Billing**.
 
-Usage through [your own providers](https://redcodecli.github.io/redcode-docs/console/providers.md) is billed by the provider, not by Console.
+Usage through [your own providers](/console/providers) is billed by the provider, not by Console.
 
 ## Add a payment method
 
@@ -77,7 +77,7 @@ Every payment appears under **Invoices** with its status and a link to **Downloa
 
 ## Tax forms
 
-US customers can download [Anomaly Innovations Inc.'s W-9](https://redcodecli.github.io/redcode-docs/assets/anomaly-w9.pdf.md).
+US customers can download [Anomaly Innovations Inc.'s W-9](/assets/anomaly-w9.pdf).
 
 ## Invoiced billing
 
@@ -90,6 +90,6 @@ Workspaces with a credit agreement can be invoiced monthly instead of buying cre
 
 ## Go
 
-[Redcode Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscriptions use the same payment methods and appear in the same invoice list. You can
-also [pay for Go with credit](https://redcodecli.github.io/redcode-docs/console/go.md#pay-with-credit). Turn on **Extra Usage** on the **Go** page to pay from
+[Redcode Go](/console/go) subscriptions use the same payment methods and appear in the same invoice list. You can
+also [pay for Go with credit](/console/go#pay-with-credit). Turn on **Extra Usage** on the **Go** page to pay from
 credits once a Go limit is reached.

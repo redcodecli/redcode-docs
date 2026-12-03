@@ -160,7 +160,7 @@ plan instead of needing a search API key. Every model can use it. Select it in `
 }
 ```
 
-See [Web search](https://redcodecli.github.io/redcode-docs/websearch.md#claude-agent) for details.
+See [Web search](/websearch#claude-agent) for details.
 
 ## Limitations
 

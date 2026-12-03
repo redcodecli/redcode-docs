@@ -28,7 +28,7 @@ There is no project-local CLI settings file. Add the published JSON Schema for v
 
 ```json title="cli.json"
 {
-  "$schema": "https://redcodecli.github.io/redcode-docs/cli/config.md"
+  "$schema": "/cli/config"
 }
 ```
 
@@ -88,7 +88,7 @@ Choose a theme, control interface motion, and override the terminal cursor:
 
 </div>
 
-See [Theme](https://redcodecli.github.io/redcode-docs/cli/theme.md) for selecting and creating themes.
+See [Theme](/cli/theme) for selecting and creating themes.
 
 ## Input
 
@@ -291,7 +291,7 @@ Configure terminal integration:
 
 ## Mini
 
-The `mini` group controls [`redcode mini`](https://redcodecli.github.io/redcode-docs/cli/index.md#mini), the minimal interactive interface:
+The `mini` group controls [`redcode mini`](/cli/index#mini), the minimal interactive interface:
 
 ```json title="cli.json"
 {
@@ -376,7 +376,7 @@ Override a command binding and the leader-key timeout:
 </div>
 
 A binding value can be a string, an array of alternatives, or an object. Use `"none"` or `false` to disable a binding.
-See [Keybinds](https://redcodecli.github.io/redcode-docs/cli/keybinds.md) for accepted key syntax, every command ID, and every default binding.
+See [Keybinds](/cli/keybinds) for accepted key syntax, every command ID, and every default binding.
 
 ## Plugins
 
@@ -406,7 +406,7 @@ Load terminal-only plugins in order:
 
 </div>
 
-See [Plugins](https://redcodecli.github.io/redcode-docs/cli/plugins.md) for package forms, local discovery, wildcards, and disable directives.
+See [Plugins](/cli/plugins) for package forms, local discovery, wildcards, and disable directives.
 
 ## Debug and experimental
 

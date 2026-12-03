@@ -24,10 +24,12 @@ inspection, and always block pushes. Add these ordered rules to `redcode.jsonc`:
 
 The last matching rule wins, so the specific exceptions follow the broad rule.
 
-<Callout type="warning">
+::: warning
+
   V1 uses different field and action names. In V2, use `permissions`, `shell`, and `subagent` instead of `permission`,
   `bash`, and `task`.
-</Callout>
+
+:::
 
 ## Rules
 
@@ -184,10 +186,12 @@ For `external_directory`, `read`, and `edit`, a leading `~`, `~/`, `$HOME`, or
 
 Shell resources remain raw command text and are not home-expanded.
 
-<Callout type="warning">
+::: warning
+
   `shell` runs with the host user's filesystem, process, and network authority. Directory inference from command text is
   best effort, so prefer a narrow shell allowlist instead of patterns intended to recognize every dangerous command.
-</Callout>
+
+:::
 
 Relative mutation paths may leave the active Location while remaining inside
 its project worktree. Explicit external paths are canonicalized before matching,
@@ -300,7 +304,7 @@ how to handle approval requests; configured `deny` rules always remain enforced.
 
 ## Policies
 
-A [policy](https://redcodecli.github.io/redcode-docs/policies.md) can hard-deny a permission check after these rules and saved
+A [policy](/policies) can hard-deny a permission check after these rules and saved
 approvals run. It turns `allow` or `ask` into `deny` and never grants access.
 
 ```jsonc

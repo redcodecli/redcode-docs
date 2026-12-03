@@ -123,7 +123,7 @@ Once the RPC is registered, it can be called over HTTP or from another plugin.
 Create the Effect client, then create the RPC subclient:
 
 ```ts
-import { Redcode } from "__REDCODE_CLIENT__/effect"
+import { Redcode } from "@opencode/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { Acme } from "redcode-acme-plugin/rpc"
@@ -157,7 +157,6 @@ effect: (ctx) =>
 RPC events are Streams. Subscribe by event name and run the Stream in a scoped
 fiber:
 
-{/* prettier-ignore */}
 ```ts
 import { Effect, Stream } from "effect"
 

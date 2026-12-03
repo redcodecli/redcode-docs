@@ -19,17 +19,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble static site
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile || bun install
+      - name: Build VitePress docs
+        run: bun run docs:build
+      - name: Assemble Pages artifact with raw markdown support
         run: |
           rm -rf _site
           mkdir -p _site _site/docs
-          cp -r docs/. _site/
-          cp -r docs/. _site/docs/
-          cp site/index.html _site/index.html
-          cp site/custom.css _site/custom.css
-          cp site/favicon.svg _site/favicon.svg
-          cp site/_sidebar.md _site/_sidebar.md
-          cp site/index.html _site/404.html
+          cp -r docs/.vitepress/dist/. _site/
+          # Keep raw markdown files & llms.txt directly fetchable for Redcode CLI
+          (cd docs && find . -type f \( -name '*.md' -o -name 'llms.txt' \) ! -path './.vitepress/*' -exec cp --parents -f {} ../_site/ \; -exec cp --parents -f {} ../_site/docs/ \;)
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

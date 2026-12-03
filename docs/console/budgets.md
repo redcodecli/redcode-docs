@@ -60,10 +60,10 @@ with either one allowance for the set or a separate allowance for each model.
 | Spend                                                               | Counts toward budgets        |
 | ------------------------------------------------------------------- | ---------------------------- |
 | Paid Console models                                                 | Yes                          |
-| Models on [your own providers](https://redcodecli.github.io/redcode-docs/console/providers.md) with a price set | Yes, at the configured price |
-| [Web search](https://redcodecli.github.io/redcode-docs/console/websearch.md)                                    | Yes, for all-spend budgets   |
+| Models on [your own providers](/console/providers) with a price set | Yes, at the configured price |
+| [Web search](/console/websearch)                                    | Yes, for all-spend budgets   |
 | Free models                                                         | No                           |
-| [Go](https://redcodecli.github.io/redcode-docs/console/go.md) usage within the plan                             | No                           |
+| [Go](/console/go) usage within the plan                             | No                           |
 | Go extra usage paid from credits                                    | Yes                          |
 
 ## When a budget is reached
@@ -86,4 +86,4 @@ including budget details and reset dates.
 
 Owners and admins can open **Activity › Usage** from the spending chart. It breaks down cost by day, model, and
 person, and the **Export usage** button downloads daily totals for the last 7, 30, or 90 days as CSV. To download the
-same file from a script, use the [Usage export API](https://redcodecli.github.io/redcode-docs/console/api/usage-export.md).
+same file from a script, use the [Usage export API](/console/api/usage-export).

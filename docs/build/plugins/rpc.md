@@ -180,7 +180,7 @@ Create a Redcode client, then use `client.rpc` to create a subclient for the
 RPC:
 
 ```ts
-import { Redcode } from "__REDCODE_CLIENT__"
+import { Redcode } from "@opencode/client"
 import { Acme } from "redcode-acme-plugin/rpc"
 
 const client = Redcode.make({
@@ -210,7 +210,7 @@ export default Plugin.define({
 })
 ```
 
-A [GUI plugin](https://redcodecli.github.io/redcode-docs/build/plugins/gui/index.md) reads the client of the desktop app's own server from `ctx.client`:
+A [GUI plugin](/build/plugins/gui/index) reads the client of the desktop app's own server from `ctx.client`:
 
 ```tsx title="src/gui.tsx"
 import { Command, Plugin } from "@opencode/plugin/gui"

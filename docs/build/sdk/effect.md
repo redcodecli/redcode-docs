@@ -36,7 +36,7 @@ const session = await Effect.runPromise(program)
 ```
 
 The embedded host uses the same schema values, declared errors, request options, and Streams as
-`__REDCODE_CLIENT__/effect`.
+`@opencode/client/effect`.
 
 ```ts
 const info = yield* redcode.server.info()
@@ -82,7 +82,7 @@ const plugin = Plugin.define({
 yield* redcode.plugin(plugin)
 ```
 
-See the [full Effect plugins documentation](https://redcodecli.github.io/redcode-docs/build/plugins/effect.md) for plugin
+See the [full Effect plugins documentation](/build/plugins/effect) for plugin
 hooks, transforms, tools, and the complete plugin context.
 
 ## Layer

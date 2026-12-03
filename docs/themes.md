@@ -16,7 +16,7 @@ set it directly in your global CLI config:
 ```
 
 Themes belong to the terminal client. Put theme selection in `cli.json`, not `redcode.json`. See
-[CLI settings](https://redcodecli.github.io/redcode-docs/cli/config.md) for the config location and other terminal settings.
+[CLI settings](/cli/config) for the config location and other terminal settings.
 
 ## Modes
 

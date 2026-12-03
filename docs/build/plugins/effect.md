@@ -49,7 +49,7 @@ plugins.
 }
 ```
 
-See [Configure plugins](https://redcodecli.github.io/redcode-docs/plugins.md) for enablement, package resolution, and configuration precedence.
+See [Configure plugins](/plugins) for enablement, package resolution, and configuration precedence.
 
 ```ts title="plugins/local-effect/index.ts"
 import { Plugin } from "@opencode/plugin/effect"
@@ -351,7 +351,6 @@ effect: (ctx) =>
 For account-specific discovery, pass the connection used to load the inventory as `sourceConnection`. Redcode excludes
 that provider while another connection is selected, until your plugin publishes its refreshed inventory.
 
-{/* prettier-ignore */}
 ```ts
 const connection = yield* ctx.integration.connection.active("acme")
 if (!connection) return
@@ -1033,7 +1032,7 @@ effect: (ctx) =>
 Call `yield* ctx.tool.reload()` after changing source data captured by the callback. Reload replays active transforms
 without changing their order; it does not rerun the plugin effect.
 
-Effect tools accept the same [freeform input declaration](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#freeform-tool-input) as Promise tools. If the model does not advertise that format, the tool keeps its normal object input.
+Effect tools accept the same [freeform input declaration](/build/plugins/server#freeform-tool-input) as Promise tools. If the model does not advertise that format, the tool keeps its normal object input.
 
 Tools have an `id` containing their effective name, and `get()` returns `undefined` when that ID is not present. Use
 `update` and `remove` with the effective tool name, including its namespace (`acme_greeting` above). Dots in
@@ -1041,7 +1040,6 @@ namespaces become `_`, and characters in tool names other than letters, digits, 
 `add` with a complete definition. Updates preserve the name and namespace. Assign new schemas or options to replace
 them rather than mutating nested values. Invalid updates are logged and leave the previous definition intact.
 
-{/* prettier-ignore */}
 ```ts
 yield* ctx.tool.transform((editor) => {
   editor.update("acme_greeting", (tool) => {
@@ -1240,7 +1238,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema: [`V2EventEncoded`](https://redcodecli.github.io/redcode-docs/api.md#schema-V2EventEncoded).
+Schema: [`V2EventEncoded`](/api#schema-V2EventEncoded).
 
 ```ts
 type EventType = Exclude<RedcodeEvent["type"], "server.connected">

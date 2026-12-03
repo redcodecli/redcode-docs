@@ -17,7 +17,7 @@ export default Plugin.define({
 })
 ```
 
-Migrating an existing Redcode 1 plugin? Follow the [V1 plugin migration guide](https://redcodecli.github.io/redcode-docs/build/plugins/migrate-v1.md).
+Migrating an existing Redcode 1 plugin? Follow the [V1 plugin migration guide](/build/plugins/migrate-v1).
 
 ## Parts
 
@@ -42,13 +42,13 @@ Each part is an export of the package. Every part's SDK comes from the one `@ope
 ```
 
 - **Server** (`.` or `./server`) runs in the Redcode server with `@opencode/plugin`. It adds tools, hooks,
-  integrations, commands, and agents. See [Server](https://redcodecli.github.io/redcode-docs/build/plugins/server.md), or [Effect plugins](https://redcodecli.github.io/redcode-docs/build/plugins/effect.md)
+  integrations, commands, and agents. See [Server](/build/plugins/server), or [Effect plugins](/build/plugins/effect)
   for the Effect API.
-- **TUI** (`./tui`) runs in the terminal UI with `@opencode/plugin/tui`. See [TUI](https://redcodecli.github.io/redcode-docs/build/plugins/cli.md).
+- **TUI** (`./tui`) runs in the terminal UI with `@opencode/plugin/tui`. See [TUI](/build/plugins/cli).
 - **GUI** (`./gui-experimental`) runs its `setup` in every Redcode Desktop window and its `main` in the desktop app's
-  main process, with `@opencode/plugin/gui`. See [GUI](https://redcodecli.github.io/redcode-docs/build/plugins/gui/index.md).
+  main process, with `@opencode/plugin/gui`. See [GUI](/build/plugins/gui/index).
 - **RPC** (`./rpc`) is a typed contract that the server part implements and the other parts and clients call. See
-  [RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md).
+  [RPC](/build/plugins/rpc).
 
 The plugin's `id` comes from its server part's `Plugin.define`. A package with a GUI part and no server part takes its
 package name (or a local directory's name) as its `id`. A TUI part declares its own `id`; a GUI part declares none and
@@ -83,11 +83,11 @@ plugin directories from other locations, add them to `plugins` in `redcode.json(
 
 - One entry loads every part. The TUI loads the TUI parts of the plugins its server loads, and Redcode Desktop loads
   the GUI parts of the plugins in your global `redcode.json(c)`.
-- A package with only a TUI part goes in [`cli.json`](https://redcodecli.github.io/redcode-docs/cli/plugins.md) instead.
+- A package with only a TUI part goes in [`cli.json`](/cli/plugins) instead.
 - A local plugin directory with a `package.json` `name` and `exports` loads its parts through them, like the published
   package. Without them, it uses file names at its root: `server` (else `index`), `tui`, and `rpc` with a `.ts`,
   `.tsx`, or `.js` extension, and `gui-experimental.cjs` (or `.js`).
-- See [Configure plugins](https://redcodecli.github.io/redcode-docs/plugins.md) for more loading and configuration options.
+- See [Configure plugins](/plugins) for more loading and configuration options.
 
 ## Publish
 
@@ -98,10 +98,10 @@ plugin.
 npm publish
 ```
 
-- Export `./rpc` when other plugins and clients should import your [RPC contract](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md) without loading
+- Export `./rpc` when other plugins and clients should import your [RPC contract](/build/plugins/rpc) without loading
   your implementation.
 - Build the GUI bundle before you publish, and include it through `files`. See
-  [Build the bundle](https://redcodecli.github.io/redcode-docs/build/plugins/gui/index.md#build-the-bundle).
+  [Build the bundle](/build/plugins/gui/index#build-the-bundle).
 - Use versions compatible with the Redcode release you target, and test the installed package, not only a
   workspace-linked copy. Publish a compatible plugin update when you adopt a newer API contract.
 

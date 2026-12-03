@@ -31,7 +31,7 @@ Add published packages, versioned packages, scoped packages, or local plugin dir
 
 Relative paths resolve from the config file containing the entry.
 
-Configured local paths must be directories. A path to a single file is skipped. See [Load](https://redcodecli.github.io/redcode-docs/build/plugins/index.md#load) for
+Configured local paths must be directories. A path to a single file is skipped. See [Load](/build/plugins/index#load) for
 how Redcode finds each part in a directory.
 
 Plugin arrays from applicable config files are applied from lowest to highest precedence instead of replacing one
@@ -85,7 +85,7 @@ use `.*` to match an ID prefix. A later ID re-enables a plugin.
 To disable the notice added to new forks, add `"-opencode.fork-notice"` to `plugins`.
 
 Two built-in plugins ignore removals so that a repository cannot switch off
-[policy](https://redcodecli.github.io/redcode-docs/policies.md) enforcement: `opencode.config.policy` and
+[policy](/policies) enforcement: `opencode.config.policy` and
 `opencode.provider.opencode`, the Console connection that delivers organization
 policy.
 

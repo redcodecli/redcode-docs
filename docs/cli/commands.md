@@ -373,7 +373,7 @@ $ redcode stats --help
 
 ## serve
 
-Starts the API and web server. See [Web](https://redcodecli.github.io/redcode-docs/cli/web.md).
+Starts the API and web server. See [Web](/cli/web).
 
 ```bash
 $ redcode serve
@@ -414,7 +414,7 @@ $ redcode pair --url https://dev.example.com
 
 Pair from anywhere through an OpenTunnel remote address. This exposes the
 server to the internet, so the first time it enables remote access it explains
-this and asks you to accept. See [Remote access](https://redcodecli.github.io/redcode-docs/cli/web.md#remote-access).
+this and asks you to accept. See [Remote access](/cli/web#remote-access).
 
 ```bash
 $ redcode pair --remote
@@ -434,7 +434,7 @@ $ redcode pair --help
 
 ## service
 
-Manages the background server. See [Web](https://redcodecli.github.io/redcode-docs/cli/web.md).
+Manages the background server. See [Web](/cli/web).
 
 ```bash
 $ redcode service start

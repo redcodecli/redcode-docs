@@ -18,9 +18,9 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 
 ## Authentication
 
-Replace `<token>` with a [personal API key](https://redcodecli.github.io/redcode-docs/console/api/index.md#personal-api-keys) or a [service account key](https://redcodecli.github.io/redcode-docs/console/api/index.md#service-accounts) created in the [Console](https://opencode.ai/console). Paid models
+Replace `<token>` with a [personal API key](/console/api/index#personal-api-keys) or a [service account key](/console/api/index#service-accounts) created in the [Console](https://opencode.ai/console). Paid models
 require the header. Free-tier chat models are only available from within Redcode; other clients receive HTTP `403`,
-even with an API key. Use paid models or a [Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscription from other clients.
+even with an API key. Use paid models or a [Go](/console/go) subscription from other clients.
 
 ```text
 Authorization: Bearer <token>
@@ -38,14 +38,14 @@ Authorization: Bearer <token>
 | OpenAI Decisions        | `/inference/openai/v1/decisions`                          |
 | OpenAI Embeddings       | `/inference/openai/v1/embeddings`                         |
 
-Each model is served by one API family. See the [model endpoints](https://redcodecli.github.io/redcode-docs/console/models.md#endpoints) table, or fetch the live
+Each model is served by one API family. See the [model endpoints](/console/models#endpoints) table, or fetch the live
 list:
 
 ```bash
 curl https://opencode.ai/inference/v1/models
 ```
 
-The [model list API](https://redcodecli.github.io/redcode-docs/console/api/models.md) explains every field in the response, and the Console list that includes your
+The [model list API](/console/api/models) explains every field in the response, and the Console list that includes your
 connected providers.
 
 ### OpenAI Chat Completions
@@ -108,7 +108,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:
 ### System One
 
 Decision models such as `jev-1.14`, `gemini-decision-1`, and `gpt-6-luna-decision` answer typed questions about a
-`state` instead of generating text. See [decision models](https://redcodecli.github.io/redcode-docs/console/models.md#jev) for question types and media inputs.
+`state` instead of generating text. See [decision models](/console/models#jev) for question types and media inputs.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/systemone/v1/systemone" \
@@ -126,7 +126,7 @@ The same models also take OpenAI's Decisions format at `/inference/openai/v1/dec
 ### OpenAI Embeddings
 
 Embedding models such as `text-embedding-3-small` and `qwen3-embedding-8b` use the Embeddings API. See
-[embedding models](https://redcodecli.github.io/redcode-docs/console/models.md#embedding-models) for every model and option.
+[embedding models](/console/models#embedding-models) for every model and option.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
@@ -138,7 +138,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
   }'
 ```
 
-[Go](https://redcodecli.github.io/redcode-docs/console/go.md#endpoints) serves the decision and embedding models it includes at the same paths under
+[Go](/console/go#endpoints) serves the decision and embedding models it includes at the same paths under
 `/inference/go`.
 
 ## Cost
@@ -163,11 +163,11 @@ usage chunk for Chat Completions with `stream_options.include_usage`, `response.
 
 | Field                     | Meaning                                                                                                                      |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `cost`                    | US dollars charged to your balance. `0` for free models and for [Go](https://redcodecli.github.io/redcode-docs/console/go.md) usage within its limits. With your own provider key, an estimate of what your provider charges, unless it reports its own; absent when the model has no price. |
+| `cost`                    | US dollars charged to your balance. `0` for free models and for [Go](/console/go) usage within its limits. With your own provider key, an estimate of what your provider charges, unless it reports its own; absent when the model has no price. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus`, or `byok` (your own provider key).                                                       |
 | `opencode.list_cost`      | US dollars at the model's price, including peak hours and long-context pricing.                                              |
 | `opencode.estimated`      | `true` when `cost` is an estimate at the model's price rather than an amount Redcode charged. Only set with your own provider key. |
-| `opencode.allowance`      | Go only: how much the request counted toward your [usage limits](https://redcodecli.github.io/redcode-docs/console/go.md#usage-limits), in dollars of the plan's monthly limit. |
+| `opencode.allowance`      | Go only: how much the request counted toward your [usage limits](/console/go#usage-limits), in dollars of the plan's monthly limit. |
 | `opencode.tokens`         | The tokens you were billed for. `input` excludes cache reads and writes; `output` includes `reasoning`.                      |
 
 Image generation reports the same fields on the response, and on each completed image of a stream with the cost so far.

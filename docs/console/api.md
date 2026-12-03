@@ -13,10 +13,10 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 
 | API                                       | Endpoints                                         |
 | ----------------------------------------- | ------------------------------------------------- |
-| [Models](https://redcodecli.github.io/redcode-docs/console/api/models.md)             | `https://opencode.ai/console/api/v1/models`       |
-| [Inference](https://redcodecli.github.io/redcode-docs/console/api/inference.md)       | `https://opencode.ai/inference/...`               |
-| [Providers](https://redcodecli.github.io/redcode-docs/console/api/providers.md)       | `https://opencode.ai/inference/custom/...`        |
-| [Usage export](https://redcodecli.github.io/redcode-docs/console/api/usage-export.md) | `https://opencode.ai/console/api/v2/usage/export` |
+| [Models](/console/api/models)             | `https://opencode.ai/console/api/v1/models`       |
+| [Inference](/console/api/inference)       | `https://opencode.ai/inference/...`               |
+| [Providers](/console/api/providers)       | `https://opencode.ai/inference/custom/...`        |
+| [Usage export](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
 
 ## API keys
 
@@ -31,8 +31,8 @@ Authorization: Bearer oc_sk_...
 | Created by       | Any member, for themselves                             | Owners and admins                                                        |
 | Created in       | **Account › Personal API keys**                        | **Settings › Service accounts**                                          |
 | Acts as          | The member who created it                              | The service account                                                      |
-| Usage counted to | The member's [budget](https://redcodecli.github.io/redcode-docs/console/budgets.md#member-budgets) | The service account's [budget](https://redcodecli.github.io/redcode-docs/console/budgets.md#service-account-budgets) |
-| Best for         | Your own scripts and [harnesses](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md)   | CI, shared machines, and integrations                                    |
+| Usage counted to | The member's [budget](/console/budgets#member-budgets) | The service account's [budget](/console/budgets#service-account-budgets) |
+| Best for         | Your own scripts and [harnesses](/console/harnesses/index)   | CI, shared machines, and integrations                                    |
 
 - Each key works in one workspace, chosen when it is created. No workspace header is needed.
 - The full key is shown only once, right after you create it. Afterward Console shows only its prefix.
@@ -41,7 +41,7 @@ Authorization: Bearer oc_sk_...
 
 ## Personal API keys
 
-A personal key acts as you. Your role, [budgets](https://redcodecli.github.io/redcode-docs/console/budgets.md#member-budgets), and model rules apply to it.
+A personal key acts as you. Your role, [budgets](/console/budgets#member-budgets), and model rules apply to it.
 
 1. Open **Account** from the account menu and find **Personal API keys**.
 2. Click **Add API key**.
@@ -54,13 +54,13 @@ oc_sk_1a2b3c4d5e6f_...
 ```
 
 The key follows your current access to the workspace. If your role changes, so does what the key can do. If the
-workspace enforces [SSO](https://redcodecli.github.io/redcode-docs/console/sso.md#sso-enforcement), the key works only while you have an active SSO session, unless
+workspace enforces [SSO](/console/sso#sso-enforcement), the key works only while you have an active SSO session, unless
 you are an owner.
 
 ## Service accounts
 
 A service account is a non-human member of the workspace with its own API keys, usage, and
-[budget](https://redcodecli.github.io/redcode-docs/console/budgets.md#service-account-budgets). Use one for automation, so usage isn't tied to a person. Owners and
+[budget](/console/budgets#service-account-budgets). Use one for automation, so usage isn't tied to a person. Owners and
 admins manage them.
 
 1. Open **Settings › Service accounts** and click **Add Service Account**, then name it, for example `CI Pipeline`.
@@ -105,8 +105,8 @@ Set each resource to **None**, **Read**, or **Write**. **Write** includes **Read
 | **Service accounts**        | **Read**              |
 | **This account's API keys** | **Write**             |
 
-**Models › Read** lists models, and **Models › Request** also calls them through the [Inference](https://redcodecli.github.io/redcode-docs/console/api/inference.md)
-and [Providers](https://redcodecli.github.io/redcode-docs/console/api/providers.md) APIs. For example, a key that only calls models needs:
+**Models › Read** lists models, and **Models › Request** also calls them through the [Inference](/console/api/inference)
+and [Providers](/console/api/providers) APIs. For example, a key that only calls models needs:
 
 ```text
 Permissions: Restricted
@@ -148,7 +148,7 @@ Requests outside a key's permissions return HTTP `403`.
 
 Keys are also revoked automatically:
 
-- Leaving or being removed from a workspace, or being deprovisioned through [SCIM](https://redcodecli.github.io/redcode-docs/console/scim.md), revokes every key
+- Leaving or being removed from a workspace, or being deprovisioned through [SCIM](/console/scim), revokes every key
   that person created in it, including service account keys. Other keys on the same service account keep working.
 - Removing a service account revokes all its keys.
 

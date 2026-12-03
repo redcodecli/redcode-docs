@@ -222,7 +222,7 @@ when the commands or skills change.
 
 If a prompt starts with `/` and the name of an available command, Redcode runs that command with the rest of the text
 as arguments. If it starts with `/` and a skill's ID, Redcode sends the prompt with that skill attached. Redcode sends
-other text that starts with `/` as a normal prompt. `/compact` runs [compaction](https://redcodecli.github.io/redcode-docs/compaction.md). A skill
+other text that starts with `/` as a normal prompt. `/compact` runs [compaction](/compaction). A skill
 whose ID matches a command isn't listed.
 
 If a command fails, the prompt fails with the command's own message, such as its usage, and `data.service` set to
@@ -239,7 +239,7 @@ advertise MCP over SSE, and it doesn't support MCP over ACP.
 | Case                             | Behavior                                                           |
 | -------------------------------- | ------------------------------------------------------------------ |
 | Same name as a configured server | The client's server replaces the configured one in that directory. |
-| [Policies](https://redcodecli.github.io/redcode-docs/policies.md)            | `integration.use` rules still apply.                               |
+| [Policies](/policies)            | `integration.use` rules still apply.                               |
 
 ```json
 { "type": "http", "name": "docs", "url": "https://mcp.example.com", "headers": [] }

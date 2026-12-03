@@ -6,10 +6,12 @@ description: "Use Console and Go models from Codex."
 Codex speaks the OpenAI Responses API. Point it at Console and use any paid or Go model, including Claude, Gemini, and
 open models. Console translates the request for models that don't accept Responses.
 
-<Callout>
-  The [Console CLI](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-cli) sets up Codex with one command, including the workspace's policies,
+::: info
+
+  The [Console CLI](/console/harnesses/index#console-cli) sets up Codex with one command, including the workspace's policies,
   MCP servers, skills and instructions. Run `npx @opencode/console setup codex`. The steps below set it up by hand.
-</Callout>
+
+:::
 
 ## Configure
 
@@ -27,20 +29,22 @@ wire_api = "responses"
 ```
 
 Codex appends `/responses` to the base URL and reads the key from `env_key`. Create a
-[personal API key](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#get-an-api-key), then export it.
+[personal API key](/console/harnesses/index#get-an-api-key), then export it.
 
 ```bash
 export REDCODE_API_KEY="oc_sk_..."
 codex
 ```
 
-<Callout>
+::: info
+
   Codex only reads model providers from `~/.codex/config.toml`. A project's `.codex/config.toml` cannot set them.
-</Callout>
+
+:::
 
 ## Go
 
-Use the Go base URL and a key from a workspace with a [Go](https://redcodecli.github.io/redcode-docs/console/go.md) subscription.
+Use the Go base URL and a key from a workspace with a [Go](/console/go) subscription.
 
 ```toml title="~/.codex/config.toml"
 model = "kimi-k3"
@@ -55,7 +59,7 @@ wire_api = "responses"
 
 ## Models
 
-Set `model` to any model ID from the [Console](https://redcodecli.github.io/redcode-docs/console/models.md#endpoints) or [Go](https://redcodecli.github.io/redcode-docs/console/go.md#endpoints) table. Override
+Set `model` to any model ID from the [Console](/console/models#endpoints) or [Go](/console/go#endpoints) table. Override
 it for one run with `--model`.
 
 ```bash
@@ -81,7 +85,7 @@ codex --profile go
 
 ## Console MCP
 
-Add the [Console MCP](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#console-mcp) server and sign in from the browser.
+Add the [Console MCP](/console/harnesses/index#console-mcp) server and sign in from the browser.
 
 ```bash
 codex mcp add opencode-console --url https://opencode.ai/console/mcp

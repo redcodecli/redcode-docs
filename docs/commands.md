@@ -77,7 +77,7 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Define commands under `commands` in any Redcode JSON or JSONC [configuration file](https://redcodecli.github.io/redcode-docs/config.md). Each command requires a
+Define commands under `commands` in any Redcode JSON or JSONC [configuration file](/config). Each command requires a
 `template`.
 
 ```jsonc title="redcode.jsonc"
@@ -188,10 +188,12 @@ Summarize these commits:
 
 For `/history 5`, the shell receives `git log --oneline -5`. Do not place untrusted arguments inside shell blocks.
 
-<Callout type="warning">
+::: warning
+
   Shell blocks run when Redcode evaluates the command, outside the agent's tool permission flow. Only use commands from
   sources you trust.
-</Callout>
+
+:::
 
 ## Attachments
 

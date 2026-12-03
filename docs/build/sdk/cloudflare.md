@@ -100,5 +100,5 @@ await RedcodeWorkerd.create({
 })
 ```
 
-See the [full plugins documentation](https://redcodecli.github.io/redcode-docs/build/plugins/server.md) for plugin hooks,
+See the [full plugins documentation](/build/plugins/server) for plugin hooks,
 transforms, tools, and the complete plugin context.

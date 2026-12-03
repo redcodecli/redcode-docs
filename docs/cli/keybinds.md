@@ -102,7 +102,7 @@ Unknown command IDs are ignored.
 
 ## Mini
 
-The `app.clear` command works only in [`redcode mini`](https://redcodecli.github.io/redcode-docs/cli/index.md). Press `ctrl+l` to clear the visible screen and draw the prompt again. The terminal keeps the scrollback.
+The `app.clear` command works only in [`redcode mini`](/cli/index). Press `ctrl+l` to clear the visible screen and draw the prompt again. The terminal keeps the scrollback.
 
 ```json title="cli.json"
 {
@@ -118,7 +118,7 @@ The `app.clear` command works only in [`redcode mini`](https://redcodecli.github
 
 ## Diff viewer
 
-Press `d` (`diff.switch_source`) to choose **All**, **Committed**, **Uncommitted**, or **Last turn** (inside a session), or select **Base** to change the comparison branch. Choices are remembered until the TUI exits. Set the initial scope with [`diffs.source` in `cli.json`](https://redcodecli.github.io/redcode-docs/cli/config.md#diffs).
+Press `d` (`diff.switch_source`) to choose **All**, **Committed**, **Uncommitted**, or **Last turn** (inside a session), or select **Base** to change the comparison branch. Choices are remembered until the TUI exits. Set the initial scope with [`diffs.source` in `cli.json`](/cli/config#diffs).
 
 Scrolling, paging, and start/end shortcuts always control the diff. There is no keyboard focus switch: click files to open them, click folders to expand or collapse them, and use the mouse wheel to scroll the file tree.
 

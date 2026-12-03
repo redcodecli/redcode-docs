@@ -60,7 +60,7 @@ machine-wide one:
 Managed settings have the highest precedence, so users and projects cannot
 override the values they set, and managed preferences override the system
 directory. Settings alone cannot stop users from adding providers, MCP servers,
-agents, or plugins; use [policies](https://redcodecli.github.io/redcode-docs/policies.md#precedence) in managed
+agents, or plugins; use [policies](/policies#precedence) in managed
 configuration to enforce restrictions.
 
 Put user settings for every project in the global configuration:
@@ -105,7 +105,7 @@ Redcode applies these files from lowest to highest precedence:
 
 The package config overrides matching settings from the repository config,
 which overrides the global config. The system config overrides all of them.
-Settings that do not conflict are preserved. [Policies](https://redcodecli.github.io/redcode-docs/policies.md#precedence)
+Settings that do not conflict are preserved. [Policies](/policies#precedence)
 from global and project files evaluate in the reverse order, and system
 policies outrank all of them.
 
@@ -147,7 +147,7 @@ does not retain a `#variant`; agent and command model references can select one.
 }
 ```
 
-See the [models guide](https://redcodecli.github.io/redcode-docs/models.md) for model selection and local models.
+See the [models guide](/models) for model selection and local models.
 
 ### Agent
 
@@ -159,7 +159,7 @@ Choose the primary agent used when a session does not select one explicitly.
 }
 ```
 
-See the [agents guide](https://redcodecli.github.io/redcode-docs/agents.md) for built-in and custom
+See the [agents guide](/agents) for built-in and custom
 agents.
 
 ### Updates
@@ -205,7 +205,7 @@ matching resource.
 }
 ```
 
-See the [permissions guide](https://redcodecli.github.io/redcode-docs/permissions.md) for rule matching and available actions.
+See the [permissions guide](/permissions) for rule matching and available actions.
 
 ### Policies
 
@@ -223,7 +223,7 @@ override.
 }
 ```
 
-See the [policies guide](https://redcodecli.github.io/redcode-docs/policies.md) for matching, precedence across configuration
+See the [policies guide](/policies) for matching, precedence across configuration
 files, and Console-managed policy.
 
 ### Agents
@@ -244,7 +244,7 @@ instructions, mode, and permissions.
 }
 ```
 
-See the [agents guide](https://redcodecli.github.io/redcode-docs/agents.md) for all agent options and file-based agents.
+See the [agents guide](/agents) for all agent options and file-based agents.
 
 ### Snapshots
 
@@ -256,7 +256,7 @@ Enable or disable filesystem snapshots used by undo and revert behavior.
 }
 ```
 
-See the [snapshots guide](https://redcodecli.github.io/redcode-docs/snapshots.md) for undo and redo behavior.
+See the [snapshots guide](/snapshots) for undo and redo behavior.
 
 ### Watcher
 
@@ -281,7 +281,7 @@ Format files after the `write`, `edit`, or `patch` tools change them. Set
 }
 ```
 
-See the [formatters guide](https://redcodecli.github.io/redcode-docs/formatters.md) for built-ins and custom formatters.
+See the [formatters guide](/formatters) for built-ins and custom formatters.
 
 ### Media
 
@@ -301,7 +301,7 @@ before they are sent to a model.
 }
 ```
 
-See the [attachments guide](https://redcodecli.github.io/redcode-docs/attachments.md) for image processing and limits.
+See the [attachments guide](/attachments) for image processing and limits.
 
 ### Output
 
@@ -329,7 +329,7 @@ provider automatically.
 }
 ```
 
-See the [web search guide](https://redcodecli.github.io/redcode-docs/websearch.md) for providers, credentials, selection,
+See the [web search guide](/websearch) for providers, credentials, selection,
 rate limits, and disabling search.
 
 ### MCP
@@ -351,7 +351,7 @@ server's `timeout` overrides them.
 }
 ```
 
-See the [MCP guide](https://redcodecli.github.io/redcode-docs/mcp-servers.md) for remote servers, OAuth, environment variables, and timeouts.
+See the [MCP guide](/mcp-servers) for remote servers, OAuth, environment variables, and timeouts.
 
 ### Compaction
 
@@ -391,7 +391,7 @@ A model setting overrides the provider setting. Automatic compaction uses the
 selected model's usable input budget. Provider checkpoints keep recent user messages within the same
 `compaction.keep.tokens` budget that local summaries use for their retained tail.
 Top-level `compaction.auto: false` disables new automatic compaction without
-discarding installed checkpoints. See the [compaction guide](https://redcodecli.github.io/redcode-docs/compaction.md) for
+discarding installed checkpoints. See the [compaction guide](/compaction) for
 budgeting and overflow recovery.
 
 ### Warming
@@ -412,8 +412,8 @@ model's cache expires, for up to 30 minutes.
 
 A provider's or model's `settings.cache.warming` overrides it, and
 `settings.cache.ttl` sets how long the provider keeps the cache. See the
-[warming guide](https://redcodecli.github.io/redcode-docs/warming.md) for request behavior, customization, and cost
-considerations, and [cache lifetime](https://redcodecli.github.io/redcode-docs/models.md#cache-lifetime) for `cache.ttl`.
+[warming guide](/warming) for request behavior, customization, and cost
+considerations, and [cache lifetime](/models#cache-lifetime) for `cache.ttl`.
 
 ### Skills
 
@@ -425,7 +425,7 @@ Add directories or URLs that Redcode should search for agent skills.
 }
 ```
 
-See the [skills guide](https://redcodecli.github.io/redcode-docs/skills.md) for skill structure and automatic discovery under `.redcode/skills/`.
+See the [skills guide](/skills) for skill structure and automatic discovery under `.redcode/skills/`.
 
 ### Commands
 
@@ -442,7 +442,7 @@ Define reusable slash commands as named prompt templates.
 }
 ```
 
-See the [commands guide](https://redcodecli.github.io/redcode-docs/commands.md) for arguments, models, agents, and file-based commands.
+See the [commands guide](/commands) for arguments, models, agents, and file-based commands.
 
 ### Instructions
 
@@ -455,7 +455,7 @@ them alongside discovered `AGENTS.md` files.
 }
 ```
 
-See the [instructions guide](https://redcodecli.github.io/redcode-docs/instructions.md) for project instructions and `AGENTS.md`.
+See the [instructions guide](/instructions) for project instructions and `AGENTS.md`.
 
 ### References
 
@@ -477,7 +477,7 @@ context.
 }
 ```
 
-See the [references guide](https://redcodecli.github.io/redcode-docs/references.md) for shorthand, visibility, and path resolution.
+See the [references guide](/references) for shorthand, visibility, and path resolution.
 
 ### Worktrees
 
@@ -509,7 +509,7 @@ Without this setting, creation uses the server's data directory under `worktree/
 Worktree creation and refresh load configuration from the project's saved canonical checkout, including when other
 clones share its project ID. Changing it does not move existing worktrees.
 
-Git is the built-in default. A [plugin](https://redcodecli.github.io/redcode-docs/build/plugins/server.md#worktrees) that registers a strategy automatically becomes the
+Git is the built-in default. A [plugin](/build/plugins/server#worktrees) that registers a strategy automatically becomes the
 default in that plugin runtime. Project operations use the canonical checkout's runtime. Strategy-specific options
 belong to that plugin, not the `worktree` config object.
 
@@ -532,7 +532,7 @@ accepts options.
 }
 ```
 
-See the [plugins guide](https://redcodecli.github.io/redcode-docs/plugins.md) for plugin loading and configuration.
+See the [plugins guide](/plugins) for plugin loading and configuration.
 
 ### Providers
 
@@ -560,7 +560,7 @@ headers, and model variants.
 
 Provider `settings.transport: "websocket"` selects its session WebSocket.
 
-See the [providers guide](https://redcodecli.github.io/redcode-docs/providers.md) for credentials, custom endpoints, provider packages, the WebSocket transport, and model configuration.
+See the [providers guide](/providers) for credentials, custom endpoints, provider packages, the WebSocket transport, and model configuration.
 
 ## Variables
 
@@ -617,10 +617,12 @@ These are useful for:
 
 ## Experimental
 
-<Callout type="warning">
+::: warning
+
   Experimental settings may change, break, or be removed in any release without notice. Don't rely on them for stable
   workflows.
-</Callout>
+
+:::
 
 All experimental settings live under the `experimental` key:
 
@@ -647,7 +649,7 @@ start another subagent.
 
 ### Image generation
 
-`image_generate` sets the default model for the [`generate_image`](https://redcodecli.github.io/redcode-docs/tools.md#image-generate) tool, as
+`image_generate` sets the default model for the [`generate_image`](/tools#image-generate) tool, as
 `providerID/modelID`, optionally with `#variant`. When that model isn't available or can't handle a request, Redcode
 picks another image model automatically.
 
@@ -678,5 +680,5 @@ value.
 
 ### Deprecated policies
 
-`experimental.policies` is deprecated. Use top-level [`policies`](https://redcodecli.github.io/redcode-docs/policies.md) instead. The old key still works and
+`experimental.policies` is deprecated. Use top-level [`policies`](/policies) instead. The old key still works and
 merges into `policies`.

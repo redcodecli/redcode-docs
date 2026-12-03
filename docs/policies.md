@@ -5,9 +5,9 @@ description: "Allow or deny Redcode actions on named resources, with managed and
 
 Policies decide whether Redcode may perform an action on a named resource. They are
 authored under `policies` and can also be delivered by a connected
-[Redcode Console](https://redcodecli.github.io/redcode-docs/console/index.md) workspace.
+[Redcode Console](/console/index) workspace.
 
-Policies are separate from [permissions](https://redcodecli.github.io/redcode-docs/permissions.md). Permissions are per-agent tool
+Policies are separate from [permissions](/permissions). Permissions are per-agent tool
 rules that can `allow`, `deny`, or `ask`. Policies are binary, never prompt, and only
 ever tighten what permissions and providers would otherwise allow.
 
@@ -84,7 +84,7 @@ Only Anthropic remains available.
 
 `provider.use` controls whether a provider is usable at all. The resource is the
 provider ID: `anthropic`, `openai`, `redcode`, or a custom ID from
-[`providers`](https://redcodecli.github.io/redcode-docs/providers.md).
+[`providers`](/providers).
 
 ```jsonc
 {
@@ -107,11 +107,11 @@ data, environment variables, saved accounts, built-in plugins, or configuration.
 
 Use `provider.use` instead of the V1 `enabled_providers` and `disabled_providers`
 lists. V1 files still load; see
-[Migrate from V1](https://redcodecli.github.io/redcode-docs/migrate-v1.md#supported-fields-without-direct-native-equivalents).
+[Migrate from V1](/migrate-v1#supported-fields-without-direct-native-equivalents).
 
 ## Tools
 
-`tool.use` statements hard-deny a [permission](https://redcodecli.github.io/redcode-docs/permissions.md) check. The resource is
+`tool.use` statements hard-deny a [permission](/permissions) check. The resource is
 `<action>:<value>`, matched against every resource the tool checks.
 
 ```jsonc
@@ -171,7 +171,7 @@ bare integration ID: the signed-out free tier is `redcode`, an `ANTHROPIC_API_KE
 environment variable is `anthropic`, and a provider from `redcode.json` is its
 provider ID.
 
-This MDM policy requires one Console workspace and nothing else. See [Enterprise](https://redcodecli.github.io/redcode-docs/enterprise.md) for more examples:
+This MDM policy requires one Console workspace and nothing else. See [Enterprise](/enterprise) for more examples:
 
 ```jsonc
 {
@@ -196,9 +196,9 @@ delivers; its own policies keep applying either way.
 
 | Action       | Resource                                                          |
 | ------------ | ----------------------------------------------------------------- |
-| `mcp.use`    | An [MCP server](https://redcodecli.github.io/redcode-docs/mcp-servers.md) by its configured name              |
-| `skill.use`  | A [skill](https://redcodecli.github.io/redcode-docs/skills.md) by its ID                                      |
-| `plugin.use` | A [plugin](https://redcodecli.github.io/redcode-docs/plugins.md) by unversioned package name or absolute path |
+| `mcp.use`    | An [MCP server](/mcp-servers) by its configured name              |
+| `skill.use`  | A [skill](/skills) by its ID                                      |
+| `plugin.use` | A [plugin](/plugins) by unversioned package name or absolute path |
 
 ```jsonc
 {
@@ -300,7 +300,7 @@ A repository cannot re-enable a provider you deny globally:
 
 ## Console
 
-A workspace on the [Redcode Console](https://redcodecli.github.io/redcode-docs/console/index.md) compiles its Providers and Tools
+A workspace on the [Redcode Console](/console/index) compiles its Providers and Tools
 policies into regular `policies` statements in the workspace configuration. Redcode
 merges that configuration like a configuration file that ranks right below managed
 preferences and the system file, so an organization `deny` cannot be lifted by a
@@ -323,9 +323,11 @@ Statements follow the connected account.
 | Console unreachable         | Last statements for that connection stay in effect  |
 
 The Console plugin and the policy plugin cannot be disabled from `plugins`; see
-[plugin control](https://redcodecli.github.io/redcode-docs/plugins.md#control).
+[plugin control](/plugins#control).
 
-<Callout type="note">
+::: info
+
   Policies do not configure endpoints or credentials, and they cannot make an unusable provider usable. They also do not
   sandbox plugin code: a denied provider is blocked on the normal provider and model path.
-</Callout>
+
+:::

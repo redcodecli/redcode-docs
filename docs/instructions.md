@@ -134,6 +134,6 @@ Configured instructions load after `AGENTS.md` files, in the order they are list
 - Missing files are skipped. A URL that cannot be fetched is skipped, or keeps its last fetched content.
 - With `REDCODE_DISABLE_PROJECT_CONFIG=1`, or when the workspace is outside the project, relative entries resolve against the global config directory.
 
-A connected [Redcode Console](https://redcodecli.github.io/redcode-docs/console/index.md) workspace can also share instructions.
+A connected [Redcode Console](/console/index) workspace can also share instructions.
 
-See [Config](https://redcodecli.github.io/redcode-docs/config.md) for configuration locations and precedence.
+See [Config](/config) for configuration locations and precedence.

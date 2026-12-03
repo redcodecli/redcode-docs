@@ -7,7 +7,7 @@ Session warming sends periodic model requests to preserve provider-side prompt
 caches or other short-lived state while you pause between prompts. It is
 disabled by default.
 
-Enable warming in any [Redcode configuration file](https://redcodecli.github.io/redcode-docs/config.md):
+Enable warming in any [Redcode configuration file](/config):
 
 ```jsonc title="redcode.jsonc"
 {
@@ -18,7 +18,7 @@ Enable warming in any [Redcode configuration file](https://redcodecli.github.io/
 
 With this configuration, Redcode warms a recently active session just before
 its prompt cache expires: at 90% of the model's
-[`cache.ttl`](https://redcodecli.github.io/redcode-docs/models.md#cache-lifetime), or every four minutes when the model
+[`cache.ttl`](/models#cache-lifetime), or every four minutes when the model
 has none. It continues until 30 minutes have passed since the latest
 non-warming request.
 
@@ -59,7 +59,7 @@ interval:
 
 By default, `interval` is `"auto"`, which warms just before each model's
 prompt cache expires. Redcode uses 90% of the model's
-[`cache.ttl`](https://redcodecli.github.io/redcode-docs/models.md#cache-lifetime) setting, so a `"5m"` cache is warmed
+[`cache.ttl`](/models#cache-lifetime) setting, so a `"5m"` cache is warmed
 every 4.5 minutes. Models without a `cache.ttl` are warmed every four minutes.
 
 ```jsonc title="redcode.jsonc"

@@ -7,7 +7,7 @@ Redcode Console provides a list of models tested and verified by the Redcode tea
 API key to use them with Redcode or another coding agent.
 
 Console works like any other provider in Redcode. It's **completely optional**, and you can use any other provider
-instead. For a subscription with included usage, see [Redcode Go](https://redcodecli.github.io/redcode-docs/console/go.md).
+instead. For a subscription with included usage, see [Redcode Go](/console/go).
 
 ## How it works
 
@@ -29,10 +29,10 @@ You are charged per request and can add credits to your account.
 ## Endpoints
 
 You can also access the models directly through the following API endpoints. Free-tier chat models require Redcode;
-use paid models or [Go](https://redcodecli.github.io/redcode-docs/console/go.md) from other clients.
+use paid models or [Go](/console/go) from other clients.
 
 Each model is listed with its native API, but every text model also works through the other APIs, which Console
-translates. See [Base URLs](https://redcodecli.github.io/redcode-docs/console/harnesses/index.md#base-urls) for the full set.
+translates. See [Base URLs](/console/harnesses/index#base-urls) for the full set.
 
 <div class="docs-table-scroll" role="region" aria-label="Console model endpoints" tabIndex={0}>
 
@@ -147,7 +147,7 @@ translates. See [Base URLs](https://redcodecli.github.io/redcode-docs/console/ha
 
 </div>
 
-These AI SDK packages are for applications calling the endpoints directly. To select a [model](https://redcodecli.github.io/redcode-docs/models.md) in Redcode,
+These AI SDK packages are for applications calling the endpoints directly. To select a [model](/models) in Redcode,
 use the format `opencode/<model-id>`:
 
 ```jsonc title="redcode.jsonc"
@@ -165,7 +165,7 @@ Fetch the full list of available models and their metadata from the models endpo
 curl https://opencode.ai/inference/v1/models
 ```
 
-See the [model list API](https://redcodecli.github.io/redcode-docs/console/api/models.md) for every field in the response, and for the Console list that also
+See the [model list API](/console/api/models) for every field in the response, and for the Console list that also
 includes the providers your workspace connected.
 
 ### Jev
@@ -244,7 +244,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 `gpt-image-2.5-sunburst`, `gemini-nano-banana-2.1`, and `grok-imagine-image-2.0` generate and edit images. They aren't chat models, so they never appear in `/models` or the models endpoint,
 and `opencode/<model-id>` doesn't select them. Call them on their native API with a Console key, or let Redcode's
-[`generate_image`](https://redcodecli.github.io/redcode-docs/tools.md#image-generate) tool use an image model by setting
+[`generate_image`](/tools#image-generate) tool use an image model by setting
 `experimental.image_generate.model`, for example `opencode/gpt-image-2.5-sunburst`.
 
 ```bash
@@ -265,7 +265,7 @@ Google takes its native `contents` and `generationConfig`, and xAI its native op
 
 `text-embedding-3-small`, `qwen3-embedding-8b`, and the other embedding models in the table above turn text into
 vectors. Redcode doesn't use them for chat, so they never appear in `/models`, and the free tier doesn't include them.
-[Go](https://redcodecli.github.io/redcode-docs/console/go.md#embedding-models) includes some of them. Call them on OpenAI's Embeddings API with a Console key.
+[Go](/console/go#embedding-models) includes some of them. Call them on OpenAI's Embeddings API with a Console key.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
@@ -281,10 +281,10 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 - `dimensions` shortens the vectors on models that support it, such as `text-embedding-3-small`.
 - `encoding_format: "base64"` returns the vectors base64-encoded instead of as floats.
 - Each input must fit in the model's context window.
-- The response reports `usage.cost` like any inference request. See [Cost](https://redcodecli.github.io/redcode-docs/console/api/inference.md#cost).
+- The response reports `usage.cost` like any inference request. See [Cost](/console/api/inference#cost).
 
 Vectors from different models aren't comparable, so embed your documents and your queries with the same model. A
-[connected provider](https://redcodecli.github.io/redcode-docs/console/api/providers.md#endpoints) serves its own embedding models at `/embeddings`.
+[connected provider](/console/api/providers#endpoints) serves its own embedding models at `/embeddings`.
 
 ## Pricing
 
@@ -411,12 +411,14 @@ noted.
 
 **Gemini 3.8 Flash, Gemini 3.7 Flash, and Gemini 3.6 Flash:** The 50% discount applies through December 31, 2026.
 
-You may notice [low-cost models](https://redcodecli.github.io/redcode-docs/models.md), such as Haiku, Nano, or Flash, in your usage history. Redcode uses these
+You may notice [low-cost models](/models), such as Haiku, Nano, or Flash, in your usage history. Redcode uses these
 models to generate session titles.
 
-<Callout>
+::: info
+
   A processing fee of 4.6% + $0.31 is added to each credit purchase to cover payment costs; we don't charge anything beyond that.
-</Callout>
+
+:::
 
 ### Image pricing
 
@@ -460,14 +462,14 @@ Embedding models charge for input tokens only. Prices are **per 1M tokens**.
 - Hy4 flash Free is free on Redcode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
 - Jev 1.13 Free is available on Redcode for a limited time.
 
-To hide free models in Redcode, set `REDCODE_DISABLE_FREE_MODELS=1`. See [free models](https://redcodecli.github.io/redcode-docs/models.md#free-models).
+To hide free models in Redcode, set `REDCODE_DISABLE_FREE_MODELS=1`. See [free models](/models#free-models).
 
 [Contact us](mailto:help@anoma.ly) if you have any questions.
 
 ### Auto-recharge and budgets
 
-[Auto-recharge](https://redcodecli.github.io/redcode-docs/console/billing.md#auto-recharge) buys credits when your balance runs low, and
-[budgets](https://redcodecli.github.io/redcode-docs/console/budgets.md) cap monthly spend for the workspace and each member.
+[Auto-recharge](/console/billing#auto-recharge) buys credits when your balance runs low, and
+[budgets](/console/budgets) cap monthly spend for the workspace and each member.
 
 ### Deprecated models
 
@@ -516,20 +518,22 @@ All our models are hosted in the US and EU. Our providers follow a zero-retentio
 - xAI APIs: Requests are retained for 30 days in accordance with [xAI's Privacy Policy](https://x.ai/legal/privacy-policy).
 - Beam Free: Prompts and other inputs are not used for training. Data is retained for 30 days for safety reasons.
 
-For subscription models, see [Go privacy](https://redcodecli.github.io/redcode-docs/console/go.md#privacy).
+For subscription models, see [Go privacy](/console/go#privacy).
 
 ## For teams
 
-Share Console models with your team from a [workspace](https://redcodecli.github.io/redcode-docs/console/workspaces.md). Owners and admins can
-[invite members](https://redcodecli.github.io/redcode-docs/console/members.md), choose which models are enabled from the **Models** tab, set
-[budgets](https://redcodecli.github.io/redcode-docs/console/budgets.md), and connect [their own providers](https://redcodecli.github.io/redcode-docs/console/providers.md).
+Share Console models with your team from a [workspace](/console/workspaces). Owners and admins can
+[invite members](/console/members), choose which models are enabled from the **Models** tab, set
+[budgets](/console/budgets), and connect [their own providers](/console/providers).
 
 ## Background
 
 There are many models available, but only a few work well as coding agents. Providers also vary in configuration,
 performance, and quality, so a model accessed through a gateway such as OpenRouter may perform differently.
 
-<Callout type="tip">We tested a select group of models and providers that work well with Redcode.</Callout>
+::: tip
+We tested a select group of models and providers that work well with Redcode.
+:::
 
 To build this catalog, we:
 

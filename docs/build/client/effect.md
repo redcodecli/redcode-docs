@@ -1,13 +1,13 @@
 ---
 title: "Effect client"
-description: "Call the Redcode HTTP API from Effect with __REDCODE_CLIENT__/effect, which returns typed Effects and Streams."
+description: "Call the Redcode HTTP API from Effect with @opencode/client/effect, which returns typed Effects and Streams."
 ---
 
-`__REDCODE_CLIENT__/effect` is the Effect-native client for the Redcode HTTP API. It returns typed Effects and Streams
+`@opencode/client/effect` is the Effect-native client for the Redcode HTTP API. It returns typed Effects and Streams
 and decodes responses into Redcode schema values.
 
 ```sh
-bun add __REDCODE_CLIENT__ effect@4.0.1
+bun add @opencode/client effect@4.0.1
 ```
 
 ## Create a client
@@ -15,7 +15,7 @@ bun add __REDCODE_CLIENT__ effect@4.0.1
 Create a client with the server URL, then call methods grouped by API resource.
 
 ```ts
-import { AbsolutePath, Location, Redcode } from "__REDCODE_CLIENT__/effect"
+import { AbsolutePath, Location, Redcode } from "@opencode/client/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
 
@@ -40,7 +40,6 @@ Configure default headers on the supplied `HttpClient`. Native operations use
 normal Effect interruption for cancellation. RPC methods additionally accept
 per-call location, header, and signal options.
 
-{/* prettier-ignore */}
 ```ts
 import { HttpClient, HttpClientRequest } from "effect/http"
 
@@ -61,7 +60,6 @@ const sessions = yield* client.session.list()
 
 Streaming operations such as `event.subscribe()` and `experimental.session.log()` return Effect Streams.
 
-{/* prettier-ignore */}
 ```ts
 import { Effect, Stream } from "effect"
 
@@ -80,7 +78,6 @@ receive the current connection marker before live events.
 
 Use the same shared contract as Promise clients and server plugins:
 
-{/* prettier-ignore */}
 ```ts
 import { Acme } from "redcode-acme-plugin/rpc"
 
@@ -106,12 +103,12 @@ RPC error wrapper; reserved `rpc.*` types identify framework failures.
 RPC events are typed Streams, not callback-style `on` listeners. They receive the
 RPC's events from all locations, each with required `location` and a normal
 prefixed type such as `rpc.acme.updated`. This differs from server-plugin handles,
-which are fixed to their own location. See [Effect plugin RPC](https://redcodecli.github.io/redcode-docs/build/plugins/effect/rpc.md) for
+which are fixed to their own location. See [Effect plugin RPC](/build/plugins/effect/rpc) for
 definitions, schemas, registration, and live subscription semantics.
 
 ## Local background service
 
-The Node-only `__REDCODE_CLIENT__/effect/service` entrypoint discovers, starts, authenticates, and stops the local
+The Node-only `@opencode/client/effect/service` entrypoint discovers, starts, authenticates, and stops the local
 background service as Effects.
 
 ```sh
@@ -122,8 +119,8 @@ Create an authenticated client for the ensured service.
 
 ```ts
 import { NodeFileSystem } from "@effect/platform-node"
-import { Redcode } from "__REDCODE_CLIENT__/effect"
-import { Service } from "__REDCODE_CLIENT__/effect/service"
+import { Redcode } from "@opencode/client/effect"
+import { Service } from "@opencode/client/effect/service"
 import { Effect } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"
 
@@ -148,7 +145,6 @@ const health = await Effect.runPromise(
 
 Discover without starting, or stop the exact registered service.
 
-{/* prettier-ignore */}
 ```ts
 const endpoint = yield* Service.discover()
 yield* Service.stop()

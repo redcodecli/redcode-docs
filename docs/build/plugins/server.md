@@ -4,7 +4,7 @@ description: "Build the server part of a Redcode plugin: tools, hooks, integrati
 ---
 
 The server part of a plugin runs in the Redcode server. It modifies Redcode's behavior and adds features: tools,
-hooks, integrations, commands, and agents. See the [Overview](https://redcodecli.github.io/redcode-docs/build/plugins/index.md) for how a plugin package is laid out,
+hooks, integrations, commands, and agents. See the [Overview](/build/plugins/index) for how a plugin package is laid out,
 loaded, and published.
 
 ```ts title=".redcode/plugins/example/index.ts"
@@ -36,7 +36,7 @@ export default Plugin.define({
 
 ### Context
 
-The plugin context is essentially an [Redcode server client](https://redcodecli.github.io/redcode-docs/build/client/index.md).
+The plugin context is essentially an [Redcode server client](/build/client/index).
 Its read and action methods use the same inputs and responses as the client. It
 adds plugin-only methods for transforms, runtime hooks, reloads, registrations,
 and plugin options.
@@ -737,7 +737,7 @@ const { answers } = await ctx.experimental.generate.decisions({
 
 ### Permissions
 
-Ask for permission before performing an action. `assert` evaluates the session's [permission rules](https://redcodecli.github.io/redcode-docs/permissions.md),
+Ask for permission before performing an action. `assert` evaluates the session's [permission rules](/permissions),
 including saved approvals, and prompts the user when a rule resolves to `ask`. It resolves once the action is allowed.
 
 ```ts
@@ -1364,7 +1364,7 @@ return () => controller.abort()
 
 #### Reference
 
-Schema: [`V2EventEncoded`](https://redcodecli.github.io/redcode-docs/api.md#schema-V2EventEncoded)
+Schema: [`V2EventEncoded`](/api#schema-V2EventEncoded)
 
 ```ts
 type EventType = Exclude<RedcodeEvent["type"], "server.connected">

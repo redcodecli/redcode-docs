@@ -1,17 +1,17 @@
 ---
 title: "JavaScript"
-description: "Connect your application to a Redcode server with __REDCODE_CLIENT__, the TypeScript client for the Redcode HTTP API."
+description: "Connect your application to a Redcode server with @opencode/client, the TypeScript client for the Redcode HTTP API."
 ---
 
-`__REDCODE_CLIENT__` is the TypeScript client for the Redcode HTTP
+`@opencode/client` is the TypeScript client for the Redcode HTTP
 API. Use it when your application connects to a Redcode server over the
 network. Its native types and methods are generated from the same contract as the
-[API reference](https://redcodecli.github.io/redcode-docs/api.md). Plugin RPC types come from imported RPC definitions.
+[API reference](/api). Plugin RPC types come from imported RPC definitions.
 
 ## Install
 
 ```sh
-bun add __REDCODE_CLIENT__
+bun add @opencode/client
 ```
 
 ## Create a client
@@ -19,7 +19,7 @@ bun add __REDCODE_CLIENT__
 Create a client with the server URL, then call methods grouped by API resource:
 
 ```ts
-import { Redcode } from "__REDCODE_CLIENT__"
+import { Redcode } from "@opencode/client"
 
 const client = Redcode.make({
   baseUrl: "http://localhost:4444",
@@ -91,7 +91,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Import a plugin's shared contract and pass it to `client.rpc`:
 
 ```ts
-import { Redcode } from "__REDCODE_CLIENT__"
+import { Redcode } from "@opencode/client"
 import { Acme } from "redcode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -140,7 +140,7 @@ and end that listener. Native and typed subscriptions receive the same normal
 do not replay missed events.
 
 The server plugin must be configured and implement the RPC; importing a
-definition does not register it. See [plugin RPC](https://redcodecli.github.io/redcode-docs/build/plugins/rpc.md) for the
+definition does not register it. See [plugin RPC](/build/plugins/rpc) for the
 definition and registration API. Any HTTP client can also invoke the generic
 `POST /api/rpc/{rpcID}/{method}` route with `{ "input": ... }` and receive
 `{ "output": ... }`. Omitted input/output fields represent no value.
@@ -149,7 +149,7 @@ definition and registration API. Any HTTP client can also invoke the generic
 
 The main client entrypoints are browser-compatible and do not include local
 process management. In a Node application, import the native Promise service
-API from `__REDCODE_CLIENT__/service`.
+API from `@opencode/client/service`.
 
 - `Service.discover()` returns a healthy registered endpoint without starting
   a process.
@@ -158,8 +158,8 @@ API from `__REDCODE_CLIENT__/service`.
 - `Service.headers(endpoint)` creates the authentication headers for a client.
 
 ```ts
-import { Redcode } from "__REDCODE_CLIENT__"
-import { Service } from "__REDCODE_CLIENT__/service"
+import { Redcode } from "@opencode/client"
+import { Service } from "@opencode/client/service"
 
 const endpoint = await Service.ensure()
 const client = Redcode.make({

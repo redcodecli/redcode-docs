@@ -15,7 +15,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v2/usage/export?range=30d
 
 ## Authentication
 
-Send an [API key](https://redcodecli.github.io/redcode-docs/console/api/index.md#api-keys) as a bearer token. The key exports the workspace it was created in.
+Send an [API key](/console/api/index#api-keys) as a bearer token. The key exports the workspace it was created in.
 
 ```text
 Authorization: Bearer oc_sk_...
@@ -28,8 +28,8 @@ Permissions: Restricted
 Usage:       Read
 ```
 
-Use a [service account key](https://redcodecli.github.io/redcode-docs/console/api/index.md#service-accounts) for scheduled exports, or an owner's or admin's
-[personal API key](https://redcodecli.github.io/redcode-docs/console/api/index.md#personal-api-keys). Members can't read workspace usage, so their
+Use a [service account key](/console/api/index#service-accounts) for scheduled exports, or an owner's or admin's
+[personal API key](/console/api/index#personal-api-keys). Members can't read workspace usage, so their
 keys return `403`.
 
 ## Request
@@ -77,7 +77,7 @@ day,user_type,user_id,user_name,provider,model,requests,input_tokens,output_toke
 | `user_type`             | `member` or `service_account`.                                                                                |
 | `user_id`               | The member's or service account's ID.                                                                         |
 | `user_name`             | The member's email, or the service account's name. Can be empty.                                              |
-| `provider`              | The provider that served the requests, such as `redcode` for [Redcode Models](https://redcodecli.github.io/redcode-docs/console/models.md).             |
+| `provider`              | The provider that served the requests, such as `redcode` for [Redcode Models](/console/models).             |
 | `model`                 | The model ID.                                                                                                 |
 | `requests`              | Number of requests.                                                                                           |
 | `input_tokens`          | Input tokens.                                                                                                 |
@@ -93,7 +93,7 @@ day,user_type,user_id,user_name,provider,model,requests,input_tokens,output_toke
 - Every model request made by the workspace's members and service accounts.
 - Requests to free models, and requests members make through their own Claude Code, Codex, or Redcode subscriptions,
   are included with their tokens at zero cost.
-- [Web search](https://redcodecli.github.io/redcode-docs/console/websearch.md) and other hosted services aren't included.
+- [Web search](/console/websearch) and other hosted services aren't included.
 - Totals can trail new requests by about a minute.
 
 ## Limits
