@@ -521,7 +521,7 @@ accepts options.
 ```jsonc
 {
   "plugins": [
-    "opencode-example-plugin",
+    "redcode-example-plugin",
     {
       "package": "./plugins/local",
       "options": {

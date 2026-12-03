@@ -115,7 +115,7 @@ Use the `instructions` array to add files, glob patterns, or HTTP(S) URLs alongs
   "instructions": [
     "CONTRIBUTING.md",
     "docs/guidelines/*.md",
-    "~/rules/opencode.md",
+    "~/rules/redcode.md",
     "https://example.com/instructions.md",
   ],
 }

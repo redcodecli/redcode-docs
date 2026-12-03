@@ -17,6 +17,34 @@ Run it from the TUI with a target:
 
 Redcode submits `Review src/auth.ts for bugs and missing tests.` as a user prompt.
 
+## Built-in Commands
+
+Redcode ships 19+ built-in engineering slash workflows plus focused session controls:
+
+| Command | Purpose |
+| --- | --- |
+| `/init` | Inspect the repository and generate `AGENTS.md` / `.redcode/redcode.json`. |
+| `/review` | Review uncommitted changes, commits, branches, or PRs for bugs and regressions. |
+| `/architect` | Design system architecture and API boundaries before editing code. |
+| `/debug` | Diagnose failing tests, build errors, or runtime bugs using causal tracing. |
+| `/test` | Write and run comprehensive tests and verify coverage. |
+| `/security` | Audit auth flows, secrets, and dangerous code paths. |
+| `/swarm` | Fan out parallel independent subtasks across specialized subagents. |
+| `/issue` | Reproduce, diagnose, fix, and verify an issue end-to-end. |
+| `/critic` | Run adversarial verification challenging assumptions and claims. |
+| `/perf` | Profile latency, memory, and algorithmic hot paths. |
+| `/compete` | Run competing candidate strategies in parallel and pick the best patch. |
+| `/tot` | Tree-of-Thought exploration across tricky architectural options. |
+| `/pentest` | Source-to-sink security audit (`taint_trace` + `secret_scan`). |
+| `/fuzz` | Probe boundary and malformed edge cases (`fuzz_probe`). |
+| `/trace` | Reconstruct root-cause failure chains (`causal_trace`). |
+| `/graph` | Plan and run staged multi-agent dependency graphs (`workflow_graph`). |
+| `/eval` | Grade runs and outputs against quality rubrics (`agent_eval`). |
+| `/condense` | Prune and condense long conversation context via `context_guard`. |
+| `/handoff` | Package clean state for handoff to another agent or session. |
+
+Session & model controls: `/new`, `/compact`, `/undo`, `/redo`, `/fork`, `/export`, `/rename`, `/model`, `/agent`. UI settings pages are kept separate in Settings so `/` stays focused on coding workflows.
+
 ## Markdown
 
 Put global commands in `~/.config/redcode/commands/` and project commands in `.redcode/commands/`.

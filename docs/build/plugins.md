@@ -25,7 +25,7 @@ Each part is an export of the package. Every part's SDK comes from the one `@ope
 
 ```json title="package.json"
 {
-  "name": "opencode-acme-plugin",
+  "name": "redcode-acme-plugin",
   "version": "1.0.0",
   "type": "module",
   "exports": {
@@ -63,8 +63,8 @@ plugin directories from other locations, add them to `plugins` in `redcode.json(
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-acme-plugin",
-    "opencode-acme-plugin@1.2.0",
+    "redcode-acme-plugin",
+    "redcode-acme-plugin@1.2.0",
     "@acme/opencode-plugin",
     "./plugins/local",
     "../shared/plugin",

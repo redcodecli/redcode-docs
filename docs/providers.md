@@ -253,19 +253,25 @@ Native package options include:
 - `@opencode/ai/providers/openrouter`
 - `@opencode/ai/providers/xai`
 
-You can also use an npm package such as `@acme/opencode-provider` or an absolute `file://` URL for a local package.
+You can also use an npm package such as `@acme/redcode-provider` or an absolute `file://` URL for a local package.
 
 ```jsonc title="redcode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@acme/opencode-provider",
+      "package": "@acme/redcode-provider",
       "models": { "acme-coder": {} },
     },
   },
 }
 ```
+
+### Custom Providers in Redcode Android (`+` & Auto-Fetch Latest Models)
+
+In **Redcode Android → Settings → Providers**, tap `+` → **Custom Provider**:
+1. Enter a **Provider Name**, optional **Provider ID**, **Base URL** (e.g. `https://api.example.com/v1`), optional **API Key**, and choose **OpenAI Compatible** (`@opencode/ai/providers/openai-compatible`) or **Anthropic Compatible** (`@opencode/ai/providers/anthropic-compatible`).
+2. Tap **Fetch Latest Models** to query `<baseUrl>/models`, inspect discovered models sorted newest-first, and tap **Save** to write directly into `redcode.json` and hot-reload models into the composer.
 
 ## Models
 

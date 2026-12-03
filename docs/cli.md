@@ -1,7 +1,11 @@
 ---
 title: "CLI intro"
-description: "Start the Redcode terminal interface, run prompts from scripts and CI, and manage the shared background service."
+description: "Start the Redcode terminal interface (by Roshan hacker), run prompts from scripts and CI, and manage the shared background service."
 ---
+
+**Redcode CLI** (created by **Roshan hacker**) provides a full-screen terminal interface, non-interactive script runner, headless HTTP/SSE server (`redcode serve`, default port `4444`), Web UI, and an on-device Ubuntu ARM64 runtime inside Redcode Android (port `4440`).
+
+> **Protocol Note:** Redcode uses `@opencode/client` for typed client communication and supports connecting the `opencode` provider integration alongside OpenAI, Anthropic, Google, and custom APIs.
 
 Run the CLI in a project to open the full-screen terminal interface:
 
@@ -53,7 +57,7 @@ Use `--standalone` to run with a private server, or `--server` to connect to a s
 
 ```bash
 redcode --standalone
-opencode --server http://localhost:4444
+redcode --server http://localhost:4444
 ```
 
 To make private servers the default for CLI commands instead of starting the shared service, disable it:

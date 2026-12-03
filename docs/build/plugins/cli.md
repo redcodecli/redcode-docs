@@ -637,7 +637,7 @@ Expose the TUI plugin through `./tui`; add OpenTUI peers when the plugin renders
 
 ```json title="package.json"
 {
-  "name": "opencode-acme-plugin",
+  "name": "redcode-acme-plugin",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -669,6 +669,6 @@ Configure a TUI-only package in [`cli.json`](https://raw.githubusercontent.com/r
 
 ```json title="cli.json"
 {
-  "plugins": ["opencode-acme-plugin"]
+  "plugins": ["redcode-acme-plugin"]
 }
 ```

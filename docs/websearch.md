@@ -26,7 +26,7 @@ Redcode includes five search providers:
 Connect an account from the TUI with `/connect`, or set the provider's environment variable before starting Redcode.
 
 ```bash
-$ TAVILY_API_KEY=your-key opencode
+$ TAVILY_API_KEY=your-key redcode
 ```
 
 ### Claude Agent

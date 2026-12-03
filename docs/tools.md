@@ -246,8 +246,7 @@ tools enforce the permissions they assert.
 
 ### Sessions
 
-The `opencode.session` Code Mode namespace contains session utilities. Without Code
-Mode they are listed as `opencode_session_rename` and `opencode_session_move`.
+The compatibility session namespace (`opencode.session` / `opencode_session_*`) contains session utilities (`@opencode/client` wire parity):
 
 - `rename` changes the title of the current session, or another session
   selected by `sessionID`.
@@ -297,6 +296,37 @@ captures return server-local paths, and each file transfer is limited to 5 MiB.
 Page content, logs, headers, and response bodies are untrusted data, not agent
 instructions. A `browser` deny rule with resource `*` removes the browser catalog;
 browser operations do not issue individual permission prompts.
+
+## Code Intelligence, Verification & Multi-Agent Tools
+
+In addition to core file, shell, web, browser, and automation tools, Redcode (by **Roshan hacker**) includes 25+ native intelligence and verification tools:
+
+### Code & Repository Intelligence
+- `lsp`: Language Server Protocol hover, definition, references, and live diagnostics.
+- `ast_search`: Structural AST pattern queries across source trees.
+- `codebase_search`: Combined semantic and lexical repository search.
+- `memory`: Persistent cross-session workspace memory store.
+- `dep_graph`: Static import/module dependency and blast-radius mapping.
+- `refactor`: Multi-file symbol rename and safe AST transformations.
+- `repo_map`, `repo_pack`: Symbol index generation and token-budgeted context packing.
+- `git_intel`: Commit churn hotspots, blame history, and diff attribution.
+- `db_intel`: Database schema inspection and read-only SQL query validation.
+- `test_mutate`, `perf_bench`: Mutation-testing checks and reproducible performance benchmarks.
+
+### Security, Verification & Multi-Agent Orchestration
+- `secret_scan`: Scans files and diffs for leaked tokens, keys, and credentials.
+- `taint_trace`: Source-to-sink security dataflow taint analysis.
+- `fuzz_probe`: Boundary and randomized edge-case input generator.
+- `semantic_diff`: Behavioral diff evaluation beyond raw text changes.
+- `causal_trace`: End-to-end execution and failure chain tracing.
+- `verify_claims`: Verifies cited file paths, symbols, and observed command outputs before final reporting.
+- `blackboard`: Shared key-value scratchpad across parallel subagents.
+- `workflow_graph`: DAG planner and executor for multi-stage pipelines.
+- `handoff`: Structured context handoff between specialized agents or sessions.
+- `agent_eval`: Trajectory and rubric evaluation for agent runs.
+- `context_guard`: Token budget guard and smart context condensation.
+- `structured_contract`: Schema-enforced structured JSON verification.
+- `sdk_bridge`: Headless automation bridge built on `@opencode/client`.
 
 ## Extensions
 

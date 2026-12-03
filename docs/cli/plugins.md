@@ -13,8 +13,8 @@ to a remote server:
 ```json title="cli.json"
 {
   "plugins": [
-    "opencode.example",
-    "opencode.example@1.0.0",
+    "redcode.example",
+    "redcode.example@1.0.0",
     "@example/opencode-tui",
     "@example/opencode-tui@1.0.0",
     "./plugins/status",

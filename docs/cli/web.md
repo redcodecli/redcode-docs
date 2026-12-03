@@ -116,7 +116,7 @@ server password <password>
 Use it when you want to:
 
 - Run Redcode on a shared, always-on, or remote host, then connect clients with
-  `opencode --server <url>`.
+  `redcode --server <url>`.
 - Control the hostname, port, and CORS origins for a single process.
 - Run under a supervisor like systemd, Docker, or another environment that expects
   a foreground process.
@@ -125,17 +125,17 @@ Use it when you want to:
 Connect a client to it with `--server`:
 
 ```bash
-$ opencode --server http://127.0.0.1:4444
+$ redcode --server http://127.0.0.1:4444
 ```
 
 ### Authentication
 
 Set `REDCODE_PASSWORD` to use a fixed password instead of a generated one. The
-same variable gives the password to `opencode --server`.
+same variable gives the password to `redcode --server`.
 
 ```bash
 $ REDCODE_PASSWORD="a-long-secret" redcode serve --port 4444
-$ REDCODE_PASSWORD="a-long-secret" opencode --server http://127.0.0.1:4444
+$ REDCODE_PASSWORD="a-long-secret" redcode --server http://127.0.0.1:4444
 ```
 
 Other HTTP clients use Basic auth. The username is always `redcode`, and only

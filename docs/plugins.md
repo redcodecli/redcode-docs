@@ -11,8 +11,8 @@ Add published packages, versioned packages, scoped packages, or local plugin dir
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-acme-plugin",
-    "opencode-acme-plugin@1.2.0",
+    "redcode-acme-plugin",
+    "redcode-acme-plugin@1.2.0",
     "@acme/opencode-plugin",
     "./plugins/local",
     "../shared/plugin",
@@ -94,13 +94,13 @@ policy.
 Install, list, check, update, or remove global package plugins with the CLI.
 
 ```sh
-redcode plugin add opencode-acme-plugin@1.2.0
+redcode plugin add redcode-acme-plugin@1.2.0
 redcode plugin list
 redcode plugin list --builtin
 redcode plugin check
 redcode plugin update
-redcode plugin update opencode-acme-plugin
-redcode plugin remove opencode-acme-plugin@1.2.0
+redcode plugin update redcode-acme-plugin
+redcode plugin remove redcode-acme-plugin@1.2.0
 ```
 
 `plugin check` checks server, GUI-only, and TUI-only package plugins for updates. `plugin update` updates every outdated package;
@@ -149,7 +149,7 @@ plugins from the server it runs, so configure the plugin in your global `redcode
 
 ```jsonc title="~/.config/redcode/redcode.jsonc"
 {
-  "plugins": ["opencode-acme-plugin"],
+  "plugins": ["redcode-acme-plugin"],
 }
 ```
 

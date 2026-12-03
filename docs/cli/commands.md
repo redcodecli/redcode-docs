@@ -1,6 +1,6 @@
 ---
 title: "CLI commands"
-description: "Reference for the opencode command line."
+description: "Reference for the redcode command line."
 ---
 
 Every command accepts `--help` for its full flag list, for example `redcode run --help`. Some server-backed commands accept `--standalone` to run a private server or `--server <url>` to target a specific one; check the command's help for its supported flags.

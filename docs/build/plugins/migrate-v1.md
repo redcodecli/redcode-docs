@@ -19,7 +19,7 @@ Rename `plugin` to `plugins`. Replace a package-and-options tuple with an object
 // V1
 {
   "plugin": [
-    "opencode-example-plugin",
+    "redcode-example-plugin",
     ["./plugin/local.ts", { "enabled": true }]
   ]
 }
@@ -27,7 +27,7 @@ Rename `plugin` to `plugins`. Replace a package-and-options tuple with an object
 // V2
 {
   "plugins": [
-    "opencode-example-plugin",
+    "redcode-example-plugin",
     {
       "package": "./plugin/local",
       "options": { "enabled": true }

@@ -126,7 +126,7 @@ Create the Effect client, then create the RPC subclient:
 import { Redcode } from "__REDCODE_CLIENT__/effect"
 import { Effect } from "effect"
 import { FetchHttpClient } from "effect/http"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { Acme } from "redcode-acme-plugin/rpc"
 
 const program = Effect.gen(function* () {
   const client = yield* Redcode.make({ baseUrl: "http://localhost:4444" })

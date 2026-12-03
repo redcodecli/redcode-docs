@@ -181,7 +181,7 @@ RPC:
 
 ```ts
 import { Redcode } from "__REDCODE_CLIENT__"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { Acme } from "redcode-acme-plugin/rpc"
 
 const client = Redcode.make({
   baseUrl: "http://localhost:4444",
@@ -198,7 +198,7 @@ the same RPC subclient from `context.client`:
 
 ```ts title="src/tui.ts"
 import { Plugin } from "@opencode/plugin/tui"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { Acme } from "redcode-acme-plugin/rpc"
 
 export default Plugin.define({
   id: "acme-tui",
@@ -214,7 +214,7 @@ A [GUI plugin](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/do
 
 ```tsx title="src/gui.tsx"
 import { Command, Plugin } from "@opencode/plugin/gui"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { Acme } from "redcode-acme-plugin/rpc"
 
 export default Plugin.define({
   setup(ctx) {

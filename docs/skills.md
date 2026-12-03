@@ -37,6 +37,12 @@ Keep related scripts, references, and templates beside `SKILL.md`:
 
 Paths written inside the skill are relative to the directory containing `SKILL.md`. The directory form is recommended because it gives supporting files a private base directory.
 
+### Create or Import in Redcode Android (Claude-Compatible)
+
+In **Redcode Android → Settings → Skills**, you can:
+1. Tap **New Skill** (`+`) to write a Name, Description, and Markdown instructions (`SKILL.md`), saved directly to `/root/.config/redcode/skills/<slug>/SKILL.md`.
+2. Tap **Upload ZIP / MD** to import Claude-compatible `.zip` / `.skill` archives or standalone `.md` files. ZIP archives may place `SKILL.md` at the archive root or inside one nested folder, are validated against path traversal, and reload immediately into `@` mentions and `skill` tool discovery across both Android and the CLI.
+
 ## Discovery
 
 Redcode automatically searches these locations:
@@ -74,9 +80,9 @@ Add more local directories or HTTP catalogs with the `skills` array in any `redc
   "$schema": "https://opencode.ai/config.json",
   "skills": [
     "./team-skills",
-    "~/shared/opencode-skills",
+    "~/shared/redcode-skills",
     "/opt/company-skills",
-    "https://example.com/opencode/skills/",
+    "https://example.com/redcode/skills/",
   ],
 }
 ```

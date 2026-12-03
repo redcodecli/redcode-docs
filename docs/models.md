@@ -72,7 +72,7 @@ For the shared background server:
 redcode service set env REDCODE_DISABLE_FREE_MODELS 1
 ```
 
-Free means an `redcode` or `opencode-go` model with no input price. These models disappear from the catalog and defaults;
+Free means an `opencode` provider or `opencode-go` model with no input price. These models disappear from the catalog and defaults;
 explicitly selecting one fails with `Model unavailable`. Signed out, the `redcode` provider is absent until you connect
 a Redcode Console account or set `REDCODE_API_KEY`, which restores its paid models.
 

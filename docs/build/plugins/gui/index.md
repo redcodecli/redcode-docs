@@ -47,7 +47,7 @@ A plugin package can ship server, TUI, and GUI code from one npm package. Add on
 
 ```json title="package.json"
 {
-  "name": "opencode-acme-plugin",
+  "name": "redcode-acme-plugin",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -69,7 +69,7 @@ Users install it like any other plugin; there is no separate GUI install step.
 
 ```jsonc title="redcode.jsonc"
 {
-  "plugins": ["opencode-acme-plugin"],
+  "plugins": ["redcode-acme-plugin"],
 }
 ```
 
@@ -372,7 +372,7 @@ parts.
 
 ```jsonc title="redcode.jsonc"
 {
-  "plugins": [{ "package": "opencode-acme-plugin", "options": { "team": "core" } }],
+  "plugins": [{ "package": "redcode-acme-plugin", "options": { "team": "core" } }],
 }
 ```
 
@@ -505,7 +505,7 @@ restarts, so read it where you use it.
 
 ```tsx title="src/gui.tsx"
 import { Plugin, Slot } from "@opencode/plugin/gui"
-import { AcmeBadge } from "opencode-acme-plugin/contract"
+import { AcmeBadge } from "redcode-acme-plugin/contract"
 
 export default Plugin.define({
   setup(ctx) {

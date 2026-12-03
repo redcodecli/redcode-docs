@@ -18,7 +18,7 @@ from an ACP client such as Zed. This example adds Redcode to Zed:
 ```
 
 Other ACP clients use the same command and `acp` argument, but their configuration file and field names may differ. If
-a graphical client can't find `redcode`, set `command` to the absolute path that `which opencode` prints.
+a graphical client can't find `redcode`, set `command` to the absolute path that `which redcode` prints.
 
 ## Authentication
 
@@ -68,7 +68,7 @@ If the client reports that the process exited or wrote invalid protocol output, 
 client's arguments. Redcode then writes its ACP and private server logs to stderr. Stdout carries only ACP messages.
 
 ```bash
-opencode --print-logs acp
+redcode --print-logs acp
 ```
 
 ## Protocol reference

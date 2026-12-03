@@ -45,7 +45,7 @@ subscriber-local cancellation and use the base client's headers.
 
 ```ts
 const client = Redcode.make({
-  baseUrl: "https://opencode.example.com",
+  baseUrl: "https://redcode.example.com",
   headers: {
     authorization: `Bearer ${process.env.REDCODE_TOKEN}`,
   },
@@ -92,7 +92,7 @@ Import a plugin's shared contract and pass it to `client.rpc`:
 
 ```ts
 import { Redcode } from "__REDCODE_CLIENT__"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { Acme } from "redcode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
 const result = await acme.search(

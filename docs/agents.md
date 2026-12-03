@@ -136,14 +136,25 @@ which agents it may launch; the child uses its own configured permissions.
 
 ## Built-ins
 
-Redcode includes these visible agents:
+Created by **Roshan hacker**, Redcode includes 13 built-in visible primary and specialized subagents:
 
 | Agent | Mode | Purpose |
 | --- | --- | --- |
 | **Build** (`build`) | `primary` | Default coding agent. Tools and access outside the workspace are allowed by default; sensitive environment-file reads ask for approval. |
 | **Plan** (`plan`) | `primary` | Explores and plans without editing normal project files. It may write Redcode plan files when asked, and shell commands remain permission-controlled. |
-| **General** (`general`) | `subagent` | Handles research and multi-step work with broad tool access, but cannot launch more subagents. |
-| **Explore** (`explore`) | `subagent` | Searches and reads code or web sources without editing files. |
+| **General** (`general`) | `subagent` | Handles research and multi-step execution with broad tool access. |
+| **Explore** (`explore`) | `subagent` | Fast read-only codebase and web reconnaissance without modifying files. |
+| **Architect** (`architect`) | `subagent` | Designs system architecture, module boundaries, API contracts, and refactors using `dep_graph` and `repo_map`. |
+| **Reviewer** (`reviewer`) | `subagent` | Performs deep code review for correctness, regressions, edge cases, and test gaps via `semantic_diff`. |
+| **Debugger** (`debugger`) | `subagent` | Isolates root causes from failing builds, stack traces, and runtime logs using `causal_trace`. |
+| **Tester** (`tester`) | `subagent` | Authors unit/integration tests and validates coverage with `test_mutate`. |
+| **Critic** (`critic`) | `subagent` | Adversarial reviewer that challenges assumptions and verifies cited evidence with `verify_claims`. |
+| **Swarm** (`swarm`) | `subagent` | Executes parallel multi-worker slices synchronized via `blackboard`. |
+| **Strategist** (`strategist`) | `subagent` | Evaluates multi-branch Tree-of-Thought architectural solutions (`/tot`). |
+| **Tournament** (`tournament`) | `subagent` | Compares competing candidate solutions head-to-head (`/compete`) and selects the strongest patch. |
+| **Coordinator** (`coordinator`) | `subagent` | Orchestrates staged DAG workflows (`workflow_graph`), `handoff`, and trajectory evaluation (`agent_eval`). |
+
+Manage agents visually in **Redcode Android → Settings → Agents** or define them in `redcode.json` / `.redcode/agents/<id>.md`.
 
 Override a built-in by using the same ID:
 
