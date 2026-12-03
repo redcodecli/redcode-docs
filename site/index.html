@@ -27,10 +27,20 @@
       <a class="rc-nav-pill" href="llms.txt" target="_blank">llms.txt</a>
     </nav>
   </header>
+  <div class="rc-progress-track"><div class="rc-progress-bar" id="rcProgressBar"></div></div>
 
   <div id="app">Loading Redcode Docs…</div>
 
   <script>
+    window.addEventListener('scroll', function () {
+      var bar = document.getElementById('rcProgressBar');
+      if (!bar) return;
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+
     window.$docsify = {
       name: 'Redcode Docs',
       homepage: 'index.md',
@@ -59,17 +69,34 @@
             if (vm.route.file === 'index.md') {
               var banner =
                 '<div class="rc-hero-card">' +
-                '<div class="rc-hero-eyebrow">Autonomous Coding Agent Platform</div>' +
+                '<div class="rc-hero-eyebrow"><span class="rc-hero-dot"></span>Autonomous Coding Agent Platform</div>' +
                 '<div class="rc-hero-title">Redcode Documentation</div>' +
-                '<div class="rc-hero-sub">Built by Roshan hacker — CLI, Effect Agent Harness, 25+ native tools, Skills, MCP &amp; Android runtime.</div>' +
+                '<div class="rc-hero-sub">Built by Roshan hacker — CLI, Effect Agent Harness, 25+ native tools, Skills, MCP servers, Custom Providers &amp; Android runtime.</div>' +
                 '<div class="rc-hero-actions">' +
                 '<a class="rc-btn-primary" href="#/features">Explore Features</a>' +
                 '<a class="rc-btn-secondary" href="#/harness">Agent Harness</a>' +
                 '<a class="rc-btn-secondary" href="#/android">Android App</a>' +
+                '</div>' +
+                '<div class="rc-feature-grid">' +
+                '<a class="rc-feature-tile" href="#/cli/index"><div class="rc-feature-tile-title">Terminal &amp; Serve</div><div class="rc-feature-tile-desc">On-demand orchestration, / workflows &amp; HTTP/SSE API</div></a>' +
+                '<a class="rc-feature-tile" href="#/providers"><div class="rc-feature-tile-title">Custom Providers</div><div class="rc-feature-tile-desc">Auto-fetch latest models from any compatible endpoint</div></a>' +
+                '<a class="rc-feature-tile" href="#/skills"><div class="rc-feature-tile-title">Skills &amp; MCPs</div><div class="rc-feature-tile-desc">SKILL.md &amp; ZIP packs plus remote/local MCP tools</div></a>' +
+                '<a class="rc-feature-tile" href="#/android"><div class="rc-feature-tile-title">On-Device Android</div><div class="rc-feature-tile-desc">Bundled Linux ARM64, Node.js &amp; unified updater</div></a>' +
                 '</div></div>\n\n';
               return banner + html;
             }
             return html;
+          });
+
+          hook.doneEach(function () {
+            var section = document.querySelector('.markdown-section');
+            if (section) {
+              section.classList.remove('rc-animate-in');
+              void section.offsetWidth;
+              section.classList.add('rc-animate-in');
+            }
+            var bar = document.getElementById('rcProgressBar');
+            if (bar) bar.style.width = '0%';
           });
         }
       ]
