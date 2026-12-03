@@ -20,7 +20,7 @@ export class RedcodeDO {
   private readonly redcode: Promise<RedcodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
-    this.opencode = state.blockConcurrencyWhile(() =>
+    this.redcode = state.blockConcurrencyWhile(() =>
       RedcodeWorkerd.create({
         storage: state.storage,
         config: { default_agent: "build" },
@@ -30,8 +30,8 @@ export class RedcodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
-    return Response.json(await opencode.server.info())
+    const redcode = await this.redcode
+    return Response.json(await redcode.server.info())
   }
 }
 ```
@@ -41,7 +41,7 @@ initialization fails. The retained Promise gives request handlers direct access 
 
 ```ts
 constructor(state: DurableObjectState) {
-  this.opencode = state.blockConcurrencyWhile(() =>
+  this.redcode = state.blockConcurrencyWhile(() =>
     RedcodeWorkerd.create({ storage: state.storage }),
   )
 }

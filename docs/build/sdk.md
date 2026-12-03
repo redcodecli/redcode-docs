@@ -25,11 +25,11 @@ release its router, Location services, fibers, and scoped plugin registrations:
 import { Redcode } from "@opencode/sdk"
 
 await using redcode = await Redcode.create()
-const session = await opencode.sessions.create({
+const session = await redcode.sessions.create({
   location: { directory: "/workspace" },
 })
 
-await opencode.sessions.prompt({
+await redcode.sessions.prompt({
   sessionID: session.id,
   text: "Review the current changes",
 })
@@ -51,9 +51,9 @@ failing if that strategy is unavailable.
 
 ```ts
 const projectID = session.projectID
-const worktree = await opencode.worktree.create({ projectID, name: "task" })
-await opencode.worktree.refresh({ projectID })
-await opencode.worktree.remove({ projectID, directory: worktree.directory, force: false })
+const worktree = await redcode.worktree.create({ projectID, name: "task" })
+await redcode.worktree.refresh({ projectID })
+await redcode.worktree.remove({ projectID, directory: worktree.directory, force: false })
 ```
 
 Refresh discovers worktrees across known checkout roots using all available strategies. Register a custom strategy
@@ -91,10 +91,10 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await Redcode.create({ plugins: [plugin] })
+await using redcode = await Redcode.create({ plugins: [plugin] })
 ```
 
-Call `await opencode.plugin(plugin)` to register another plugin after startup.
+Call `await redcode.plugin(plugin)` to register another plugin after startup.
 
 See the [full plugins documentation](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/server.md) for plugin hooks,
 transforms, tools, and the complete plugin context.

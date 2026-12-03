@@ -142,7 +142,7 @@ Other HTTP clients use Basic auth. The username is always `redcode`, and only
 the password can be changed.
 
 ```bash
-$ curl -u opencode:a-long-secret http://127.0.0.1:4444/api/info
+$ curl -u redcode:a-long-secret http://127.0.0.1:4444/api/info
 ```
 
 `redcode service set password` only applies to the managed background service. `redcode serve` reads
@@ -155,16 +155,16 @@ Each release publishes an image to `ghcr.io/redcodecli/redcodecli`, tagged with 
 inside the container.
 
 ```bash
-$ docker run -d --name opencode -p 4096:4096 \
+$ docker run -d --name redcode -p 4444:4444 \
     -e REDCODE_PASSWORD="a-long-secret" \
     -e ANTHROPIC_API_KEY \
-    -v opencode-data:/root/.local/share/opencode \
-    -v opencode-config:/root/.config/opencode \
+    -v redcode-data:/root/.local/share/redcode \
+    -v redcode-config:/root/.config/redcode \
     -v "$PWD":/workspace -w /workspace \
     ghcr.io/redcodecli/redcodecli:<version> serve --hostname 0.0.0.0 --port 4444
 ```
 
 - Set `REDCODE_PASSWORD` so the password stays the same across restarts.
-- Mount the data directory, `/root/.local/share/opencode`. It holds the database with your sessions, and they are lost
-  with the container otherwise. Mount the config directory, `/root/.config/opencode`, to keep your global config.
-- Check readiness with `curl -u opencode:a-long-secret http://127.0.0.1:4444/api/info`.
+- Mount the data directory, `/root/.local/share/redcode`. It holds the database with your sessions, and they are lost
+  with the container otherwise. Mount the config directory, `/root/.config/redcode`, to keep your global config.
+- Check readiness with `curl -u redcode:a-long-secret http://127.0.0.1:4444/api/info`.

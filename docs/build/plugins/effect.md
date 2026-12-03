@@ -39,10 +39,10 @@ plugins.
   "plugins": [
     "redcode-acme-effect-plugin",
     "redcode-acme-effect-plugin@1.2.0",
-    "@acme/opencode-effect-plugin",
+    "@acme/redcode-effect-plugin",
     "./plugins/local-effect",
     {
-      "package": "@acme/opencode-effect-plugin",
+      "package": "@acme/redcode-effect-plugin",
       "options": { "agent": "reviewer", "strict": true },
     },
   ],

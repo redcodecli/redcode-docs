@@ -94,7 +94,7 @@ import { Redcode } from "@opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* Redcode.Service
+  const redcode = yield* Redcode.Service
   return yield* redcode.server.info()
 })
 

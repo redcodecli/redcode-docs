@@ -153,7 +153,7 @@ redcode debug heap-dump
 The command waits until the snapshot is complete, then prints its path:
 
 ```text
-/home/me/.local/share/opencode/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
+/home/me/.local/share/redcode/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
 ```
 
 Write it somewhere else with `--directory`. The server creates the directory when it is missing:
@@ -178,7 +178,7 @@ Run **Capture heap snapshots** from the command palette. It writes one folder in
 each part of the app, plus a breakdown of the memory a snapshot cannot show:
 
 ```text
-opencode-heap-2026-10-23T013012345Z/
+redcode-heap-2026-10-23T013012345Z/
   memory.json                  where the memory is, per process, in MiB: start here
   memory-infra.json            Chromium's memory dump trace; open it in https://ui.perfetto.dev
   heap-48213-….heapsnapshot    the desktop's own server

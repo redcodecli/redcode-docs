@@ -2730,7 +2730,7 @@ interface NotifyResult {
 ### Usage data
 
 A session's token, cost and plan figures are in its server's data, the same reactive store the app reads for the
-header's "28k · $0.28". Read them there rather than from opencode's database.
+header's "28k · $0.28". Read them there rather than from Redcode's database.
 
 ```ts
 import { lastAssistantWithUsage } from "__REDCODE_CLIENT__/solid"
