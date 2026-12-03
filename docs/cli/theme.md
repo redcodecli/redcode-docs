@@ -13,7 +13,7 @@ You can also set the theme and mode in your global [CLI settings](https://raw.gi
 
 ```json title="~/.config/redcode/cli.json"
 {
-  "$schema": "https://opencode.ai/v2/cli.json",
+  "$schema": "https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md",
   "theme": {
     "name": "tokyonight",
     "mode": "dark"

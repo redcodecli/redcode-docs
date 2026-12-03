@@ -13,13 +13,13 @@ Add published packages, versioned packages, scoped packages, or local plugin dir
   "plugins": [
     "redcode-acme-plugin",
     "redcode-acme-plugin@1.2.0",
-    "@acme/opencode-plugin",
+    "@acme/redcode-plugin",
     "./plugins/local",
     "../shared/plugin",
     "/absolute/path/plugin",
     "file:///home/me/plugins/local",
     {
-      "package": "@acme/opencode-plugin",
+      "package": "@acme/redcode-plugin",
       "options": {
         "agent": "reviewer",
         "strict": true,
@@ -121,7 +121,7 @@ Git repositories can use hosted shortcuts, HTTPS, or SSH, including private repo
 Git credentials.
 
 ```sh
-redcode plugin add @acme/opencode-plugin@latest
+redcode plugin add @acme/redcode-plugin@latest
 redcode plugin add github:acme/opencode-plugin
 redcode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
 redcode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'

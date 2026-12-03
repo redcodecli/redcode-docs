@@ -24,7 +24,7 @@ release its router, Location services, fibers, and scoped plugin registrations:
 ```ts
 import { Redcode } from "@opencode/sdk"
 
-await using opencode = await Redcode.create()
+await using redcode = await Redcode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -35,7 +35,7 @@ await opencode.sessions.prompt({
 })
 ```
 
-Call `await opencode.close()` explicitly when explicit resource management is
+Call `await redcode.close()` explicitly when explicit resource management is
 not available.
 
 The embedded host uses the same Promise values, declared errors, request

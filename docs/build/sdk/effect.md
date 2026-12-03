@@ -20,11 +20,11 @@ import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* Redcode.create()
-    const session = yield* opencode.sessions.create({
+    const redcode = yield* Redcode.create()
+    const session = yield* redcode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
-    yield* opencode.sessions.prompt({
+    yield* redcode.sessions.prompt({
       sessionID: session.id,
       text: "Review the current changes",
     })
@@ -39,8 +39,8 @@ The embedded host uses the same schema values, declared errors, request options,
 `__REDCODE_CLIENT__/effect`.
 
 ```ts
-const info = yield* opencode.server.info()
-const sessions = yield* opencode.sessions.list()
+const info = yield* redcode.server.info()
+const sessions = yield* redcode.sessions.list()
 ```
 
 ## Stream events
@@ -51,7 +51,7 @@ background.
 ```ts
 import { Effect, Stream } from "effect"
 
-yield* opencode.events.subscribe().pipe(
+yield* redcode.events.subscribe().pipe(
   Stream.runForEach((event) => Effect.logInfo("Redcode event", { type: event.type })),
   Effect.forkScoped,
 )
@@ -79,7 +79,7 @@ const plugin = Plugin.define({
     }),
 })
 
-yield* opencode.plugin(plugin)
+yield* redcode.plugin(plugin)
 ```
 
 See the [full Effect plugins documentation](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/effect.md) for plugin
@@ -95,7 +95,7 @@ import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
   const opencode = yield* Redcode.Service
-  return yield* opencode.server.info()
+  return yield* redcode.server.info()
 })
 
 const health = await Effect.runPromise(program.pipe(Effect.provide(Redcode.layer())))

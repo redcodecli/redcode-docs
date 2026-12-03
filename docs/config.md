@@ -112,7 +112,7 @@ policies outrank all of them.
 ## Schema
 
 The complete Redcode configuration schema is available at
-[opencode.ai/config.json](https://opencode.ai/config.json).
+[Redcode Config Schema (opencode.ai/config.json)](https://opencode.ai/config.json).
 
 Add the `$schema` field to your configuration file to enable validation and
 autocomplete in editors that support JSON Schema:

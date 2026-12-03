@@ -17,7 +17,7 @@ import { RedcodeWorkerd } from "@opencode/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class RedcodeDO {
-  private readonly opencode: Promise<RedcodeWorkerd.Interface>
+  private readonly redcode: Promise<RedcodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>

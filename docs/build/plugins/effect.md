@@ -37,8 +37,8 @@ plugins.
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-acme-effect-plugin",
-    "opencode-acme-effect-plugin@1.2.0",
+    "redcode-acme-effect-plugin",
+    "redcode-acme-effect-plugin@1.2.0",
     "@acme/opencode-effect-plugin",
     "./plugins/local-effect",
     {
@@ -1548,7 +1548,7 @@ so development installs only one copy.
 
 ```json title="package.json"
 {
-  "name": "opencode-acme-effect-plugin",
+  "name": "redcode-acme-effect-plugin",
   "version": "1.0.0",
   "type": "module",
   "exports": {
@@ -1601,5 +1601,5 @@ workspace-linked copy.
 
 ```sh
 bun pm pack
-bun add ./opencode-acme-effect-plugin-1.0.0.tgz
+bun add ./redcode-acme-effect-plugin-1.0.0.tgz
 ```

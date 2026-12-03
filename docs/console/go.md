@@ -69,7 +69,7 @@ the payment method when you subscribe, or later in **Manage subscription**. This
 
 ## Where can I use it?
 
-Redcode Go is designed for [Redcode](https://opencode.ai) and other coding agents
+Redcode Go is designed for [Redcode](https://github.com/redcodecli/redcodecli) and other coding agents
 that produce similar types of requests. Traffic is monitored for abuse that
 degrades the experience for other users.
 

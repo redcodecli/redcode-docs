@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --global @opencode/cli
+      - run: npm install --global redcode-cli
       - run: redcode run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -300,7 +300,7 @@ $ redcode plugin list --builtin
 Install a plugin and add it to the global configuration.
 
 ```bash
-$ redcode plugin add @example/opencode-tui
+$ redcode plugin add @example/redcode-tui
 ```
 
 Check package plugins for updates.
@@ -318,7 +318,7 @@ $ redcode plugin update
 Remove a plugin from global configuration.
 
 ```bash
-$ redcode plugin remove @example/opencode-tui
+$ redcode plugin remove @example/redcode-tui
 ```
 
 View all subcommands and flags.

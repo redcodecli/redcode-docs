@@ -28,7 +28,7 @@ There is no project-local CLI settings file. Add the published JSON Schema for v
 
 ```json title="cli.json"
 {
-  "$schema": "https://opencode.ai/v2/cli.json"
+  "$schema": "https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md"
 }
 ```
 

@@ -126,7 +126,7 @@ under its global data directory. Without an explicit branch, the path uses this
 shape:
 
 ```text
-opencode/repos/<host>/<repository-path>
+redcode/repos/<host>/<repository-path>
 ```
 
 On a typical Linux installation, `Effect-TS/effect` is stored at:
