@@ -1,0 +1,40 @@
+# Redcode Documentation Index
+
+> Official documentation for Redcode CLI, background server (`redcode serve`), agent harness, and Redcode Android (`Redcode-Agent`), created by Roshan hacker. Uses `@opencode/client` and supports the `opencode` provider integration (`~/.config/redcode`, `redcode.json`, `.redcode/`, `redcode.db`).
+
+## Core Pages
+
+- [Introduction](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/index.md)
+- [Features Overview](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/features.md)
+- [Agent Harness Architecture](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/harness.md)
+- [Redcode Android Guide](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/android.md)
+- [CLI Reference](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli.md)
+- [Configuration](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/config.md)
+- [Agents](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/agents.md)
+- [Skills](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/skills.md)
+- [Slash Commands](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/commands.md)
+- [Built-in Tools](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/tools.md)
+- [Providers & Custom Models](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/providers.md)
+- [MCP Servers](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/mcp-servers.md)
+- [Permissions](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/permissions.md)
+- [Compaction & Context Guard](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/compaction.md)
+- [HTTP API](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/api.md)
+- [Troubleshooting](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/troubleshooting.md)
+
+## CLI & Configuration Details
+
+- [CLI Config](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/config.md)
+- [CLI Keybinds](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/keybinds.md)
+- [CLI Commands](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/commands.md)
+- [CLI Providers](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/providers.md)
+- [CLI Theme](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/theme.md)
+- [CLI Web UI](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/cli/web.md)
+
+## Plugins, Client & SDK
+
+- [Build on Redcode](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/index.md)
+- [`@opencode/client` JS/TS Guide](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/client/index.md)
+- [`@opencode/client` Effect Guide](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/client/effect.md)
+- [Building Plugins](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/index.md)
+- [Effect Plugins](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/plugins/effect.md)
+- [SDK Guide](https://raw.githubusercontent.com/redcodecli/redcode-docs/main/docs/build/sdk/index.md)
