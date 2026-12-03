@@ -26,6 +26,8 @@ jobs:
           cp -r docs/. _site/
           cp -r docs/. _site/docs/
           cp site/index.html _site/index.html
+          cp site/custom.css _site/custom.css
+          cp site/favicon.svg _site/favicon.svg
           cp site/_sidebar.md _site/_sidebar.md
           cp site/index.html _site/404.html
           touch _site/.nojekyll
