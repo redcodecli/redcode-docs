@@ -205,7 +205,7 @@ delivers; its own policies keep applying either way.
   "policies": [
     { "action": "mcp.use", "resource": "*", "effect": "deny" },
     { "action": "mcp.use", "resource": "github", "effect": "allow" },
-    { "action": "plugin.use", "resource": "opencode-acme-cli", "effect": "deny" },
+    { "action": "plugin.use", "resource": "redcode-acme-cli", "effect": "deny" },
   ],
 }
 ```

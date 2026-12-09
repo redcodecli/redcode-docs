@@ -122,9 +122,9 @@ Git credentials.
 
 ```sh
 redcode plugin add @acme/redcode-plugin@latest
-redcode plugin add github:acme/opencode-plugin
-redcode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-redcode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+redcode plugin add github:acme/redcode-plugin
+redcode plugin add git+ssh://git@github.com/acme/redcode-plugin.git#main
+redcode plugin add 'github:acme/plugins#main::path:packages/redcode-plugin'
 ```
 
 Branches, tags, complete commit hashes, and npm's `::path:` repository-subdirectory selectors are supported. Configure
@@ -163,7 +163,7 @@ TUI-only plugins are configured separately and remain active when connected to a
 
 ```json
 {
-  "plugins": ["opencode-acme-cli"]
+  "plugins": ["redcode-acme-cli"]
 }
 ```
 

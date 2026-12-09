@@ -136,23 +136,22 @@ Use frontmatter to name the skill and control where it appears:
 ---
 name: Git Release
 description: Prepare a repository release
-metadata:
-  opencode/autoinvoke: false
+disable-model-invocation: true
 ---
 
 Prepare the changelog, version bump, tag, and release notes.
 ```
 
-| Field                          | Behavior                                                          |
-| ------------------------------ | ----------------------------------------------------------------- |
-| `name`                         | Display name; defaults to the path-derived ID                     |
-| `description`                  | Summary used to show the skill to the model                       |
-| `metadata.redcode/autoinvoke` | Set to `false` to omit the skill from the model's available list  |
-| `disable-model-invocation`     | Set to `true` for the same effect as `opencode/autoinvoke: false` |
+| Field                      | Behavior                                                                            |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| `name`                     | Display name; defaults to the path-derived ID                                       |
+| `description`              | Summary used to show the skill to the model                                         |
+| `disable-model-invocation` | Set to `true` to omit the skill from the model's available list (preferred)         |
+| `metadata.opencode/autoinvoke` | Legacy compatibility key (`false` hides the skill; overrides `disable-model-invocation`) |
 
 All frontmatter is optional at runtime. Add a clear `description` when the model should discover the skill; skills without one are not advertised.
 
-`opencode/autoinvoke: false` only hides the skill from the model's available list. The skill remains registered and can still be loaded explicitly by ID. When both `disable-model-invocation` and `opencode/autoinvoke` are set, `opencode/autoinvoke` wins. V2 accepts portability fields such as `license` and `compatibility` but does not interpret them.
+`disable-model-invocation: true` (or compatibility `metadata.opencode/autoinvoke: false`) only hides the skill from the model's available list. The skill remains registered and can still be loaded explicitly by ID. When both are set, `metadata.opencode/autoinvoke` takes precedence. V2 accepts portability fields such as `license` and `compatibility` but does not interpret them.
 
 ## IDs
 
