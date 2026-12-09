@@ -136,11 +136,12 @@ which agents it may launch; the child uses its own configured permissions.
 
 ## Built-ins
 
-Created by **Roshan hacker**, Redcode includes 13 built-in visible primary and specialized subagents:
+Created by **Roshan hacker**, Redcode includes 14 built-in visible primary and specialized subagents (with built-in prompts protected and redacted cleanly from inspection endpoints):
 
 | Agent | Mode | Purpose |
 | --- | --- | --- |
-| **Build** (`build`) | `primary` | Default coding agent. Tools and access outside the workspace are allowed by default; sensitive environment-file reads ask for approval. |
+| **Chat** (`chat`) | `primary` | Default conversational agent restricted strictly to `websearch` only (omits `tools` if the selected model disables tool calling) and preserves the user-selected model with no forced overrides. |
+| **Build** (`build`) | `primary` | Coding agent. Tools and access outside the workspace are allowed by default; sensitive environment-file reads ask for approval. |
 | **Plan** (`plan`) | `primary` | Explores and plans without editing normal project files. It may write Redcode plan files when asked, and shell commands remain permission-controlled. |
 | **General** (`general`) | `subagent` | Handles research and multi-step execution with broad tool access. |
 | **Explore** (`explore`) | `subagent` | Fast read-only codebase and web reconnaissance without modifying files. |

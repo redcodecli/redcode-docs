@@ -50,7 +50,8 @@ Created by **Roshan hacker**, Redcode extends standard code-assistant workflows 
 
 | Agent | Mode | Purpose |
 | --- | --- | --- |
-| `build` | Primary | Default full-capability coding and execution agent |
+| `chat` | Primary | Default conversational & web-research agent restricted strictly to `websearch` (omits `tools` when the model disables tools) while preserving the user's selected model |
+| `build` | Primary | Full-capability coding and execution agent |
 | `plan` | Primary | Read-first planning & architectural design agent |
 | `general` | Subagent | General autonomous multi-step execution worker |
 | `explore` | Subagent | Fast read-only codebase reconnaissance |
@@ -92,5 +93,6 @@ Created by **Roshan hacker**, Redcode extends standard code-assistant workflows 
 
 ## 4. Extensibility & Synced Ecosystem
 - **Custom Model Providers:** Add any OpenAI-compatible (`/v1/chat/completions`) or Anthropic-compatible endpoint with live `/models` discovery right from CLI config or Redcode Android Settings → Providers (`+`).
-- **Claude-Compatible Skills:** Drop `SKILL.md` directories or upload `.zip`/`.skill` bundles directly to `~/.config/redcode/skills/` (or `.redcode/skills/` / `.claude/skills/`).
+- **Built-in Claude Code Skills (`v2.4.16+`):** Includes 16 pre-bundled skills (`batch`, `code-review`, `consolidate-memory`, `dataviz`, `debug`, `deep-research`, `file-reading`, `frontend-design`, `init`, `pdf-reading`, `run`, `security-review`, `ship`, `simplify`, `skill-creator`, `verify`) loaded cleanly on demand.
+- **Claude-Compatible User Skills:** Drop `SKILL.md` directories or upload `.zip`/`.skill` bundles directly to `~/.config/redcode/skills/` (or `.redcode/skills/` / `.claude/skills/`).
 - **MCP Servers:** Local stdio and remote Streamable HTTP / SSE MCP servers with OAuth or Android Keystore-encrypted headers.

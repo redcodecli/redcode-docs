@@ -37,6 +37,10 @@ Keep related scripts, references, and templates beside `SKILL.md`:
 
 Paths written inside the skill are relative to the directory containing `SKILL.md`. The directory form is recommended because it gives supporting files a private base directory.
 
+### Built-in Claude Code Skills (`v2.4.16+`)
+
+Redcode ships **16 built-in skills** ready to load on demand via `skill`: `batch`, `code-review`, `consolidate-memory`, `dataviz`, `debug`, `deep-research`, `file-reading`, `frontend-design`, `init`, `pdf-reading`, `run`, `security-review`, `ship`, `simplify`, `skill-creator`, and `verify`.
+
 ### Create or Import in Redcode Android (Claude-Compatible)
 
 In **Redcode Android → Settings → Skills**, you can:

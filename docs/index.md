@@ -3,7 +3,7 @@ title: "Intro"
 description: "Install Redcode (created by Roshan hacker), the open source coding agent, as a CLI, Android app, headless server, or Web UI, then connect a model provider."
 ---
 
-**Redcode** is an open-source autonomous AI coding agent created by **Roshan hacker**. It is available as a native terminal CLI (`redcode`), an HTTP/SSE background server (`redcode serve`), a Web interface, and a full Android app (`Redcode-Agent`) with a bundled Ubuntu ARM64 sandbox.
+**Redcode** (`v2.4.17`) is an open-source autonomous AI coding agent created by **Roshan hacker**. It is available as a native terminal CLI (`redcode`), an HTTP/SSE background server (`redcode serve`), a Web interface, and a full Android app (`Redcode-Agent`) with a bundled Ubuntu ARM64 sandbox.
 
 > **Architecture & Compatibility:** Redcode is an independent coding agent platform built by Roshan hacker. Clients use the `@opencode/client` SDK for typed HTTP/SSE transport, and Redcode includes support for connecting the `opencode` provider integration alongside OpenAI, Anthropic, Google Gemini, OpenRouter, custom endpoints, and local models.
 
@@ -56,7 +56,7 @@ Redcode supports built-in providers (such as OpenAI, Anthropic, Google, OpenRout
 
 ## Customize & Extend
 
-- [Features Overview](/features): All 25+ tools, 13 built-in agents, and 19+ `/` slash workflows.
+- [Features Overview](/features): **Chat** (`websearch`-only), `build`/`plan` modes, 16 built-in skills, 25+ tools, 14 built-in agents, and 19+ `/` slash workflows.
 - [Agent Harness](/harness): Effect service runtime, shell background job settlement, `context_guard`, and live hot-reload.
 - [Redcode Config](/config): `~/.config/redcode/redcode.json(c)` and `.redcode/redcode.json(c)`.
 - [Agents](/agents), [Skills (`SKILL.md` / `.zip`)](/skills), [Commands](/commands), and [MCP Servers](/mcp-servers).

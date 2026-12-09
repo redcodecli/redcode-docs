@@ -1,6 +1,6 @@
 # Redcode Documentation
 
-> Official documentation for using, configuring, and extending Redcode CLI (`redcode`, created by Roshan hacker; server port `4444`, Android runtime port `4440`, `~/.config/redcode`, `redcode.json`, `.redcode/`, `redcode.db`). Uses `@opencode/client` and supports the `opencode` provider integration.
+> Official documentation for using, configuring, and extending Redcode CLI (`redcode` `v2.4.17`, created by Roshan hacker; server port `4444`, Android runtime port `4440`, `~/.config/redcode`, `redcode.json`, `.redcode/`, `redcode.db`). Features `Chat` mode (`websearch`-only + user-chosen model), 16 built-in skills, 25+ engineering tools, `@opencode/client` compatibility, and the `opencode` provider integration.
 
 ## Pages
 
