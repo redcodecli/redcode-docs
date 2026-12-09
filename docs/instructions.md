@@ -111,7 +111,7 @@ Use the `instructions` array to add files, glob patterns, or HTTP(S) URLs alongs
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "instructions": [
     "CONTRIBUTING.md",
     "docs/guidelines/*.md",

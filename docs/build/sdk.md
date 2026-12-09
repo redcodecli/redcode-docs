@@ -62,7 +62,7 @@ through a [plugin's worktree transform](/build/plugins/server#worktrees).
 ## Stream events
 
 ```ts
-for await (const event of opencode.events.subscribe()) {
+for await (const event of redcode.events.subscribe()) {
   console.log(event.type)
 }
 ```

@@ -28,7 +28,7 @@ There is no project-local CLI settings file. Add the published JSON Schema for v
 
 ```json
 {
-  "$schema": "/cli/config"
+  "$schema": "https://redcodecli.github.io/redcode-docs/cli.json"
 }
 ```
 

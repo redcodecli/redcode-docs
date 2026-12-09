@@ -86,7 +86,7 @@ Configure image normalization in `redcode.json` or `redcode.jsonc`:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "media": {
     "image": {
       "auto_resize": true,

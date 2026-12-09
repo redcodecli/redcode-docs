@@ -12,7 +12,7 @@ inspection, and always block pushes. Add these ordered rules to `redcode.jsonc`:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git status *", "effect": "allow" },
@@ -153,7 +153,7 @@ unless you add a rule. To be asked before any access outside the project:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "permissions": [
     { "action": "external_directory", "resource": "*", "effect": "ask" },
   ],
@@ -164,7 +164,7 @@ Narrower rules after it can allow or deny specific directories:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "permissions": [
     { "action": "external_directory", "resource": "~/projects/reference/*", "effect": "allow" },
     { "action": "read", "resource": "~/projects/reference/*", "effect": "allow" },
@@ -203,7 +203,7 @@ Shell permission checks use Redcode's built-in shell scanner across Bash, Zsh, P
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "policies": [
     {
       "permissions": [
@@ -255,7 +255,7 @@ Put shared rules at the top level and narrower rules under
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git status *", "effect": "allow" },

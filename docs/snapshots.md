@@ -104,7 +104,7 @@ filesystem capture.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "snapshots": false,
 }
 ```

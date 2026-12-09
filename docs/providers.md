@@ -64,7 +64,7 @@ runtime package, endpoint, and first model together.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "acme": {
       "name": "Acme",
@@ -104,7 +104,7 @@ models, and connection still apply.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -123,7 +123,7 @@ Use `headers` for additional HTTP headers and `body` for JSON fields that should
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "openai": {
       "headers": {
@@ -143,7 +143,7 @@ Both fields can also be set on a model or variant when only part of a provider's
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "openai": {
       "models": {
@@ -172,7 +172,7 @@ WebSocket transport, `chunkTimeout` bounds the gap between frames instead and de
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -196,7 +196,7 @@ providers and gateways reject compressed bodies. OpenAI defaults to `"zstd"` whe
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "openai": {
       "settings": { "encoding": "none" },
@@ -212,7 +212,7 @@ implement the OpenAI request format.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "acme": {
       "package": "@opencode/ai/providers/openai-compatible",
@@ -257,7 +257,7 @@ You can also use an npm package such as `@acme/redcode-provider` or an absolute 
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "acme": {
       "package": "@acme/redcode-provider",
@@ -280,7 +280,7 @@ ID sent to the provider.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "openai/coding",
   "providers": {
     "openai": {
@@ -323,7 +323,7 @@ once, then connect an API key or use the Microsoft Entra ID session from the Azu
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "azure": {
       "settings": {
@@ -394,7 +394,7 @@ kept.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "azure": {
       "models": {
@@ -433,7 +433,7 @@ identity token file, or container credential URI activates the provider; a regio
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -450,7 +450,7 @@ VPC endpoint, set `baseURL` while keeping the same profile and region.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -477,7 +477,7 @@ gcloud auth application-default login
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "google-vertex": {
       "settings": {
@@ -547,7 +547,7 @@ model requests.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "ollama": {
       "settings": {
@@ -569,7 +569,7 @@ LM Studio and vLLM also have built-in local discovery. Their default endpoints a
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "lmstudio": {
       "settings": { "baseURL": "http://gpu-host:1234/v1" },
@@ -592,7 +592,7 @@ OpenRouter account, then refer to models with the full OpenRouter model ID after
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "openrouter/anthropic/claude-sonnet-5.5",
 }
 ```
@@ -602,7 +602,7 @@ This preserves OpenRouter request and reasoning behavior.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "openrouter": {
       "settings": {
@@ -621,7 +621,7 @@ The configuration key becomes the provider prefix and each `models` key becomes 
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "company/coder",
   "providers": {
     "company": {
@@ -665,7 +665,7 @@ sessions.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "openai": {
       "settings": { "transport": "http" },

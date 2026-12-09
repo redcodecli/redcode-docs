@@ -9,7 +9,7 @@ your client when you need it.
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "references": {
     "docs": {
       "path": "../product-docs",

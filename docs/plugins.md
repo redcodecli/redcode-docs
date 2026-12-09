@@ -9,7 +9,7 @@ Add published packages, versioned packages, scoped packages, or local plugin dir
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "plugins": [
     "redcode-acme-plugin",
     "redcode-acme-plugin@1.2.0",

@@ -82,7 +82,7 @@ Define commands under `commands` in any Redcode JSON or JSONC [configuration fil
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "commands": {
     "review": {
       "description": "Review code for correctness",

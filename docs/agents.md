@@ -68,7 +68,7 @@ Define agents under `agents` in any [Redcode configuration file](/config):
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "agents": {
     "reviewer": {
       "description": "Reviews current changes",
@@ -88,7 +88,7 @@ Set the primary agent used when a session has not selected one:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "default_agent": "writer",
   "agents": {
     "writer": { "mode": "primary" },

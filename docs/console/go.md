@@ -188,7 +188,7 @@ the [model](/models) using the format `opencode-go/<model-id>`:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "opencode-go/kimi-k3",
 }
 ```

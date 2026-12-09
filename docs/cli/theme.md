@@ -13,7 +13,7 @@ You can also set the theme and mode in your global [CLI settings](/cli/config):
 
 ```json
 {
-  "$schema": "/cli/config",
+  "$schema": "https://redcodecli.github.io/redcode-docs/cli.json",
   "theme": {
     "name": "tokyonight",
     "mode": "dark"
@@ -72,7 +72,7 @@ The public TUI plugin API does not register themes. Add custom theme definitions
 
 ## Creating a theme
 
-Use our [theme tool](https://opencode.ai/theme/) to create or edit themes. This tool makes it easy to understand the structure, change it, and define custom colors. The explanation below is for reference.
+Create or edit themes using the JSON structure below to customize interface and syntax colors. The explanation below is for reference.
 
 A theme separates shared semantic tokens from mode-specific palettes:
 
@@ -91,7 +91,6 @@ Put colors used by both modes in `base`, then override them inside `light` or `d
 
 ```json
 {
-  "$schema": "https://opencode.ai/theme.json",
   "base": {
     "text": {
       "base": "$hue.neutral.200",

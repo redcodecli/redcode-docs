@@ -81,7 +81,7 @@ Add more local directories or HTTP catalogs with the `skills` array in any `redc
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "skills": [
     "./team-skills",
     "~/shared/redcode-skills",

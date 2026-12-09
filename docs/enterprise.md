@@ -21,7 +21,7 @@ On macOS, you can also deploy them with MDM as managed preferences for the `ai.r
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "policies": [{ "action": "integration.use", "resource": "redcode", "effect": "deny" }],
 }
 ```

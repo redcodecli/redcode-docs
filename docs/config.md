@@ -7,7 +7,7 @@ Create `redcode.jsonc` in your project to configure Redcode. Add the schema for 
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "anthropic/claude-sonnet-5-5",
 }
 ```
@@ -20,7 +20,7 @@ Redcode supports JSON and JSONC. Use JSONC when you want comments or trailing co
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   // Use this model by default.
   "model": "anthropic/claude-sonnet-5-5",
 }
@@ -112,14 +112,14 @@ policies outrank all of them.
 ## Schema
 
 The complete Redcode configuration schema is available at
-[Redcode Config Schema](https://opencode.ai/config.json).
+[Redcode Config Schema](https://redcodecli.github.io/redcode-docs/config.json).
 
 Add the `$schema` field to your configuration file to enable validation and
 autocomplete in editors that support JSON Schema:
 
 ```json
 {
-  "$schema": "https://opencode.ai/config.json"
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json"
 }
 ```
 
@@ -572,7 +572,7 @@ Use `{env:VARIABLE_NAME}` to substitute environment variables:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "{env:REDCODE_MODEL}",
   "providers": {
     "anthropic": {
@@ -592,7 +592,7 @@ Use `{file:path/to/file}` to substitute the contents of a file:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "openai": {
       "settings": {
@@ -628,7 +628,7 @@ All experimental settings live under the `experimental` key:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "experimental": {
     "todo": true,
     "subagent_depth": 2,

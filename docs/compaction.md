@@ -29,7 +29,7 @@ Automatic compaction is on by default:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "compaction": {
     "auto": true,
     "keep": { "tokens": 15000 },
@@ -72,7 +72,7 @@ Add `compaction` to any [Redcode configuration file](/config):
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "compaction": {
     "auto": false,
     "keep": { "tokens": 24000 },
@@ -134,7 +134,7 @@ By default Redcode writes the summary itself, using the session's model. Set
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "agents": {
     "compaction": { "model": "anthropic/claude-sonnet-5-5" },
   },
@@ -169,7 +169,7 @@ Turn it off to write the summary only when compaction is due:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "compaction": {
     "background": false,
   },
@@ -183,7 +183,7 @@ provider or model with `settings.compaction`:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "openai": {
       "settings": { "compaction": { "type": "native" } },

@@ -44,7 +44,7 @@ Set `model` in `redcode.json` or `redcode.jsonc` to choose the default for new w
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "anthropic/claude-sonnet-5-5",
 }
 ```
@@ -94,7 +94,7 @@ Define new variants, or replace catalog variants with the same ID, in the model'
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "providers": {
     "openai": {
       "models": {
@@ -205,7 +205,7 @@ Use `modelID` to give an API model a friendlier catalog ID:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "openai/coding-default",
   "providers": {
     "openai": {
@@ -408,7 +408,7 @@ With Ollama listening at `http://127.0.0.1:11434`, select a discovered model wit
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "ollama/gemma3:4b",
 }
 ```
@@ -442,7 +442,7 @@ provider ID:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "lmstudio/google/gemma-4-26b-a4b",
 }
 ```
@@ -474,7 +474,7 @@ With vLLM listening at `http://127.0.0.1:8000`, select a discovered model with t
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct",
 }
 ```
@@ -511,7 +511,7 @@ For another OpenAI-compatible server, define its provider package, endpoint, and
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcodecli.github.io/redcode-docs/config.json",
   "model": "local/coder",
   "providers": {
     "local": {
