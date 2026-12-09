@@ -1,6 +1,6 @@
 # Redcode Docs
 
-Official documentation for **Redcode** (`redcode` `v2.4.17`, default server port `4444`, Android runtime port `4440`, global config `~/.config/redcode/redcode.json(c)` and project `.redcode/`), created by **Roshan hacker**.
+Official documentation for **Redcode** (`redcode` `v2.4.18`, default server port `4444`, Android runtime port `4440`, global config `~/.config/redcode/redcode.json(c)` and project `.redcode/`), created by **Roshan hacker**.
 
 - **Agent index (`llms.txt`):** https://redcodecli.github.io/redcode-docs/llms.txt
 - **Redcode CLI repo:** https://github.com/redcodecli/redcodecli (`npm: redcode-cli`)

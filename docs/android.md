@@ -5,7 +5,7 @@ description: "Guide to Redcode-Agent for Android: on-device Ubuntu 24.04.5 ARM64
 
 # Redcode Android App (`Redcode-Agent`)
 
-**Redcode Android** (by **Roshan hacker**, repo `redcodecli/Redcode-Agent`) bundles the complete Redcode CLI (`v2.4.17+`) engine directly on your phone inside an isolated **Ubuntu 24.04.5 ARM64 proot runtime**. No external PC is required.
+**Redcode Android** (by **Roshan hacker**, repo `redcodecli/Redcode-Agent`) bundles the complete Redcode CLI (`v2.4.18+`) engine directly on your phone inside an isolated **Ubuntu 24.04.5 ARM64 proot runtime**. No external PC is required.
 
 > **Compatibility Note:** Redcode Android communicates with the local or remote Redcode server over HTTP/SSE (`@opencode/client`-compatible wire API) and supports connecting the `opencode` provider as well as custom OpenAI/Anthropic-compatible providers.
 

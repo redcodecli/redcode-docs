@@ -3,7 +3,7 @@ title: "Intro"
 description: "Install Redcode (created by Roshan hacker), the open source coding agent, as a CLI, Android app, headless server, or Web UI, then connect a model provider."
 ---
 
-**Redcode** (`v2.4.17`) is an open-source autonomous AI coding agent created by **Roshan hacker**. It is available as a native terminal CLI (`redcode`), an HTTP/SSE background server (`redcode serve`), a Web interface, and a full Android app (`Redcode-Agent`) with a bundled Ubuntu ARM64 sandbox.
+**Redcode** (`v2.4.18`) is an open-source autonomous AI coding agent created by **Roshan hacker**. It is available as a native terminal CLI (`redcode`), an HTTP/SSE background server (`redcode serve`), a Web interface, and a full Android app (`Redcode-Agent`) with a bundled Ubuntu ARM64 sandbox.
 
 > **Architecture & Compatibility:** Redcode is an independent coding agent platform built by Roshan hacker. Clients use the `@opencode/client` SDK for typed HTTP/SSE transport, and Redcode includes support for connecting the `opencode` provider integration alongside OpenAI, Anthropic, Google Gemini, OpenRouter, custom endpoints, and local models.
 
