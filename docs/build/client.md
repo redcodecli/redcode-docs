@@ -176,7 +176,7 @@ compatibility predicate:
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/redcode/service.json",
+  file: "/var/run/redcode/service-redcode.json",
   version: (version) => version.startsWith("2."),
   command: ["redcode", "serve", "--service"],
   onStart(reason, previousVersion) {

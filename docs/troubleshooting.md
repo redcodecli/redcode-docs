@@ -244,13 +244,13 @@ log entry includes its complete path. You can inspect both file types in Chrome 
 The shared server registers itself at:
 
 ```text
-~/.local/state/redcode/service.json
+~/.local/state/redcode/service-redcode.json
 ```
 
 Its private service configuration is stored separately at:
 
 ```text
-~/.config/redcode/service.json
+~/.config/redcode/service-redcode.json
 ```
 
 The database normally lives at:

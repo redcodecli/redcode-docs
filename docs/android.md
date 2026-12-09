@@ -24,7 +24,7 @@ Because `HOME=/root` inside the runtime, Android UI editors and the CLI share th
 | Primary config | `/root/.config/redcode/redcode.json` | `<filesDir>/ubuntu-rootfs/root/.config/redcode/redcode.json` |
 | Global skills | `/root/.config/redcode/skills/<slug>/SKILL.md` | `<filesDir>/ubuntu-rootfs/root/.config/redcode/skills/<slug>/SKILL.md` |
 | Project skills | `<project>/.redcode/skills/<slug>/SKILL.md` | Accessible directly inside `/root` or `/sdcard` |
-| CLI binary | `/usr/local/bin/redcode` (plus compatibility symlink `opencode -> redcode`) | `<filesDir>/ubuntu-rootfs/usr/local/bin/redcode` |
+| CLI binary | `/usr/local/bin/redcode` | `<filesDir>/ubuntu-rootfs/usr/local/bin/redcode` |
 
 Legacy `~/.config/opencode` directories are automatically migrated or respected safely without losing existing configurations.
 

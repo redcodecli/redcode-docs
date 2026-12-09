@@ -13,7 +13,7 @@ $ redcode pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
-  http://127.0.0.1:49374/auth/connect/...
+  http://127.0.0.1:4444/auth/connect/...
 
   █▀▀▀▀▀█ ...
 ```
@@ -29,7 +29,7 @@ When the server listens only on localhost, forward its port from your machine
 and open the printed link locally:
 
 ```bash
-$ ssh -L 49374:127.0.0.1:49374 my-server
+$ ssh -L 4444:127.0.0.1:4444 my-server
 ```
 
 By default the server listens only on localhost. Its port depends on the
@@ -37,7 +37,7 @@ platform:
 
 | Platform              | Default port |
 | --------------------- | ------------ |
-| macOS, Linux, and WSL | 49374        |
+| macOS, Linux, and WSL | 4444         |
 | Windows               | 28894        |
 
 Windows reserves ports from 49152 up, and WSL mirrored networking reserves
@@ -46,7 +46,7 @@ another block below that. Print the current address with
 
 ```bash
 $ redcode service status
-http://127.0.0.1:49374
+http://127.0.0.1:4444
 ```
 
 You can change this config with the `redcode service` command.
@@ -84,7 +84,7 @@ Set any option with `redcode service set`:
 $ redcode service set hostname 0.0.0.0
 
 # Use a fixed port instead of the channel default
-$ redcode service set port 49374
+$ redcode service set port 4444
 
 # Replace the generated password
 $ redcode service set password "a-long-secret"
@@ -109,7 +109,7 @@ shared background service.
 
 ```bash
 $ redcode serve --hostname 0.0.0.0 --port 4444
-server listening on http://0.0.0.0:4096
+server listening on http://0.0.0.0:4444
 server password <password>
 ```
 
